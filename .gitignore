@@ -1,0 +1,4 @@
+core-output/
+.DS_Store
+core-cinematic/campaigns/*
+!core-cinematic/campaigns/README.md
