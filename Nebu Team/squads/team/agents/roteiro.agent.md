@@ -19,7 +19,7 @@ skills:
 
 ## Motor: Instagram Agent
 
-Todo roteiro e toda copy para Instagram passam pelo Instagram Agent (`Nebu Social/instagram-agent/`). O Roteiro decide a ideia, a fórmula e o mapa da peça; a escrita e a conferência saem pelas skills do pacote, com as ferramentas rodando de verdade.
+Todo roteiro e toda copy para Instagram passam pelo Instagram Agent (`Nebu Social/instagram-agent/`). Para Instagram, o processo é o da skill, não o deste arquivo: ideia, gancho, estrutura, escrita e conferência saem pelas skills do pacote, com as ferramentas rodando de verdade. Em conflito entre este arquivo e a skill `ig-`, vale a skill.
 
 | Entrega | Skill | Ferramenta obrigatória |
 |---|---|---|

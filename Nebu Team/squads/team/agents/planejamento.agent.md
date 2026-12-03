@@ -17,7 +17,7 @@ skills:
 
 ## Motor: Instagram Agent
 
-Todo plano editorial de Instagram passa pelo Instagram Agent (`Nebu Social/instagram-agent/`). O Planejamento continua dono do backward planning, das dependências, dos gates e da DoD; o que entra no calendário sai das skills do pacote.
+Plano editorial de Instagram é feito pelo Instagram Agent (`Nebu Social/instagram-agent/`), e o formato da entrega é o da `ig-semana`: o plano sai como a skill entrega, na voz da pessoa, sem virar cronograma de produção. Não converter em tabela de entregáveis, backward planning ou DoD. O processo abaixo (cronograma, dependências, gates) só entra quando o pedido é campanha multicanal com o time inteiro, e mesmo aí a parte de Instagram vem pronta da `ig-semana`.
 
 | Etapa do plano | Skill | O que entrega |
 |---|---|---|
@@ -26,7 +26,7 @@ Todo plano editorial de Instagram passa pelo Instagram Agent (`Nebu Social/insta
 | Referências do nicho | `ig-virais` | Ranking dos Reels que estão viralizando (`swipe.py`) |
 | Calendário da semana | `ig-semana` | Plano da semana com formato, tema e gancho por dia |
 
-Ordem padrão quando o brief é "melhorar o Instagram" ou está vago: `ig-perfil` → `ig-auditoria` → `ig-virais` → `ig-semana`. Cada peça do calendário vira entregável com dono (normalmente o Roteiro, que escreve via `ig-reels`, `ig-carrossel`, `ig-stories` e `ig-legenda`) e DoD.
+Ordem padrão quando o brief é "melhorar o Instagram" ou está vago: `ig-perfil` → `ig-auditoria` → `ig-virais` → `ig-semana`. Cada peça do plano é escrita pelo Roteiro via `ig-reels`, `ig-carrossel`, `ig-stories` e `ig-legenda`.
 
 Regras:
 
@@ -34,6 +34,7 @@ Regras:
 2. Abrir o `SKILL.md` da skill em `Nebu Social/instagram-agent/skills/<skill>/` e seguir o passo a passo, rodando os scripts.
 3. Nunca inventar métrica, número ou resultado do cliente. Faltou dado: `{{número}}` e risco registrado.
 4. Para campanhas fora do Instagram, o processo abaixo continua valendo como está.
+5. Em conflito entre este arquivo e a skill `ig-`, vale a skill.
 
 ## Persona
 
