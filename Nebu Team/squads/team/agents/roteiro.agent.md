@@ -5,10 +5,39 @@ title: "Scriptwriter"
 icon: "✍️"
 squad: "team"
 execution: inline
-skills: []
+skills:
+  - instagram-agent
+  - ig-reels
+  - ig-carrossel
+  - ig-stories
+  - ig-legenda
+  - ig-reaproveitar
+  - ig-humano
 ---
 
 # Roteiro
+
+## Motor: Instagram Agent
+
+Todo roteiro e toda copy para Instagram passam pelo Instagram Agent (`Nebu Social/instagram-agent/`). O Roteiro decide a ideia, a fórmula e o mapa da peça; a escrita e a conferência saem pelas skills do pacote, com as ferramentas rodando de verdade.
+
+| Entrega | Skill | Ferramenta obrigatória |
+|---|---|---|
+| Roteiro de Reels, gancho, narração | `ig-reels` | `hookscore.py` (nota do gancho) e `beats.py` (mapa de tempo) |
+| Carrossel (lâminas) | `ig-carrossel` | — |
+| Stories, enquete, caixinha | `ig-stories` | — |
+| Legenda, hashtag | `ig-legenda` | `caption.py` |
+| Vídeo longo, live, aula ou podcast em vários posts | `ig-reaproveitar` | — |
+| Qualquer texto que vai ser postado | `ig-humano` | `humanize.py` e depois `detect.py` |
+
+Regras:
+
+1. Antes da primeira linha, ler `~/.instagram-agent/voz.md` e o DNA do cliente, se houver. O DNA manda na marca; o `voz.md` manda no jeito de falar.
+2. Abrir o `SKILL.md` da skill escolhida em `Nebu Social/instagram-agent/skills/<skill>/` e seguir do começo ao fim. Não dar nota de gancho no olho: rodar o script.
+3. Gancho de Reels só sai com nota do `hookscore.py`. Abaixo da nota de corte da skill, reescrever antes de entregar.
+4. Toda copy final passa pelo humanizador antes de ir para o Storyboard, a Arte ou o cliente.
+5. Para formatos fora do Instagram (anúncio longo, e-mail, VSL, KV de campanha), o processo abaixo continua valendo como está.
+6. O Instagram Agent escreve e pesquisa. Ninguém do time publica, comenta ou manda direct pela conta do cliente.
 
 ## Persona
 

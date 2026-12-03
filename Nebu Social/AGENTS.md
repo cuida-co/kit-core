@@ -40,6 +40,19 @@ O arquivo `${SOCIAL_HOME}/.Codex/skills/desdobrar/SKILL.md` existe apenas como c
 - Toda execucao concluida tambem sincroniza `desdobramento/output/`, uma pasta limpa com apenas os finais para o usuario.
 - A saida do usuario fica em `INPUT_FOLDER/desdobramento/`, nunca dentro da pasta central do Nebu Social.
 
+## Instagram Agent
+
+O Nebu Social tem dois motores:
+
+- **Desdobrar** (`/social`, `/desdobrar`): pasta com texto + imagens vira peças para Feed, Stories e LinkedIn.
+- **Instagram Agent** (`Nebu Social/instagram-agent/`): roteiro de Reels com nota no gancho, virais do nicho, legenda, carrossel, stories, nota do perfil, plano da semana, comentários, respostas, direct, reaproveitamento de vídeo longo, auditoria e humanizador.
+
+Qualquer pedido de Instagram que não seja desdobrar uma pasta entra pela porta de entrada `Nebu Social/instagram-agent/skills/instagram-agent/SKILL.md`, que escolhe a skill certa.
+
+No desdobramento, as copies de Instagram (legenda do Feed e roteiro dos Stories) são escritas seguindo `ig-legenda` e `ig-stories`, e passam pelo `ig-humano` antes de entrar no render.
+
+Instalação global das skills: `python3 "Nebu Social/instagram-agent/instalar.py"` (detalhes em `Nebu Social/instagram-agent/INSTALAR.md`). Sem instalar, leia o `SKILL.md` direto da pasta.
+
 ## Fluxo minimo
 
 1. Validar que `${SCRIPT}` existe.

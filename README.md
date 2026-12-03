@@ -276,6 +276,7 @@ Guia detalhado e troubleshooting: `install/README.md`.
 | `/carrossel` | Nebu Carrossel | `Nebu Carroussel/` | Configurar e operar News-to-Carrossel com Routines, Notion e render. |
 | `/social` | Nebu Social | `Nebu Social/` | Desdobrar pasta com texto + imagens em pecas para Instagram e LinkedIn. |
 | `/desdobrar` | Nebu Social | `Nebu Social/` | Alias direto do fluxo de desdobramento social. |
+| `/instagram` | Nebu Social | `Nebu Social/instagram-agent/` | Instagram Agent: roteiro de Reels, legenda, carrossel, stories, plano da semana, perfil, auditoria e humanizador. |
 | `/team` | Nebu Team | `Nebu Team/` | Acionar Time de Agentes Criativos multiagente. |
 | `/motion` | Nebu Motion | `Nebu Motion/` | Criar e editar Reels/motion graphics pelo terminal com Remotion. |
 | `/instalar` | Skill-Factory | `.claude/skill-factory.md` | Ler cada produto e criar/instalar como skill autocontida em `~/.claude/skills/`. |
@@ -288,6 +289,7 @@ Os comandos acima sao os comandos canonicos da raiz. Algumas pastas tambem ja tr
 |---|---|---|
 | `/desdobrar` | `Nebu Social/.claude/skills/desdobrar/SKILL.md` | Comando original do Nebu Social. Na raiz e na instalacao global, `/social` e `/desdobrar` encaminham para esse fluxo. |
 | `/opensquad` | `Nebu Team/.claude/skills/opensquad/SKILL.md` | Comando original do OpenSquad. Na raiz, `/team` usa a squad criativa padrao sem abrir menu generico. |
+| `instagram-agent` | `Nebu Social/instagram-agent/skills/instagram-agent/SKILL.md` | Porta de entrada das 13 skills `ig-`. Os agentes Roteiro e Planejamento do Nebu Team escrevem e planejam Instagram por aqui. |
 | `/team` | `Nebu Team/.claude/commands/team.md` | Comando direto do Time de Agentes Criativos. |
 | `ajuda` / `/help` | Principalmente `Nebu DNA` e `Nebu Team` | Usado para orientar quando o usuario estiver perdido no fluxo. |
 

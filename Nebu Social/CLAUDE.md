@@ -6,6 +6,14 @@ Uma skill (`/desdobrar`), um script de infra, zero ceremônia. O usuário é fot
 
 ---
 
+## Instagram Agent
+
+Além do desdobramento, o Nebu Social carrega o **Instagram Agent** em `Nebu Social/instagram-agent/`: 13 skills `ig-` mais a porta de entrada `instagram-agent`. Todo roteiro, legenda, carrossel, stories e plano de Instagram do kit sai por ele, inclusive os do Nebu Team (agentes Roteiro e Planejamento). Leia `Nebu Social/instagram-agent/LEIA.md` e `Nebu Social/instagram-agent/skills/instagram-agent/SKILL.md`.
+
+Nas copies do desdobramento: legenda do Feed segue `ig-legenda` (com `caption.py`), roteiro dos Stories segue `ig-stories`, e tudo passa pelo `ig-humano` antes do render.
+
+---
+
 ## Como o usuário usa
 
 ```

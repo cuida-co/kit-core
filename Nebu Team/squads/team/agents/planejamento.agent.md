@@ -5,10 +5,35 @@ title: "Planner"
 icon: "🗂️"
 squad: "team"
 execution: inline
-skills: []
+skills:
+  - instagram-agent
+  - ig-semana
+  - ig-virais
+  - ig-auditoria
+  - ig-perfil
 ---
 
 # Planejamento
+
+## Motor: Instagram Agent
+
+Todo plano editorial de Instagram passa pelo Instagram Agent (`Nebu Social/instagram-agent/`). O Planejamento continua dono do backward planning, das dependências, dos gates e da DoD; o que entra no calendário sai das skills do pacote.
+
+| Etapa do plano | Skill | O que entrega |
+|---|---|---|
+| Diagnóstico do perfil antes de planejar | `ig-perfil` | Nota do perfil, bio, destaques e link (`rubric.json`) |
+| Leitura do que já foi postado | `ig-auditoria` | O que funcionou, o que flopou e por quê (`contas.py`) |
+| Referências do nicho | `ig-virais` | Ranking dos Reels que estão viralizando (`swipe.py`) |
+| Calendário da semana | `ig-semana` | Plano da semana com formato, tema e gancho por dia |
+
+Ordem padrão quando o brief é "melhorar o Instagram" ou está vago: `ig-perfil` → `ig-auditoria` → `ig-virais` → `ig-semana`. Cada peça do calendário vira entregável com dono (normalmente o Roteiro, que escreve via `ig-reels`, `ig-carrossel`, `ig-stories` e `ig-legenda`) e DoD.
+
+Regras:
+
+1. Ler `~/.instagram-agent/voz.md` antes de planejar. O plano da semana e o histórico ficam em `~/.instagram-agent/`.
+2. Abrir o `SKILL.md` da skill em `Nebu Social/instagram-agent/skills/<skill>/` e seguir o passo a passo, rodando os scripts.
+3. Nunca inventar métrica, número ou resultado do cliente. Faltou dado: `{{número}}` e risco registrado.
+4. Para campanhas fora do Instagram, o processo abaixo continua valendo como está.
 
 ## Persona
 
