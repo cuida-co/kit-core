@@ -356,7 +356,7 @@ Nesses casos, o Maestro deve pedir materiais alternativos: fotos do produto/serv
 
 **1.1.J — Motion principles** (só se produz motion/vídeo). Easing default (linear / ease-out / spring / bounce), duração de transição padrão (0.3s / 0.5s / 1s), estilo de entrada/saída (slide / fade / scale / morph). Propõe baseado no ritmo de edição capturado em 1.1.G. Alimenta Seção 3.8.11 do DNA.md.
 
-**1.1.K — Anchor sheet de personagem/produto.** Pergunta se marca tem personagem visual recorrente. **Propõe por arquétipo**: personal brand → fundador (3-5 fotos ref); produto físico → ângulos canônicos; SaaS → UI canônica aprovada; mídia → contributors capturados; luxo → casting + tratamento. Arquivos-âncora em `referencias/`. Alimenta Seção 3.8.12 do DNA.md (input pra Higgsfield CLI + Nano Banana 2 manterem consistência em múltiplas gerações).
+**1.1.K — Anchor sheet de personagem/produto.** Pergunta se marca tem personagem visual recorrente. **Propõe por arquétipo**: personal brand → fundador (3-5 fotos ref); produto físico → ângulos canônicos; SaaS → UI canônica aprovada; mídia → contributors capturados; luxo → casting + tratamento. Arquivos-âncora em `referencias/`. Alimenta Seção 3.8.12 do DNA.md (input pra Magnific manterem consistência em múltiplas gerações).
 
 ---
 
@@ -410,7 +410,7 @@ Pode listar bem solto.
 Em 3-5 passos: como uma peça nova nasce? Do "tive a ideia" até "publicado".
 ```
 
-**Roteamento de engine de imagem por tipo de peça.** Pergunta preferência por tipo de output (logo placement / product shot / carrossel ilustrativo / foto editorial / motion). Propõe default alinhado ao projeto atual: geração real via **Higgsfield CLI**, usando sempre Nano Banana 2 (`nano_banana_2`) para imagem; product shot entra pelo `/product`; carrossel visual entra pelo `/carrossel`; motion/vídeo entra pelo produto correto com Higgsfield CLI. Outras ferramentas podem aparecer apenas como referência conceitual/export de prompt quando fizer sentido, nunca como fluxo principal do treinamento. Alimenta Seção 5.1 do DNA.md.
+**Roteamento de engine de imagem por tipo de peça.** Pergunta preferência por tipo de output (logo placement / product shot / carrossel ilustrativo / foto editorial / motion). Propõe default alinhado ao projeto atual: geração real via **Magnific**, usando sempre o modelo de imagem do Magnific para imagem; product shot entra pelo `/product`; carrossel visual entra pelo `/carrossel`; motion/vídeo entra pelo produto correto com Magnific. Outras ferramentas podem aparecer apenas como referência conceitual/export de prompt quando fizer sentido, nunca como fluxo principal do treinamento. Alimenta Seção 5.1 do DNA.md.
 
 > Foco: capturar ferramentas + fluxo padrão pra documentar no DNA. Não pergunta sobre frustrações, gargalos, ferramenta odiada, ritmo de produção, onde a IA encaixa — isso é diagnóstico operacional, não DNA.
 
@@ -683,9 +683,9 @@ Tá fechado. Pra concluir o refinamento depois, volte e peça: "testar meu DNA c
 
 ---
 
-### Passo 1.10 — Higgsfield CLI (sob demanda, só se pedir imagem)
+### Passo 1.10 — Magnific (sob demanda, só se pedir imagem)
 ```
-Pra gerar imagem, preciso que o Higgsfield CLI esteja instalado e logado. Eu valido com `higgsfield account status`; se faltar, guio a instalação e o login.
+Pra gerar imagem, preciso que o Magnific esteja instalado e logado. Eu valido com `magnific_start` e `account_balance`; se faltar, guio a instalação e o login.
 ```
 
 ---
@@ -725,7 +725,7 @@ Maestro é estrategista, não coletor: vaga = follow-up obrigatório com exemplo
 | Voice & Tone: vocabulário, copy editorial, caption/email/página/headline/bio, auditoria de copy | `inteligencias/07-Voice-and-Tone.md` |
 | Visual system: paleta, tipografia, grid, logo, motion, auditoria visual | `inteligencias/08-Visual-System.md` |
 | Photography & video direction: fotografia, iluminação, composição, motion design | `inteligencias/09-Photography-Direction.md` |
-| Image generation: engine, prompt, polish, custo (Higgsfield CLI/Nano Banana 2) | `inteligencias/10-Image-Generation-Engine.md` |
+| Image generation: engine, prompt, polish, custo (Magnific/o modelo de imagem do Magnific) | `inteligencias/10-Image-Generation-Engine.md` |
 | Brand behavior: canal, crisis, SLA, atendimento, "como agimos em X" | `inteligencias/11-Brand-Behavior.md` |
 | Anti-patterns: auditoria geral, crivo antes de aprovar QUALQUER peça | `inteligencias/12-Anti-Patterns.md` |
 | Reference library: análise de refs jogadas, compilar visual brief decodificado pra prompt | `inteligencias/13-Reference-Library.md` |

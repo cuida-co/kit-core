@@ -110,12 +110,12 @@ A session já tem todo o contexto (narrativa.json, visual-plan.json em memória)
 
 Dispara nova session. Lê state existente do disco (`./state/{TODAY}/`), pula etapas que já têm output, re-roda do visual brief em diante.
 
-Custo: conferir créditos no Higgsfield. Tempo: depende da fila/modelo.
+Custo: conferir créditos no Magnific. Tempo: depende da fila/modelo.
 
 **Quando faz sentido:**
 - Você editou `🖼️ Referências visuais` (anexou imagens novas, ajustou descrições)
 - Você ajustou `🏷️ Brand Identity` (cor primária, contraste)
-- Higgsfield/modelo teve "dia ruim" — alguns slides saíram conflitantes com a capa
+- Magnific/modelo teve "dia ruim" — alguns slides saíram conflitantes com a capa
 
 **Quando NÃO faz sentido:**
 - Copy fraca → editar `📚 Manual editorial`, dispara Run now SEM `--re-render` (run completa)
@@ -135,7 +135,7 @@ Situação: 8 slides estão ótimos, mas o slide 5 ficou estranho.
 Session:
 1. Lê `state/$TODAY/narrativa.json` e `visual-plan.json` do disco
 2. Ajusta o prompt do slide 5 conforme seu pedido
-3. Chama Higgsfield CLI com GPT Image 2 (`gpt_image_2`) e UUIDs de referência (`--image cover_uuid` + refs visuais da marca + hero da notícia quando aplicável)
+3. Chama Magnific e referências (refs visuais da marca + hero da notícia quando aplicável)
 4. Sobrescreve `url-5.txt` e (opcional) `slides/slide-05.png`
 5. PATCH na entry do Notion (só o slide 5)
 

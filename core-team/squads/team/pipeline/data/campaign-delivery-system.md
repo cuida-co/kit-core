@@ -9,7 +9,7 @@ Garantir que o Time Criativo nao entregue apenas uma ideia, um roteiro ou uma pe
 - estrutura de campanha;
 - plataforma narrativa de campanha;
 - territorio emocional coerente com marca, produto, cultura e momento;
-- KV (Key Visual) como imagem-mae da campanha, gerado de forma integrada via Higgsfield CLI + `gpt_image_2`;
+- KV (Key Visual) como imagem-mae da campanha, gerado de forma integrada via Magnific;
 - imagens principais e secundarias sem lettering quando necessarias;
 - anuncios em 9:16, 4:5 e 16:9;
 - copies de campanha, posts, anuncios e e-mail;
@@ -17,9 +17,9 @@ Garantir que o Time Criativo nao entregue apenas uma ideia, um roteiro ou uma pe
 - pasta de entrega com manifesto claro.
 - PDF final de apresentacao da campanha com todas as pecas criadas, em `documentos/apresentacao-da-campanha.pdf`.
 
-Todo KV, anuncio com lettering, peca principal com texto aplicado ou layout de campanha gerado por IA dentro do `/team` usa obrigatoriamente **Higgsfield CLI + `gpt_image_2`**. O prompt deve integrar descricao da imagem, descricao do design, headline, CTA, marca, grid, hierarquia e referencia de KV enviada com `--image`.
+Todo KV, anuncio com lettering, peca principal com texto aplicado ou layout de campanha gerado por IA dentro do `/team` usa obrigatoriamente **Magnific**. O prompt deve integrar descricao da imagem, descricao do design, headline, CTA, marca, grid, hierarquia e referencia de KV enviada com referência.
 
-Imagens soltas sem lettering, texturas, fundos e assets secundarios podem usar **Higgsfield CLI + Nano Banana 2**. O Time nao usa video/motion como entrega do `/team`.
+Imagens soltas sem lettering, texturas, fundos e assets secundarios podem usar **Magnific**. O Time nao usa video/motion como entrega do `/team`.
 
 ## Quando ativar
 
@@ -292,7 +292,7 @@ Antes de produzir KV final, o time deve pedir ao usuário:
 
 Sem referência de KV, o KV não deve ser tratado como produzido. O time pode preparar layout, prompt e pendências, mas deve marcar o KV como bloqueado aguardando materiais ou fallback aprovado pelo usuário.
 
-Toda referência de KV deve ser enviada junto na geração por `--image` do `gpt_image_2`. A referência serve para estilo, hierarquia, densidade de lettering, composição, acabamento e ritmo visual; nunca para copiar texto, imagem, logotipo, produto, personagem ou layout idêntico.
+Toda referência de KV deve ser enviada junto na geração por referência do o modelo de imagem do Magnific. A referência serve para estilo, hierarquia, densidade de lettering, composição, acabamento e ritmo visual; nunca para copiar texto, imagem, logotipo, produto, personagem ou layout idêntico.
 
 Se o logotipo não existir, o time pode produzir KV somente depois de registrar essa ausência e obter aprovação de fallback. Nesse caso, a peça deve usar uma assinatura tipográfica provisória com o nome da marca/projeto, paleta, tipografia, elementos editoriais, headline, CTA e sistema visual consistente. Ainda assim, deve ficar claro no PDF e no Notion: `Logo oficial: pendente`.
 
@@ -383,8 +383,8 @@ Toda peça visual final deve ter:
 
 Renderer:
 
-- KV, anuncio com lettering e peca principal com texto aplicado: `higgsfield_cli` + `gpt_image_2`, com referencia de KV enviada por `--image`.
-- Imagem solta sem lettering, textura, fundo ou asset secundario: `higgsfield_cli` + `nano_banana_2`.
+- KV, anuncio com lettering e peca principal com texto aplicado: `magnific`, com referencia de KV enviada por referência.
+- Imagem solta sem lettering, textura, fundo ou asset secundario: `magnific`.
 
 Pasta:
 
@@ -492,9 +492,9 @@ O `/team` nao produz video/motion. Se o usuario pedir video, explique que esta f
 
 Antes de gerar qualquer asset visual, o Producer ou Art Director deve registrar:
 
-- modelo: `gpt_image_2` para KV/anuncios com lettering, ou `nano_banana_2` para imagens soltas sem lettering;
-- provider: `higgsfield_cli`;
-- referencia de KV enviada via `--image`, quando o asset for KV ou peca com lettering;
+- modelo: o modelo de imagem do Magnific para KV/anuncios com lettering, ou o modelo de imagem do Magnific para imagens soltas sem lettering;
+- provider: `magnific`;
+- referencia de KV enviada via referência, quando o asset for KV ou peca com lettering;
 - aspect ratio: `9:16`, `4:5`, `16:9`, `1:1` ou outro formato aprovado;
 - resolucao: `1k`, `2k` ou `4k` — padrao `2k`;
 - referencias usadas;

@@ -12,18 +12,18 @@ O usuário joga uma foto de celular de um produto numa pasta. Você devolve um a
 Gerar 5 imagens soltas de uma vez quase sempre dá 5 universos diferentes. Aqui é diferente:
 
 1. Você gera **1 hero** a partir da foto original → o usuário aprova.
-2. As **4 variações** são geradas usando a **própria hero como imagem de referência** (`--image hero.png`). Elas herdam cena, luz, paleta, grade e textura — só muda o ângulo de câmera.
+2. As **4 variações** são geradas usando a **própria hero como imagem de referência** (`referência hero.png`). Elas herdam cena, luz, paleta, grade e textura — só muda o ângulo de câmera.
 
 Resultado: consistência travada de verdade, não na esperança. **O produto é o rei** — em todos os 5 frames ele aparece nítido, fiel ao original (mesma forma, logo, cor, rótulo) e dominante no quadro.
 
 ## Pré-requisitos (cheque antes de começar)
 
 ```bash
-which higgsfield && higgsfield account status   # CLI logada (deve mostrar um email + créditos)
+which magnific && magnific_start   # CLI logada (deve mostrar um email + créditos)
 which ffmpeg && which jq                          # ffmpeg e jq disponíveis
 ```
 
-Se `higgsfield account status` não responder com email/créditos, peça pro usuário rodar `higgsfield auth login`. Sem isso, nada gera.
+Se `magnific_start` e `account_balance` não responder com email/créditos, peça pro usuário rodar conectar o conector `claude.ai Mag`. Sem isso, nada gera.
 
 ## Pasta de trabalho
 
@@ -129,7 +129,7 @@ Não escreva um resumo do processo — o usuário acabou de vivê-lo.
 
 ## Princípios pra não quebrar
 
-1. **O produto é o rei.** Em todos os frames ele é fiel ao original (forma, logo, cor, rótulo, proporção) e o elemento mais nítido e dominante. Nunca deixe o Nano Banana "redesenhar" o produto. Ângulos podem ser incomuns; o produto, não.
+1. **O produto é o rei.** Em todos os frames ele é fiel ao original (forma, logo, cor, rótulo, proporção) e o elemento mais nítido e dominante. Nunca deixe o o modelo de imagem "redesenhar" o produto. Ângulos podem ser incomuns; o produto, não.
 2. **A hero é a âncora.** As variações nascem dela. Se a hero não está excelente, não avance — todo o resto herda os defeitos dela.
 3. **Consistência > novidade.** Os 5 frames são um filme só. Mesmo LOOK SPINE verbatim em todos. Se um frame parece de outro universo, regere antes de animar.
 4. **Take 1 (hook) ganha ou perde o ad.** Se o gancho não para o scroll, o resto não importa.
@@ -141,7 +141,7 @@ Não escreva um resumo do processo — o usuário acabou de vivê-lo.
 
 - Vídeo horizontal/quadrado, ou mais longo que 15s, ou com locução. Outro fluxo.
 - Só editar uma foto sem virar vídeo. Use uma skill de edição de imagem.
-- Anúncio que exige uma pessoa/modelo específica e real — o Nano Banana pode alucinar pessoas.
+- Anúncio que exige uma pessoa/modelo específica e real — o o modelo de imagem pode alucinar pessoas.
 
 ## Recursos bundled
 

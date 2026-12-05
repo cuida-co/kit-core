@@ -9,8 +9,8 @@ Use o `/team` para:
 - estrategia de campanha;
 - conceito;
 - copy/headlines;
-- KV integrado via `gpt_image_2`;
-- imagens sem lettering via Nano Banana 2;
+- KV integrado via Magnific;
+- imagens sem lettering via Magnific;
 - anuncios estaticos;
 - social/email/calendario;
 - PDF de apresentacao da campanha.

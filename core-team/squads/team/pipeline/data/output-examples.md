@@ -17,7 +17,7 @@ Tensão: empreendedores tentam vender antes de criar desejo. Mecanismo: transfor
 - Apoio: "3 erros que fazem o cliente fugir antes da oferta."
 - CTA: "Salva antes da próxima campanha."
 
-**Direção de Arte**: fundo preto, amarelo de alerta, tipografia pesada, composição editorial com elemento central de conversa/relacionamento. KV via `gpt_image_2` com referência de KV com lettering enviada por `--image`.
+**Direção de Arte**: fundo preto, amarelo de alerta, tipografia pesada, composição editorial com elemento central de conversa/relacionamento. KV via Magnific com referência de KV com lettering enviada por referência.
 
 **Storyboard/Peças**:
 
@@ -29,7 +29,7 @@ Tensão: empreendedores tentam vender antes de criar desejo. Mecanismo: transfor
 | Ad 2 | Erro 2 | "Feature não é transformação." | 4:5 |
 | Carrossel | Explicação | capa + 3 erros + solução + CTA | 1:1 |
 
-**Produção**: KVs/anúncios com lettering via `gpt_image_2`; imagens soltas de apoio sem lettering via Nano Banana 2.
+**Produção**: KVs/anúncios com lettering via Magnific; imagens soltas de apoio sem lettering via Magnific.
 
 ## Exemplo 2 — Campanha de lançamento "100 Headlines"
 
@@ -46,6 +46,6 @@ Tensão: empreendedores tentam vender antes de criar desejo. Mecanismo: transfor
 - Ads/performance: "Troque chute por referência."
 - Social/editorial: "100 headlines para parar de escrever no escuro."
 
-**KV**: gerado como peça integrada no `gpt_image_2`, usando referência de KV com imagem + lettering, mock do e-book, headline, CTA e assinatura no mesmo prompt.
+**KV**: gerado como peça integrada no o modelo de imagem do Magnific, usando referência de KV com imagem + lettering, mock do e-book, headline, CTA e assinatura no mesmo prompt.
 
 **Distribuição**: Instagram feed + stories, LinkedIn, e-mail e ads. Sem video/motion no `/team`.

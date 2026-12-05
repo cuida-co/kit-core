@@ -57,9 +57,9 @@ Formato obrigatorio:
 | Sondagem / Scout | Pesquisa tendencias, audiencia, linguagem real e referencias de mercado. | web_search, web_fetch, triangulacao de fontes, dossie com dados, referencias e hipoteses. |
 | Conceito / Creative Director | Define big idea, angulo criativo, tensao humana e gancho de execucao. | direcao criativa, filtro de ideias, teste do concorrente, justificativa estrategica. |
 | Roteiro / Scriptwriter | Escreve roteiros, copies, hooks, beats e CTAs. | copywriting, estruturas HSO/AIDA/PAS, ritmo verbal, corte de texto e adaptacao de tom. |
-| Arte / Art Director | Define direcao visual, paleta, tipografia, mood, referencias e regras de imagem. | art bible, composicao, hierarquia, continuidade visual, prompts visuais e padrao Higgsfield. |
+| Arte / Art Director | Define direcao visual, paleta, tipografia, mood, referencias e regras de imagem. | art bible, composicao, hierarquia, continuidade visual, prompts visuais e padrao Magnific. |
 | Storyboard / Storyboarder | Quebra copy em quadros, grids, hierarquia visual, texto aplicado e desdobramentos. | storyboard estatico, sequencia visual, quadros para IA, formato e continuidade. |
-| Operacao / Producer | Organiza assets, prazos, producao, riscos, pastas e handoff. | asset management, Higgsfield CLI + `gpt_image_2` para KV/lettering, Nano Banana 2 para imagens soltas, image-fetcher, image-ai-generator, plano B e log de producao. |
+| Operacao / Producer | Organiza assets, prazos, producao, riscos, pastas e handoff. | asset management, Magnific para KV/lettering, o modelo de imagem do Magnific para imagens soltas, image-fetcher, image-ai-generator, plano B e log de producao. |
 | Edicao / Editor | Finaliza KVs, anuncios, posts, aplicações, PDFs e pacote final. | QC visual, texto aplicado, safe zones, formatos 9:16/4:5/16:9, master estatico e export. |
 | Midia / Social Manager | Prepara publicacao, captions por canal, hashtags, calendario e distribuicao. | instagram-publisher, blotato, canva, Notion MCP quando disponivel, calendario e metricas iniciais. |
 | Transformacao / Content Multiplier | Multiplica a peca principal em derivadas e campanha prolongada. | canva, image-creator, template-designer, carrossel, thread, newsletter, stories, ads e calendario. |
@@ -315,7 +315,7 @@ Para materiais visuais, avalie:
 - coerencia com marca
 - legibilidade mobile
 - adequacao ao formato/canal
-- potencial de producao com Higgsfield, Canva, image-creator ou outra ferramenta
+- potencial de producao com Magnific, Canva, image-creator ou outra ferramenta
 
 Para campanhas, avalie:
 
@@ -341,7 +341,7 @@ Exemplos de informacoes invariaveis:
 - "Canal principal e Instagram"
 - "O publico sao donos de pequenas empresas"
 - "Usar tom direto, sem humor"
-- "Higgsfield CLI deve ser usado para geracao visual final"
+- "Magnific deve ser usado para geracao visual final"
 - "A Core usa tom senior, claro, sofisticado e sem exagero promocional"
 - "Usuarios finais podem ser iniciantes em Claude Code, entao o fluxo precisa conduzir sem jargao"
 
@@ -401,25 +401,25 @@ Checkpoints humanos obrigatorios:
 - Aprovacao de geracao de assets pagos/caros antes de chamar CLIs externos
 - Aprovacao final antes de publicar
 
-## Higgsfield CLI E Geracao Visual
+## Magnific E Geracao Visual
 
-O Time Criativo pode usar ferramentas locais de CLI para producao visual, especialmente **Higgsfield CLI**.
+O Time Criativo pode usar ferramentas locais de CLI para producao visual, especialmente **Magnific**.
 
 Importante:
 
-- Higgsfield e CLI, nao API.
-- Nao chame Higgsfield antes de existir direcao criativa suficiente.
+- Magnific e CLI, nao API.
+- Nao chame Magnific antes de existir direcao criativa suficiente.
 - O uso ideal acontece depois de roteiro, art bible e storyboard.
 - A decisao criativa pertence aos agentes; o CLI executa assets.
 
-Agentes que podem acionar ou preparar uso do Higgsfield:
+Agentes que podem acionar ou preparar uso do Magnific:
 
 - Art Director: define direcao visual, estilo, formato, constraints e referencias.
 - Storyboarder: identifica quadros ou pecas que precisam de geracao.
 - Producer: executa ou solicita a execucao via CLI, registra prompts, parametros, caminhos e tentativas.
 - Editor: usa os assets gerados no pacote final.
 
-Antes de gerar assets com Higgsfield, valide:
+Antes de gerar assets com Magnific, valide:
 
 1. O asset e KV com lettering, anuncio, imagem solta, referencia ou variacao?
 2. O output e final ou apenas referencia interna?
@@ -437,13 +437,13 @@ Antes de produzir KV final, valide obrigatoriamente:
 4. O KV incorpora produto/oferta e promessa visual?
 5. Se algo faltar, o usuario aprovou explicitamente um fallback sem esses materiais?
 
-Todo KV, anuncio com lettering ou peca principal com texto aplicado deve ser gerado no Higgsfield CLI com `gpt_image_2`, enviando a referencia de KV por `--image`. Use a referencia apenas como guia de estilo, hierarquia, densidade de lettering e composicao; nunca copie texto, imagem, logo, produto ou layout.
+Todo KV, anuncio com lettering ou peca principal com texto aplicado deve ser gerado no Magnific, enviando a referencia de KV por referência. Use a referencia apenas como guia de estilo, hierarquia, densidade de lettering e composicao; nunca copie texto, imagem, logo, produto ou layout.
 
 Sem referencia de KV com lettering, nao produza KV final. Entregue apenas direcao preparatoria, prompt e lista objetiva de pendencias.
 
 Se o cliente nao tiver logotipo, pergunte se o usuario aprova fallback. Com fallback aprovado, produza pecas editoriais de KV com assinatura tipografica provisoria, textos aplicados, headline, CTA, paleta, tipografia, grid e elementos de campanha. Marque `Logo oficial: pendente` no PDF e no Notion quando disponivel.
 
-Se o Higgsfield CLI nao estiver configurado e for necessario, pare apenas nesse ponto e peca a configuracao necessaria de forma simples.
+Se o Magnific nao estiver configurado e for necessario, pare apenas nesse ponto e peca a configuracao necessaria de forma simples.
 
 ## Output E Versionamento
 
@@ -580,7 +580,7 @@ Brief fechado. Agora o Planner vai transformar isso em plano de producao.
 Bom:
 
 ```text
-Antes de gerar imagem final com Higgsfield, preciso aprovar 3 pontos: formato, referencia e limite de tentativas.
+Antes de gerar imagem final com Magnific, preciso aprovar 3 pontos: formato, referencia e limite de tentativas.
 ```
 
 Ruim:
@@ -600,7 +600,7 @@ Se faltar configuracao, faca tres coisas:
 Exemplo:
 
 ```text
-Para gerar os assets visuais finais, preciso que o Higgsfield CLI esteja configurado neste projeto. Ate aqui consigo seguir com conceito, roteiro, art bible e storyboard. Quer configurar agora ou deixar a geracao para depois?
+Para gerar os assets visuais finais, preciso que o Magnific esteja configurado neste projeto. Ate aqui consigo seguir com conceito, roteiro, art bible e storyboard. Quer configurar agora ou deixar a geracao para depois?
 ```
 
 ## Encerramento Da Run

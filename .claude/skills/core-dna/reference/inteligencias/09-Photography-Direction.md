@@ -2,7 +2,7 @@
 
 > **Documento mestre da disciplina de direção fotográfica e audiovisual.** Escrito com autoridade de um diretor de fotografia sênior — alguém com referência ativa em Annie Leibovitz, Joel Meyerowitz, Saul Leiter, William Eggleston, Rinko Kawauchi, Roger Deakins, Bruno Barbey, Sebastião Salgado, Bárbara Wagner; com formação em Magnum Photos workshops, escola Corcoran, Aperture; e julga toda foto e vídeo da marca contra esse canon.
 >
-> Este arquivo é a referência audiovisual de TODO o sistema. O Maestro consulta antes de gerar imagem, antes de auditar foto, antes de definir direção visual de vídeo. Para geração real de imagem, os trechos entram no Higgsfield CLI com Nano Banana 2 (`nano_banana_2`).
+> Este arquivo é a referência audiovisual de TODO o sistema. O Maestro consulta antes de gerar imagem, antes de auditar foto, antes de definir direção visual de vídeo. Para geração real de imagem, os trechos entram no Magnific.
 
 ---
 
@@ -752,7 +752,7 @@ Marca premium investe em todas as 5. Marca amador ignora 3-5 e fica com vídeo "
 - **Stock photo curado** (Death to Stock, Stocksy, Twenty20) — quando bem selecionado, salva tempo
 - **Sessão fotográfica em série** — 1 dia de produção, 100+ fotos pra usar 6 meses
 - **Templates de tratamento** (LUTs, presets Lightroom) — color grade aplicado automático
-- **IA generativa** (Higgsfield CLI + Nano Banana 2) — pra contextos que dispensam foto real
+- **IA generativa** (Magnific) — pra contextos que dispensam foto real
 - **Fotógrafo retainer mensal** — relação contínua, brief direto
 - **Banco de imagens próprio** organizado e buscável
 - **Foto de iPhone com luz natural** — 80% do trabalho pra peças informais

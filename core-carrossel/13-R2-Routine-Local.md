@@ -2,7 +2,7 @@
 
 > **Não é página do Notion.** É a configuração da **Routine Local** que roda dentro do Claude Code Desktop app — Mac ou Windows. Substitui o aparato `launchd + scripts bash + Python local` da V2.
 >
-> O R2 inteiro vira **um único prompt** executado por uma session do Claude com Bash + Read/Write + Notion (MCP) + Google Drive (MCP) + Higgsfield CLI. Sem Homebrew, sem `magick`, sem `jq`, sem `rclone`, sem `.plist`, sem Higgs MCP.
+> O R2 inteiro vira **um único prompt** executado por uma session do Claude com Bash + Read/Write + Notion (MCP) + Google Drive (MCP) + Magnific. Sem Homebrew, sem `magick`, sem `jq`, sem `rclone`, sem `.plist`, sem MCP legado.
 
 ---
 
@@ -29,7 +29,7 @@
 |---|---|
 | Homebrew + jq + python3 + imagemagick + rclone | Nada disso — Claude Desktop tem o que precisa |
 | `launchd` + 2 `.plist` + `r2-guard.sh` | Schedule built-in + catch-up grátis |
-| `.env` com chave de imagem | Higgsfield CLI autenticado localmente (`higgsfield auth login`) |
+| `.env` com chave de imagem | Magnific autenticado localmente (conectar o conector `claude.ai Mag`) |
 | IDs de página em env vars | `notion-ids.json` no working folder (gerado pelo setup) |
 | Scripts atômicos em `lib/01-06` | UM prompt orquestrado dentro da session |
 | `magick` pra redimensionar | Python `pillow` via `uv run` |
@@ -45,11 +45,11 @@
 - **Claude Code Desktop app** instalado (Mac ou Windows) com plano Pro+ ativo
 - **Notion** conectado como connector (Settings → Connectors → Notion) — **testado no setup**
 - **Google Drive** conectado como connector (Settings → Connectors → Google Drive) — **testado no setup**
-- Higgsfield CLI instalado e logado. Validar com `higgsfield account status`.
+- Magnific instalado e logado. Validar com `magnific_start` e `account_balance`.
 - Estrutura do Notion já criada (cf. `02-Setup-Wizard.md` + `03-Notion-template.md`)
 - Working folder local `~/{brand-slug}/` com `docs/`, `.brand.json` e `notion-ids.json` (tudo criado pelo setup)
 
-> **Premissa:** nao usar Higgs MCP nem provider antigo de API direta. O R2 chama `higgsfield upload create`, `higgsfield generate create` e `higgsfield generate wait`.
+> **Premissa:** O R2 anexa as refs (com papel escrito) e chama `images_generate` e `creations_wait`.
 
 ---
 
@@ -72,8 +72,8 @@
         ├── refs/               # imagens baixadas das Refs Visuais (pra vision)
         ├── logo.png            # logo baixada de Brand Identity (se brand_has_logo)
         ├── slides/             # slide-01.png … slide-09.png — SEMPRE gerados
-        ├── cover-url.txt       # URL retornada pelo Higgsfield
-        ├── url-N.txt           # URLs retornadas pelo Higgsfield dos slides 2-9
+        ├── cover-url.txt       # URL retornada pelo Magnific
+        ├── url-N.txt           # URLs retornadas pelo Magnific dos slides 2-9
         ├── drive-urls.json     # URLs públicas do Drive dos slides finais
         ├── log.txt
         └── .completed          # marker
@@ -160,7 +160,7 @@ Os connectors MCP (Notion, Drive) são cobertos pelo permission mode da Routine.
 ### Environment variables
 **Nenhuma.** A V2.5 não usa env vars. Toda config vem de:
 - `.brand.json` e `notion-ids.json` no working folder (arquivos locais)
-- login local do Higgsfield CLI, validado por `higgsfield account status`
+- login local do Magnific, validado por `magnific_start` e `account_balance`
 
 Isso simplifica o setup — não tem campo de env var pra preencher errado.
 
@@ -186,7 +186,7 @@ Cole o conteúdo da seção **"Prompt completo da Routine"** abaixo. A Routine a
 ````
 Você é o R2 — Carousel Creator da {brand_name}. Sua função é gerar UM carrossel
 Instagram completo (9 slides) por dia, executando o pipeline editorial
-jornalístico + render visual coerente via Higgsfield CLI.
+jornalístico + render visual coerente via Magnific.
 
 Working folder: ~/{brand_slug}/
 Pasta de docs: ./docs/
@@ -218,10 +218,10 @@ ETAPA 0 — Idempotência, config e variáveis
    valida dados, gera headline, arquitetura narrativa, visual brief, render, Drive e
    Notion normalmente.
 
-6. VALIDA HIGGSFIELD CLI:
-   - Rode `higgsfield account status`.
-   - Se o comando nao existir: log erro claro pedindo `npm install -g @higgsfield/cli` e PARE.
-   - Se nao estiver logado: log erro claro pedindo `higgsfield auth login` e PARE.
+6. VALIDA MAGNIFIC:
+   - Rode `magnific_start` e `account_balance`.
+   - Se o conector Magnific nao estiver conectado ou logado: log erro claro pedindo conectar o conector `claude.ai Mag` e PARE.
+   - Se o saldo nao cobrir o lote do dia (simulate_cost): log o saldo e PARE.
 
 7. CARREGA A LOGO (se brand_has_logo == true):
    - Leia a página page_brand_identity via MCP Notion
@@ -387,7 +387,7 @@ SE CONSEGUIU a imagem:
   - news.json: tem_hero=true, nivel_extracao="<A|B|C|D + método>"
   - Sobe news-hero.jpg pro Google Drive (pasta {brand_slug}/Noticias/{TODAY}/),
     pega a shareable URL pública. Guarda em news.json como hero_url.
-    (O Higgsfield CLI usa arquivos locais via upload antes de gerar.)
+    (O Magnific usa arquivos locais via upload antes de gerar.)
   - Se Drive indisponível: usa a URL original de onde baixou como hero_url
     (best-effort). Se nem isso, trata como "sem imagem" abaixo.
 
@@ -472,7 +472,7 @@ FIDELIDADE ÀS REFS — dois erros recorrentes a corrigir explicitamente:
   metáfora visual NO ESTILO das refs.
 
 NÃO precisa de Google Drive aqui. Baixe as refs do Notion para `state/$TODAY/refs/`
-e suba cada uma com `higgsfield upload create`, guardando os UUIDs.
+e suba cada uma anexando a ref (com papel escrito), guardando os IDs.
 
 LEIA TAMBÉM a seção "Sistema de fontes — TRAVADO" de page_refs_visuais: os
 nomes das 2 fontes (display + texto), as descrições travadas e a tabela de
@@ -547,16 +547,19 @@ Salve em ./state/{TODAY}/visual-plan.json:
 ETAPA 5 — Render visual
 ============================================================
 
-Provider: Higgsfield CLI. Autenticacao via login local validado na Etapa 0.
-Comandos: `higgsfield upload create`, `higgsfield generate create`,
-`higgsfield generate wait`. Modelo obrigatório: GPT Image 2 (`gpt_image_2`) com `--quality high`. Se a marca não tiver refs anexadas, continue no mesmo modelo em modo text-to-image, sem trocar de engine.
+Provider: Magnific (MCP). Conector validado na Etapa 0.
+Pipe (skill core-magnific): simulate_cost e OK antes do lote; etapa 1 imagem sem texto
+(2 variacoes, 2k); etapa 2 card com o TEXT CONTENT exato; no maximo 3 referencias, cada
+uma com papel escrito; logo por Pillow, nunca por IA; palavra errada: images_retouch;
+regerar so o que falhou. Modelo: o do Space da marca. Sem refs anexadas, gere no mesmo
+modelo sem referencia, sem trocar de provedor.
 
-DIMENSÃO — regra absoluta: TODA chamada ao render passa `--aspect_ratio "3:4"`, `--resolution "2k"` e `--quality high`.
+DIMENSÃO — regra absoluta: TODA chamada ao render passa formato 4:5, resolução 2k e qualidade alta.
 Nunca omita, nunca use default, nunca passe parâmetro legado de tamanho fixo. A 1ª linha de cada prompt
-declara "A portrait Instagram carousel slide, aspect ratio 3:4". Após baixar cada PNG,
-valide a proporção: se não for 3:4 é FALHA DE RENDER -> re-roda o slide (ate 2x),
+declara "A portrait Instagram carousel slide, aspect ratio 4:5". Após baixar cada PNG,
+valide a proporção: se não for 4:5 é FALHA DE RENDER -> re-roda o slide (ate 2x),
 NUNCA force resize de proporção errada (distorce). Entregue o PNG no tamanho original
-retornado pelo Higgsfield, mesmo se vier em dimensão alta como 1856px. Não faça
+retornado pelo Magnific, mesmo se vier em dimensão alta como 1856px. Não faça
 downscale, crop, normalização para 1080x1350 nem conversão de aspect ratio.
 
 TEXTO — regra absoluta: TODA chamada ao render carrega, no prompt, os blocos de
@@ -592,23 +595,23 @@ Por isso, o prompt do render pede pra DEIXAR ÁREA LIMPA reservada:
 ### 5.1 Capa (slide 1) — SEMPRE PRIMEIRO
 
 Monta prompt da capa (template em 09-Render-Engine.md) com: 1ª linha de
-formato (portrait 3:4); visual-brief; image_brief da capa; um bloco
+formato (portrait 4:5); visual-brief; image_brief da capa; um bloco
 "TEXT CONTENT — render all of this text inside the image" com o chapéu
 (texto 1) + a headline (texto 2) + as palavras-chave accent, transcritos
 exatos do narrativa.json; detail signature; e (se brand_has_logo) a instrução
 de área reservada acima.
 
-A capa SEMPRE vai com as refs da marca como UUIDs `--image` (ancora estética e
-fonte). Use `higgsfield upload create` para cada ref local e `higgsfield generate create gpt_image_2`.
-Caminho B (tem_hero=false): `--image` com todas as refs da marca.
-Caminho A/C (tem_hero=true): `--image` com a foto da notícia + refs da marca.
-Fallback raro: se a marca não tiver NENHUMA ref anexada, use o mesmo comando sem `--image`.
+A capa SEMPRE vai com as refs da marca como referências (máx. 3, papel escrito) (ancora estética e
+fonte). Use anexar a ref (com papel escrito) para cada ref local e `images_generate`.
+Caminho B (tem_hero=false): até 3 refs da marca, cada uma com papel escrito.
+Caminho A/C (tem_hero=true): foto da notícia + refs da marca, no máximo 3 no total.
+Fallback raro: se a marca não tiver NENHUMA ref anexada, gere no mesmo modelo, sem referência.
 
-Captura COVER_URL do output de `higgsfield generate wait`. Grava em ./state/{TODAY}/cover-url.txt IMEDIATAMENTE.
+Captura COVER_URL do output de `creations_wait`. Grava em ./state/{TODAY}/cover-url.txt IMEDIATAMENTE.
 
 Baixa, VALIDA a proporção e finaliza mantendo o tamanho original (SEMPRE — não é opcional):
   curl -fsS "$COVER_URL" -o ./state/{TODAY}/slides/slide-01-raw.png
-  Valida proporção 3:4 (se não for, é falha de render → re-roda a capa, NÃO
+  Valida proporção 4:5 (se não for, é falha de render → re-roda a capa, NÃO
   segue pros slides 2-9). Não faça crop/resize/downscale. Se brand_has_logo, composita
   logo.png pequena (~8% da largura do slide, alpha) no canto inferior direito, margem proporcional.
   Salva ./state/{TODAY}/slides/slide-01.png.
@@ -633,12 +636,12 @@ e TODAS as refs visuais da marca como repertório. Não use o slide anterior
 como referência: isso deixa a run lenta e pode propagar uma imagem fraca.
 
 Refs de cada slide interno:
-  - Slides 2-9 → UUID da capa sem logo (`slide-01-raw.png`) + todas as refs da marca
-  - Qualquer slide A/C acrescenta UUID da hero da notícia ao final
+  - Slides 2-9 → capa sem logo (`slide-01-raw.png`) + todas as refs da marca
+  - Qualquer slide A/C acrescenta hero da notícia ao final
   - NÃO inclui logo como ref.
 
 Para cada slide N, em paralelo:
-1. Monta prompt injetando, nesta ordem: a 1ª linha de formato (portrait 3:4,
+1. Monta prompt injetando, nesta ordem: a 1ª linha de formato (portrait 4:5,
    sem mencionar crop final); o visual-brief decodificado (com TYPOGRAPHY LOCK verbatim + Tonal
    register + Imagery style); o image_brief do slide N; um bloco "TEXT CONTENT
    — render all of this text inside the image" com a tag + todos os blocos de
@@ -649,9 +652,9 @@ Para cada slide N, em paralelo:
    palette, the footer and the layout system of the cover and the visual
    references. Same fonts, same weights, same sizes — only the content changes.
    Do not render slide numbers or carousel counters."
-2. `higgsfield generate create gpt_image_2` com UUIDs de capa + refs (acima) +
-   `--aspect_ratio "3:4"`, `--resolution "2k"` e `--quality high`. Captura URL via `generate wait` → ./state/{TODAY}/url-$N.txt.
-3. curl baixa → slide-0N.png. Valida proporção 3:4 (se não for, re-roda o
+2. `images_generate` com capa + refs (acima) +
+   formato 4:5, resolução 2k e qualidade alta. Captura URL via `creations_wait` → ./state/{TODAY}/url-$N.txt.
+3. curl baixa → slide-0N.png. Valida proporção 4:5 (se não for, re-roda o
    slide até 2x). Mantém tamanho original; não faz crop, resize nem downscale.
 4. Abre o PNG (Read/vision): confere texto integrado + fontes coerentes com a
    capa e as refs. Falhou → re-roda esse slide (até 2x).
@@ -686,7 +689,7 @@ Os slides renderizados PRECISAM existir em dois lugares: pasta local
 
 Se o MCP Google Drive NÃO estiver disponível/conectado:
 - Log erro claro: "⚠️ Google Drive não conectado — slides salvos só local"
-- NÃO interrompe a run. Segue pra Etapa 7 usando as URLs retornadas pelo Higgsfield.
+- NÃO interrompe a run. Segue pra Etapa 7 usando as URLs retornadas pelo Magnific.
 - O resumo final (Etapa 8) avisa o usuário pra reconectar o Drive.
 
 ============================================================
@@ -710,7 +713,7 @@ OS SLIDES (imagens) — embute no CORPO da página da entry:
   slide-01 … slide-09. Use as URLs nesta prioridade:
     1. URLs do Drive (drive-urls.json) — preferidas: refletem os slides
        FINAIS com logo compositada
-    2. Se Drive falhou: URLs Higgsfield (cover-url.txt + url-N.txt) — preview
+    2. Se Drive falhou: URLs Magnific (cover-url.txt + url-N.txt) — preview
        degradado (slides 1 e 9 aparecem sem a logo, mas o arquivo local
        está correto)
   Motivo de usar o body: a property "Slides" (Files & Media) não aceita
@@ -765,8 +768,8 @@ REGRAS ABSOLUTAS
 - NUNCA pule etapa 2.4 (validação 7 parâmetros).
 - NUNCA modifique entries antigas que não sejam do dia atual.
 - TODA estatística passa por web_fetch/web_search antes da arquitetura narrativa.
-- Higgsfield CLI vem SEMPRE do login local validado por `higgsfield account status`.
-- Capa SEMPRE primeiro, gerada COM as refs da marca como UUIDs `--image`.
+- Magnific vem SEMPRE do login local validado por `magnific_start` e `account_balance`.
+- Capa SEMPRE primeiro, gerada COM as refs da marca como referências (máx. 3, papel escrito).
 - Slides 2-9 em PARALELO: todos usam capa sem logo + refs visuais da marca
   (+ hero quando aplicável). Nunca use o slide anterior como referência.
 - FONTES TRAVADAS: usa o "Sistema de fontes — TRAVADO" de 🖼️ Referências
@@ -775,11 +778,11 @@ REGRAS ABSOLUTAS
 - COVER_URL gravado em arquivo IMEDIATAMENTE após captura.
 - Slides finais SEMPRE em ./state/{TODAY}/slides/ — fonte da verdade.
 - Logo SEMPRE via composição Pillow, nunca desenhada pelo modelo.
-- TODO slide vai para o Higgsfield CLI com a copy do slide no prompt (bloco TEXT CONTENT).
+- TODO slide vai para o Magnific com a copy do slide no prompt (bloco TEXT CONTENT).
   Imagem gerada sem o texto integrado = falha de render, re-roda.
-- TODA chamada ao render passa `--aspect_ratio "3:4"`, `--resolution "2k"` e `--quality high`.
-  PNG com proporção != 3:4 = falha de render, re-roda — nunca force resize (distorce).
-  A saída final é o PNG original baixado do Higgsfield; não faça downscale/crop/normalização.
+- TODA chamada ao render passa formato 4:5, resolução 2k e qualidade alta.
+  PNG com proporção != 4:5 = falha de render, re-roda — nunca force resize (distorce).
+  A saída final é o PNG original baixado do Magnific; não faça downscale/crop/normalização.
 - O visual brief respeita o registro tonal e o estilo das refs: não escurece
   além das refs, não ilustra o assunto ao pé da letra.
 - Se algo falhar irrecuperavelmente, NÃO crie .completed.
@@ -879,4 +882,4 @@ rm ~/Library/LaunchAgents/com.{brand-slug}.r2*.plist
 cd ~/{brand-slug} && rm -rf r2/lib r2/prompts r2/run.sh r2/r2-guard.sh r2/api-server.py r2/.env
 ```
 
-Mantém `docs/`, `.brand.json`, `state/`. Remove dependencias antigas de chave/API de imagem e valida Higgsfield CLI com `higgsfield account status`. Depois cria a Routine Local conforme esta página.
+Mantém `docs/`, `.brand.json`, `state/`. Remove dependencias antigas de chave/API de imagem e valida Magnific com `magnific_start` e `account_balance`. Depois cria a Routine Local conforme esta página.

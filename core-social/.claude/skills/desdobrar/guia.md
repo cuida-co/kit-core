@@ -1,6 +1,6 @@
 # Desdobramento de Carrossel
 
-Pega uma pasta com texto + imagens, gera peças nativas pra Instagram Feed, Instagram Stories e LinkedIn Feed via Higgsfield CLI + **GPT Image 2** (`gpt_image_2`). Cada peça é um **desdobramento direto da arte-mãe**: mesma foto/visual, mesma linguagem de fonte, mesmas cores, mesmos elementos gráficos, com adaptação de formato, copy e safe zones.
+Pega uma pasta com texto + imagens, gera peças nativas pra Instagram Feed, Instagram Stories e LinkedIn Feed via Magnific + **o modelo de imagem do Magnific** (o modelo de imagem do Magnific). Cada peça é um **desdobramento direto da arte-mãe**: mesma foto/visual, mesma linguagem de fonte, mesmas cores, mesmos elementos gráficos, com adaptação de formato, copy e safe zones.
 
 Uma skill (`/desdobrar`), um script de infra, zero ceremônia. O usuário é fotógrafo/diretor de arte, **não é técnico** — toda configuração é descoberta, perguntada e salva pelo próprio agente no fluxo da skill.
 
@@ -53,13 +53,13 @@ Ao finalizar, informe essa pasta final em link clicável e liste todos os arquiv
 
 A primeira vez que o usuário rodar `/desdobrar`, o agente:
 
-1. Verifica se o Higgsfield CLI está instalado e logado (`check-cli`).
-2. Se não tiver CLI: explica em linguagem simples que precisa instalar o Higgsfield CLI (`npm install -g @higgsfield/cli`).
-3. Se tiver CLI mas faltar login: pede para o usuário concluir `higgsfield auth login`.
-4. Depois confirma com `higgsfield account status`.
+1. Confere o conector Magnific e o saldo (`magnific_start`).
+2. Se não tiver CLI: explica em linguagem simples que precisa instalar o Magnific (conectar o conector `claude.ai Mag`).
+3. Se tiver CLI mas faltar login: pede para o usuário concluir conectar o conector `claude.ai Mag`.
+4. Depois confirma com `magnific_start` e `account_balance`.
 5. Se estiver ok: segue sem falar de token, API key ou configuração interna.
 
-**Usuário nunca toca em arquivo de configuração.** Não vê `.env`, token ou API key. Pra ele é "o Higgsfield está conectado" e pronto.
+**Usuário nunca toca em arquivo de configuração.** Não vê `.env`, token ou API key. Pra ele é "o Magnific está conectado" e pronto.
 
 ---
 
@@ -84,9 +84,9 @@ Imagem-base não deve mudar por plataforma. A primeira decisão do agente é esc
 - Se houver várias imagens, escolha a mais próxima de uma peça final.
 - Se não houver peça diagramada, escolha a imagem principal e mantenha a linguagem visual dela.
 
-Todos os formatos nascem dessa mesma arte-mãe, usando `--base`. Outras imagens só entram como referência secundária quando forem claramente parte do mesmo sistema visual. O padrão do script é `--reference-mode base-only` para evitar deriva.
+Todos os formatos nascem dessa mesma arte-mãe, usando `--base`. Outras imagens só entram como referência secundária quando forem claramente parte do mesmo sistema visual. O padrão do script é `referência-mode base-only` para evitar deriva.
 
-O prompt deve ser curto. O GPT Image 2 entende a imagem: não faça uma análise longa da arte. Diga só o formato destino, o texto que precisa entrar e o que muda: corte, fundo/canvas, hierarquia, safe area ou lettering. Reforce fidelidade aos elementos visíveis da arte-mãe: não remover, não trocar, não inventar objetos.
+O prompt deve ser curto. O o modelo de imagem do Magnific entende a imagem: não faça uma análise longa da arte. Diga só o formato destino, o texto que precisa entrar e o que muda: corte, fundo/canvas, hierarquia, safe area ou lettering. Reforce fidelidade aos elementos visíveis da arte-mãe: não remover, não trocar, não inventar objetos.
 
 Stories sempre são 3 frames. Os três usam a mesma arte-mãe como referência de identidade, mas não podem ser uma cópia com texto trocado. A imagem por trás do texto precisa mudar no trio. Cada Story precisa ter texto e background/imagem próprios: varie crop, ângulo, pose, iluminação, fundo estendido, área sólida, respiro ou uma situação próxima com o mesmo personagem/produto/campanha. Um frame pode ficar mais perto do original, mas o trio precisa parecer uma sequência com ritmo visual, sem trocar marca, fonte, paleta ou linguagem.
 
@@ -104,21 +104,22 @@ Se o usuário pedir uma troca pontual numa peça já criada, use a própria peç
 │   ├── settings.local.json            permissões pré-aprovadas
 │   └── skills/desdobrar/SKILL.md      pipeline completo + prompts inline
 ├── .Codex/skills/desdobrar/SKILL.md   wrapper de compatibilidade
-└── scripts/desdobrar.py               infra Python stdlib chamando Higgsfield CLI
+└── scripts/desdobrar.py               infra Python stdlib chamando Magnific
 ```
 
 Subcomandos do script (uso interno do agente, não exposto ao usuário):
-```
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" check-cli                                # status JSON
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" prep <pasta>                             # scaffold + lista inputs
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" generate <pasta> <formato> <prompt> ...  # chama Higgsfield CLI + baixa
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" presentation-pdf <pasta>                 # PDF final da entrega
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" download <url> <out>                     # debug
+```text
+Magnific (MCP), uma peça por vez, depois de simulate_cost e OK da pessoa:
+  images_generate
+    prompt:      <pasta>/desdobramento/_prompts/<formato>.txt
+    referência:  arte-mãe (papel escrito: "manter identidade, marca, fonte e paleta")
+    formato:     o do canal (ig-feed 3:4, ig-stories 9:16, linkedin-feed 16:9)
+  creations_wait(<id>) → baixar a URL para <pasta>/desdobramento/<formato>.png
 ```
 
 Formatos aceitos pelo `generate`: `ig-feed`, `ig-stories`, `linkedin-feed`.
 
-`generate` sobe a arte-mãe com `higgsfield upload create`, captura o UUID e chama `higgsfield generate create gpt_image_2` com `--image`. Usa `--base <nome>` para definir a arte-mãe. Por padrão, o script envia só essa base (`--reference-mode base-only`) para manter consistência; use `--reference-mode all` apenas quando as outras imagens forem referências deliberadas do mesmo sistema.
+A geração vai pelo Magnific (MCP, skill `core-magnific`) com a arte-mãe como referência. Usa a arte-mãe para definir a arte-mãe. Por padrão, o script envia só essa base (`referência-mode base-only`) para manter consistência; use `referência-mode all` apenas quando as outras imagens forem referências deliberadas do mesmo sistema.
 
 `presentation-pdf` monta a entrega final em PDF:
 ```
@@ -130,24 +131,21 @@ O PDF mostra texto-base, imagens-base, peças geradas e copies finais em uma apr
 
 ## Configuração interna
 
-A geração depende do login local do Higgsfield CLI.
+A geração depende do login local do Magnific.
 
 Variável opcional:
 
 ```text
-HIGGSFIELD_SOCIAL_IMAGE_MODEL=gpt_image_2
-HIGGSFIELD_SOCIAL_IMAGE_QUALITY=high
-HIGGSFIELD_IMAGE_RESOLUTION=2k
 ```
 
-Se não existir, o script usa `gpt_image_2`, qualidade `high` e resolução `2k`. Este é o modelo obrigatório para todos os desdobramentos do core-social, porque as peças finais têm lettering, design e texto renderizados junto da imagem.
+Se não existir, o script usa o modelo de imagem do Magnific, qualidade `high` e resolução `2k`. Este é o modelo obrigatório para todos os desdobramentos do core-social, porque as peças finais têm lettering, design e texto renderizados junto da imagem.
 
 ---
 
 ## Princípios
 
 - **Onboarding zero-técnico.** Toda config necessária é pergunta no chat, não instrução de arquivo.
-- **GPT Image 2 sempre.** Todo desdobramento visual do core-social usa `gpt_image_2`.
+- **o modelo de imagem do Magnific sempre.** Todo desdobramento visual do core-social usa o modelo de imagem do Magnific.
 - **Desdobramento, não redesign.** A peça nova precisa parecer irmã direta da arte-mãe, não uma campanha nova inspirada nela.
 - **Imagem-base sempre junto.** O `generate` manda a arte-mãe como primeira referência. O padrão é usar só essa base para preservar foto, fonte, paleta, elementos e hierarquia.
 - **Prompt mínimo.** O modelo já enxerga a peça; o agente só informa formato, texto exato e ajustes permitidos.

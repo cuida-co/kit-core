@@ -655,7 +655,7 @@ Quando você confirma, o agente:
 8. Cria a estrutura no Notion seguindo o procedimento de `03-Notion-template.md` (4 databases + 14 sub-páginas)
 9. Popula `🧬 DNA Master` com a síntese executiva
 10. Popula as 13 outras páginas com profundidade derivada das respostas (cada página é um expand das fases relevantes)
-11. Cria `🔐 Configuração` com checklist Higgsfield CLI e valida `higgsfield account status`
+11. Cria `🔐 Configuração` com checklist Magnific e valida `magnific_start` e `account_balance`
 12. **Testa os conectores** Notion + Google Drive
 13. Salva `~/{brand-slug}/notion-ids.json` com todos os IDs
 14. **Guia você pela criação das 2 Routines no chat**, uma de cada vez

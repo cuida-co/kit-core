@@ -6,7 +6,7 @@ Transforma cada produto do Kit Core numa skill autocontida do Claude Code, insta
 
 | Skill | Pasta de origem | Entrada da skill |
 |---|---|---|
-| `core-image` | `core-images/` | `imageprompts.md` + `scripts/render_image.py` |
+| `core-image` | `core-images/` | `imageprompts.md` |
 | `core-product` | `core-cinematic/` | `CLAUDE.md` → `COMECE-AQUI.md`; `_template/`; `product-ad-cinema/` |
 | `core-dna` | `core-dna/` | `CLAUDE.md` + `scripts/render-dna-pdf.py` |
 | `core-carrossel` | `core-carrossel/` | `00-README.md` |

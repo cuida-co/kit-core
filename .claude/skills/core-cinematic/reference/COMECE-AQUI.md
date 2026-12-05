@@ -12,7 +12,7 @@ Bem-vindo ao **Universal AI Cinematic Automation** — um sistema **core-cinemat
 
 Você não precisa saber programar nem decorar comandos. Você **conversa em português** e o Claude faz o trabalho técnico: instala ferramentas, sobe imagens, gera o character sheet, monta os prompts e gera os vídeos.
 
-> **Para o Claude:** este arquivo é o seu manual de operação. Cada Parte tem blocos **`👉 O que eu faço`** — são as ações que você executa. Siga na ordem. Fale sempre **português** com o usuário; escreva **inglês** só nos prompts e comandos do Higgsfield.
+> **Para o Claude:** este arquivo é o seu manual de operação. Cada Parte tem blocos **`👉 O que eu faço`** — são as ações que você executa. Siga na ordem. Fale sempre **português** com o usuário; escreva **inglês** só nos prompts e comandos do Magnific.
 
 ---
 
@@ -42,7 +42,7 @@ Não precisa usar as palavras exatas. Descreva o que quer; o Claude entende.
 1. **Você** cria uma campanha e dá as referências (imagens **ou** texto).
 2. **O Claude** gera o **character sheet** do personagem e um **frame para cada cena**, e aprova com você — é o que trava a consistência.
 3. **Você** descreve as cenas em português.
-4. **O Claude** monta os prompts em inglês e o Higgsfield renderiza. Imagens/stills usam obrigatoriamente Nano Banana 2 (`nano_banana_2`).
+4. **O Claude** monta os prompts em inglês e o Magnific renderiza. Imagens/stills usam obrigatoriamente o modelo de imagem do Magnific.
 5. **Você** olha os resultados na pasta `output/` (numerados e limpos) e dá feedback no chat.
 6. O sistema aprende seu gosto e melhora a cada rodada.
 
@@ -57,11 +57,11 @@ Isto se faz **uma vez por computador**.
 **👉 O que eu faço (Claude):**
 
 0. Dou as boas-vindas em português, apresentando o sistema como **core-cinematic** — *"Bem-vindo ao core-cinematic, seu estúdio de automação cinematográfica."*
-1. Verifico o Higgsfield CLI: `which higgsfield`.
-2. Se não existir, instalo: `npm install -g @higgsfield/cli` (se faltar `npm`, aviso o usuário que precisa instalar o Node.js — https://nodejs.org — e paro).
-3. Login: `higgsfield auth login` — abre o navegador. Peço ao usuário, em português, que conclua o login e me avise.
-4. Carrego as skills: `higgsfield skills install`.
-5. Confirmo: `higgsfield account status` — informo ao usuário qual conta está ativa e quantos créditos tem.
+1. Verifico o Magnific: `which magnific`.
+2. Se não existir, instalo: conectar o conector `claude.ai Mag` (se faltar `npm`, aviso o usuário que precisa instalar o Node.js — https://nodejs.org — e paro).
+3. Login: conectar o conector `claude.ai Mag` — abre o navegador. Peço ao usuário, em português, que conclua o login e me avise.
+4. Carrego as skills: `conectar o conector claude.ai Mag`.
+5. Confirmo: `magnific_start` e `account_balance` — informo ao usuário qual conta está ativa e quantos créditos tem.
 
 Depois, sigo para a Parte 1.
 
@@ -144,7 +144,7 @@ O projeto tem **4 pilares de referência**. Nenhum exige imagem — cada um pode
 | **Ambiente** | onde se passa | OK — **texto é o preferido** (evita "ref bleeding") |
 | **Referência visual** | estilo / luz / mood / estética | OK — descreve o clima desejado |
 
-- **Imagem** — o usuário manda foto(s) no chat. Eu subo ao Higgsfield e uso como `--image` ref.
+- **Imagem** — o usuário manda foto(s) no chat. Eu subo ao Magnific e uso como referência ref.
 - **Texto** — o usuário descreve. Eu transformo numa descrição rica e uso no prompt. Sem upload.
 
 ### O que o usuário faz
@@ -154,15 +154,15 @@ Manda as imagens **aqui no chat** (uma ou várias) e diz o que é cada uma — m
 **👉 O que eu faço (Claude):**
 
 1. Recebo as imagens do chat e **salvo cada uma na pasta certa**: `internal/model ref/`, `internal/product ref/`, `internal/environment ref/` ou `internal/visual ref/`. Se não tiver certeza do tipo, pergunto.
-2. Para imagens de **modelo e produto**: rodo `higgsfield upload create "<arquivo>"`, extraio o **UUID** da saída e escrevo em `internal/ref-ids.md` (montando as ref stacks prontas).
-3. Para imagens de **ambiente**: abro a imagem, **olho**, e escrevo sozinho um descritor de texto denso em `internal/env-descriptors.md`. (Ambiente vai como texto no prompt, não como `--image` ref.)
+2. Para imagens de **modelo e produto**: rodo `anexar a ref (com papel escrito) "<arquivo>"`, extraio o **UUID** da saída e escrevo em `internal/ref-ids.md` (montando as ref stacks prontas).
+3. Para imagens de **ambiente**: abro a imagem, **olho**, e escrevo sozinho um descritor de texto denso em `internal/env-descriptors.md`. (Ambiente vai como texto no prompt, não como referência ref.)
 4. Para imagens de **referência visual**: abro a imagem, **olho**, e transcrevo em texto o que ela transmite (cor, luz, composição, textura, mood) em `internal/visual-references.md`. Também entra como texto no prompt.
 5. Para pilares **por texto**: não subo nada — escrevo a descrição rica no arquivo certo (`model-descriptions.md` / `product-description.md` / `env-descriptors.md` / `visual-references.md`).
 6. Ao terminar, informo em português o que organizei.
 
 **Regras que eu sigo:**
-- Só uso como `--image` ref as fichas limpas em fundo branco (personagem, produto). Imagens estilizadas/editoriais **não** viram ref — causam "frame bleed".
-- Ambiente e referência visual vão como **texto**, nunca como `--image` ref.
+- Só uso como referência ref as fichas limpas em fundo branco (personagem, produto). Imagens estilizadas/editoriais **não** viram ref — causam "frame bleed".
+- Ambiente e referência visual vão como **texto**, nunca como referência ref.
 - Teto de **8 refs** por geração no Seedance.
 
 ---
@@ -177,7 +177,7 @@ Esta parte cobre pedidos de product shot, packshot, still premium, hero product,
 
 - sistema de 3 etapas para fotos de produto que parecem produção de estúdio cara;
 - Visual Intent extraído do briefing pelo Claude;
-- geração, iteração e inpainting/refinamento via Higgsfield CLI;
+- geração, iteração e inpainting/refinamento via Magnific;
 - polish final com upscale ou nova renderização referenciada;
 - exercício completo para criar uma série de product shots profissionais.
 
@@ -186,9 +186,9 @@ Esta parte cobre pedidos de product shot, packshot, still premium, hero product,
 1. Leio `PRODUCT-SHOTS.md`.
 2. Entendo produto, promessa comercial, sensação desejada e formato final.
 3. Traduzo a ambição "R$15 mil em estúdio" em critérios práticos: set difícil, luz controlada, material visível, superfície crível, direção de arte memorável e produto fiel.
-4. Se o usuário tiver imagem do produto, salvo em `internal/product ref/`, subo com `higgsfield upload create` e registro o UUID.
+4. Se o usuário tiver imagem do produto, salvo em `internal/product ref/`, subo com anexar a ref (com papel escrito) e registro o UUID.
 5. Escrevo o **Visual Intent** em português para aprovação rápida.
-6. Transformo o Visual Intent em prompts de Nano Banana 2 em inglês.
+6. Transformo o Visual Intent em prompts de o modelo de imagem do Magnific em inglês.
 7. Gero a série padrão quando não houver pedido diferente:
    - hero impossível;
    - material / detalhe;
@@ -221,8 +221,8 @@ Eu levanto a lista de personagens (do roteiro / Parte R, ou perguntando ao usuá
 
 **👉 O que eu faço (Claude):**
 
-1. **Para cada personagem principal ou recorrente**, monto um character sheet com **Nano Banana 2** (`nano_banana_2`, `--resolution 2k`):
-   - **Se o usuário mandou imagens do personagem** → uso elas como `--image` refs e gero o grid a partir delas.
+1. **Para cada personagem principal ou recorrente**, monto um character sheet com **o modelo de imagem do Magnific** (o modelo de imagem do Magnific, `resolução 2k`):
+   - **Se o usuário mandou imagens do personagem** → uso elas como referência refs e gero o grid a partir delas.
    - **Se o usuário só descreveu** (ou não tinha personagem) → faço a **criação do personagem**: gero o grid a partir da descrição (físico, cabelo, traços, jeitão, figurino).
    - O grid trava **rosto, cabelo e estrutura** com 4 ângulos de rosto **e pelo menos um corpo inteiro** (figurino completo, calçado visível). Fundo branco, luz de estúdio, expressão neutra.
    - **Grão e textura de câmera mesmo no fundo branco** — acrescento ao prompt um grãozinho fino e textura fotográfica de câmera. Custa nada e faz diferença: se o usuário gerar uma história direto do character sheet, sem passar pelos frames, ele já sai com textura cinematográfica boa em vez de plástico liso.
@@ -230,15 +230,15 @@ Eu levanto a lista de personagens (do roteiro / Parte R, ou perguntando ao usuá
 2. **Salvo cada character sheet em `output/`**, numerado (ex.: `01-character-sheet-{personagem}.png`).
 3. **Pergunto ao usuário, no chat:** *"Os character sheets estão em `output/`. Estão bons assim? Posso seguir para as imagens da campanha?"*
 4. **Se rejeitado** → classifico a mudança (pontual ou estrutural — ver Parte 4 → "Sheet/frame rejeitado") e ajusto: edito o próprio sheet ou gero de novo. Repito até aprovar.
-5. **Quando aprovado** → subo cada character sheet ao Higgsfield (`higgsfield upload create`), guardo o UUID em `internal/ref-ids.md` como a **referência de identidade oficial** daquele personagem. A partir daqui, cada personagem entra com a sua ficha em toda geração em que aparece.
+5. **Quando aprovado** → subo cada character sheet ao Magnific (anexar a ref (com papel escrito)), guardo o UUID em `internal/ref-ids.md` como a **referência de identidade oficial** daquele personagem. A partir daqui, cada personagem entra com a sua ficha em toda geração em que aparece.
 
 Um character sheet por personagem. A roupa que aparece na ficha é só um padrão — pode ser sobreposta na campanha (ver Parte 4).
 
 ---
 
-## PARTE 4 — Frames das cenas (stills com Nano Banana 2) ⚠️ ETAPA-TRAVA
+## PARTE 4 — Frames das cenas (stills com o modelo de imagem do Magnific) ⚠️ ETAPA-TRAVA
 
-Os **frames** são os stills que ancoram cada cena — gerados com Nano Banana 2 misturando o character sheet + a roupa + o cenário + o estilo. Eles têm dois papéis: são o entregável de imagem **e** são o **primeiro frame de cada vídeo** (Parte 5).
+Os **frames** são os stills que ancoram cada cena — gerados com o modelo de imagem do Magnific misturando o character sheet + a roupa + o cenário + o estilo. Eles têm dois papéis: são o entregável de imagem **e** são o **primeiro frame de cada vídeo** (Parte 5).
 
 ### Por que um frame por cena (continuidade)
 
@@ -256,14 +256,14 @@ A regra: **um frame aprovado para cada cena / sequência da história.** Cada fr
 4. Aplico a **regra de roupa** (abaixo).
 5. Escrevo o prompt em **inglês** + tags de acabamento cinematográfico (abaixo).
 6. **Mostro o plano ao usuário em português antes de disparar** e espero ok.
-7. **Disparo em fila** (ver abaixo). Modelo obrigatório para imagens: `nano_banana_2` (Nano Banana 2, `--resolution 2k`) para variações e frames finais.
+7. **Disparo em fila** (ver abaixo). Modelo obrigatório para imagens: o modelo de imagem do Magnific (2k) para variações e frames finais.
 8. **Salvo os frames em `output/`**, numerados e com nome curto (ex.: `02-cena1-festa.png`, `03-cena2-rua.png`). Logs do CLI vão para `internal/logs/`.
 9. Registro em `internal/prompt-log.md` e `internal/feedback.md` (Status `⏳ Pendente`).
 10. **Mostro os frames e peço aprovação de cada um.** Só com os frames aprovados eu sigo para o vídeo (Parte 5).
 
-### 🎞️ Acabamento cinematográfico (Nano Banana 2)
+### 🎞️ Acabamento cinematográfico (o modelo de imagem do Magnific)
 
-Ao gerar frames/stills com Nano Banana 2, eu **sempre** dou um acabamento cinematográfico ao prompt. O modelo entende bem essa linguagem e o resultado fica muito melhor. É reforço de backend — não preciso poluir o plano que mostro ao usuário com isto.
+Ao gerar frames/stills com o modelo de imagem do Magnific, eu **sempre** dou um acabamento cinematográfico ao prompt. O modelo entende bem essa linguagem e o resultado fica muito melhor. É reforço de backend — não preciso poluir o plano que mostro ao usuário com isto.
 
 **O que entra em todo prompt de frame:**
 - **IMAX / grande formato** — `cinematic IMAX camera, 16mm film grain`. Se `IMAX` disparar `ip_detected`, troco por `large-format cinematic camera`, mantendo o grão 16mm.
@@ -275,19 +275,19 @@ Ao gerar frames/stills com Nano Banana 2, eu **sempre** dou um acabamento cinema
 
 **Limite de tamanho — regra dura:** o prompt do frame tem **no máximo 1.500 caracteres**; miro em **1.200–1.450**. Corto adjetivos e detalhes decorativos — **preservo as decisões físicas** (luz, lente, ângulo, stock, geometria).
 
-> A base de conhecimento que sustenta a construção do frame — inferência de look, filosofia de fotografia, POST BEHAVIOR — está em `seedance-prompt-framework.md` → "Nano Banana 2 — construção do prompt de frame". É **uso interno**: me ajuda a montar o prompt, não vai para dentro dele.
+> A base de conhecimento que sustenta a construção do frame — inferência de look, filosofia de fotografia, POST BEHAVIOR — está em `seedance-prompt-framework.md` → "o modelo de imagem do Magnific — construção do prompt de frame". É **uso interno**: me ajuda a montar o prompt, não vai para dentro dele.
 
 ### ⚡ Geração em fila — nunca um job de cada vez
 
-Gerar fica lento se for sequencial (disparar um, esperar terminar, disparar o próximo). A renderização acontece nos servidores do Higgsfield, então o certo é **submeter o batch inteiro primeiro** e só depois coletar. Eu sempre faço em **duas fases**, num script em disco:
+Gerar fica lento se for sequencial (disparar um, esperar terminar, disparar o próximo). A renderização acontece nos servidores do Magnific, então o certo é **submeter o batch inteiro primeiro** e só depois coletar. Eu sempre faço em **duas fases**, num script em disco:
 
-**Fase 1 — submeter tudo (rápido):** para cada item do batch rodo `higgsfield generate create <modelo> … --json` **sem `--wait`**. Cada chamada volta na hora com um `job_id`. Em segundos, o batch inteiro já está renderizando em paralelo no servidor.
+**Fase 1 — submeter tudo (rápido):** para cada item do batch rodo `images_generate` **sem espera**. Cada chamada volta na hora com um `ID da geração`. Em segundos, o batch inteiro já está renderizando em paralelo no servidor.
 
-**Fase 2 — coletar:** com os `job_id` na mão, uso `higgsfield generate wait <job_id>` para cada um, baixo o resultado quando fica pronto e salvo numerado em `output/`.
+**Fase 2 — coletar:** com os `ID da geração` na mão, uso `creations_wait <ID da geração>` para cada um, baixo o resultado quando fica pronto e salvo numerado em `output/`.
 
 Resultado: 6 itens saem em ≈ o tempo do mais lento, não na soma dos 6. Rodo o script em segundo plano e vou avisando o usuário conforme as coisas ficam prontas.
 
-> **Nunca** uso `--wait` num job sozinho e fico parado esperando para então disparar o próximo. Submeto tudo, depois colho.
+> **Nunca** uso espera num job sozinho e fico parado esperando para então disparar o próximo. Submeto tudo, depois colho.
 
 ### 🧥 Regra de roupa
 
@@ -301,7 +301,7 @@ A stack base da campanha é **character sheet + produto + ambiente**. O que o pe
 
 Quando o usuário não gosta de um frame (ou character sheet) e pede alteração, **antes de regenerar eu classifico a mudança** — regerar do zero é mais lento, gasta mais crédito e pode jogar fora o que já estava bom.
 
-- **Mudança pontual** — um detalhe localizado: trocar a cor de um objeto, tirar/ajustar um elemento, mudar uma expressão, corrigir uma mão, limpar o fundo. O frame no geral está bom. → **Não regero.** Mando o **próprio frame** de volta ao Nano Banana 2 como `--image` e peço só a alteração pedida. Preserva tudo o que já estava aprovado.
+- **Mudança pontual** — um detalhe localizado: trocar a cor de um objeto, tirar/ajustar um elemento, mudar uma expressão, corrigir uma mão, limpar o fundo. O frame no geral está bom. → **Não regero.** Mando o **próprio frame** de volta ao o modelo de imagem do Magnific como referência e peço só a alteração pedida. Preserva tudo o que já estava aprovado.
 - **Mudança estrutural** — algo de fundo: enquadramento/ângulo errado, personagem ou figurino errado, cena/ambiente trocado, luz e mood que não batem. → **Regero o frame** do zero, com a ref stack e o prompt corrigidos.
 
 Na dúvida, digo ao usuário o que entendi (*"isso é um ajuste pontual, dá pra fazer sem regerar"* / *"isso muda a estrutura, vou regerar"*) e sigo. O mesmo critério vale para o character sheet (Parte 3).
@@ -406,16 +406,16 @@ Toda vez que o usuário abrir o projeto:
 2. **Character sheet de todo personagem principal/recorrente — com corpo inteiro.** Cada personagem que volta em mais de uma cena tem sua própria ficha, e o grid sempre inclui um **ângulo de corpo inteiro** (calçado e figurino completos). Personagem recorrente sem ficha derrapa e quebra o filme (Parte 3).
 3. **Regra de roupa:** produto-vestimenta sobrepõe a roupa do character sheet e vai vestido no personagem (Parte 4).
 4. **Referência por imagem é opcional** — qualquer pilar pode ser texto.
-5. **Refs `--image` só de fundo branco** (personagem, produto). Ambiente e referência visual sempre como **texto**.
+5. **Refs referência só de fundo branco** (personagem, produto). Ambiente e referência visual sempre como **texto**.
 6. **Teto de 8 refs** por geração no Seedance.
-7. **Nano Banana 2 sempre em `2k`** (`4k` só quando explicitamente pedido) **+ acabamento cinematográfico** — IMAX/grande formato, grão 16mm, ângulo inusitado, blocos `POST BEHAVIOR:` e `COMPOSITIONAL GEOMETRY:`. Prompt de frame **no máx. 1.500 caracteres** (Parte 4).
-8. **Geração sempre em fila** — submeto o batch inteiro de uma vez (`create … --json` sem `--wait`), depois coleto (`wait`). Nunca um job de cada vez (Parte 4).
+7. **o modelo de imagem do Magnific sempre em `2k`** (`4k` só quando explicitamente pedido) **+ acabamento cinematográfico** — IMAX/grande formato, grão 16mm, ângulo inusitado, blocos `POST BEHAVIOR:` e `COMPOSITIONAL GEOMETRY:`. Prompt de frame **no máx. 1.500 caracteres** (Parte 4).
+8. **Geração sempre em fila** — submeto o batch inteiro de uma vez (`images_generate` sem espera), depois coleto (`creations_wait`). Nunca um job de cada vez (Parte 4).
 9. **`output/` fica limpo** — só resultados numerados. Logs e dados vão para `internal/`.
 10. **Retry 1x antes de reescrever** quando der flag NSFW.
 11. **Todo prompt de vídeo termina com `No music.`**
 12. **Filme acima de 15s** = dividir em segmentos de 15s, gerar em fila, montar com FFmpeg + passada de QC (Parte 5).
 13. **Roteiro antes da campanha (quando precisa):** curta/comercial/clipe sem história fechada passa pela Parte R (Script AI); o roteiro vive em `internal/roteiro.md`.
-14. **Conversa com o usuário em português; prompts e comandos do Higgsfield em inglês.**
+14. **Conversa com o usuário em português; prompts e comandos do Magnific em inglês.**
 
 ---
 
@@ -447,7 +447,7 @@ Universal AI Cinematic Automation/
 
 ## ✅ Checklist de execução para o Claude
 
-- [ ] Estou falando **português** com a pessoa e **inglês** nos comandos do Higgsfield?
+- [ ] Estou falando **português** com a pessoa e **inglês** nos comandos do Magnific?
 - [ ] O CLI está instalado e logado? (Parte 0)
 - [ ] Curta/roteiro sem história fechada: passei pela **Parte R** (Script AI) e salvei o roteiro em `internal/roteiro.md`?
 - [ ] Existe uma **campanha ativa**? Estou trabalhando em `campaigns/{nome}/`?

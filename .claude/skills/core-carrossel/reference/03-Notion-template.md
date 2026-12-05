@@ -72,7 +72,7 @@ Dentro:
 Em ordem (emojis exatos — agente cria por API):
 
 1. `🏷️ Brand Identity` — conteúdo de `01-Brand-Identity.md`, populado com as variáveis do wizard. **A logo PNG é anexada aqui pelo usuário depois.**
-2. `🔐 Configuração` — página de ambiente (ver seção abaixo). Criada com checklist de Higgsfield CLI; o usuário não cola chave de geração.
+2. `🔐 Configuração` — página de ambiente (ver seção abaixo). Criada com checklist de Magnific; o usuário não cola chave de geração.
 3. `📋 Fontes de notícia` — conteúdo de `04-Fontes-noticias.md`, populado com lista do wizard de fontes
 4. `📚 Manual editorial` — conteúdo de `05-Manual-Editorial.md`, com `{brand_*}` interpolado
 5. `🎯 Engine de headlines` — conteúdo de `06-Engine-de-Headlines.md`
@@ -86,7 +86,7 @@ Em ordem (emojis exatos — agente cria por API):
 
 ## Página `🔐 Configuração` — detalhada
 
-Página privada que centraliza o checklist de ambiente. O R2 não lê chave externa de geração. Ele valida o login local do Higgsfield CLI com `higgsfield account status`.
+Página privada que centraliza o checklist de ambiente. O R2 não lê chave externa de geração. Ele valida o login local do Magnific com `magnific_start` e `account_balance`.
 
 O agente cria a página com este conteúdo:
 
@@ -96,17 +96,14 @@ O agente cria a página com este conteúdo:
 ⚠️ PÁGINA PRIVADA — não compartilhe. Mantenha este workspace Notion
 restrito a você. Quem tem acesso a esta página tem suas chaves de API.
 
-## Higgsfield CLI (obrigatório pro R2)
+## Magnific (obrigatório pro R2)
 
 Checklist:
 
 ​```
-HIGGSFIELD_CLI=installed
-HIGGSFIELD_LOGIN=done
-HIGGSFIELD_IMAGE_MODEL=gpt_image_2
 ​```
 
-O login é feito localmente com `higgsfield auth login`. Não usamos Higgs MCP.
+O login é feito no conector `claude.ai Mag`. 
 
 ## Chaves opcionais (R1 — busca de notícias)
 
@@ -118,9 +115,9 @@ MICROLINK_API_KEY=
 Deixe vazio se não tiver. R1 funciona sem — só pula esses níveis da cascata.
 ```
 
-**Como o R2 lê:** usa esta página como checklist humano, mas a validação real acontece no shell com `higgsfield account status`. Se falhar, o R2 para com erro claro pedindo instalação ou login.
+**Como o R2 lê:** usa esta página como checklist humano, mas a validação real acontece no shell com `magnific_start` e `account_balance`. Se falhar, o R2 para com erro claro pedindo instalação ou login.
 
-> **Nota de segurança:** nao guardar token de geração no Notion. O Higgsfield fica autenticado localmente pelo CLI.
+> **Nota de segurança:** nao guardar token de geração no Notion. O Magnific fica autenticado localmente pelo CLI.
 
 ---
 

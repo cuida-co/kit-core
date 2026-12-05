@@ -61,7 +61,7 @@ R1 roda no **sandbox da cloud Anthropic**. O sandbox **bloqueia requisições HT
 - ✅ WebFetch
 - ✅ MCP Notion (notion-fetch, notion-search, notion-create-pages, notion-update-page)
 
-> R1 não usa Bash, Drive, nem render visual. Render fica com R2 Local + Higgsfield CLI.
+> R1 não usa Bash, Drive, nem render visual. Render fica com R2 Local + Magnific.
 
 ### Permissões
 Deixe o permission mode **automático** (não "Ask Permissions"). Routine que pede confirmação não roda sozinha.

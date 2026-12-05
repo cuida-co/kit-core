@@ -10,7 +10,7 @@
 
 ## O que esta página faz
 
-Define os princípios visuais universais do carrossel — hierarquia, ritmo, anti-patterns. Esses princípios **viram texto descritivo no prompt do GPT Image 2 (`gpt_image_2`)** quando a R2 gera os slides.
+Define os princípios visuais universais do carrossel — hierarquia, ritmo, anti-patterns. Esses princípios **viram texto descritivo no prompt do o modelo de imagem do Magnific** quando a R2 gera os slides.
 
 > **Importante:** a estética específica (fonte, paleta, mood) **não vive aqui** — vive na página `🖼️ Referências visuais`, que você edita quando quiser mudar o visual do feed. Esta página é a parte que **não muda** entre estéticas.
 >
@@ -20,8 +20,8 @@ Define os princípios visuais universais do carrossel — hierarquia, ritmo, ant
 
 ## Especificações técnicas fixas
 
-- **Dimensão final:** o PNG original retornado pelo Higgsfield CLI. Não fazer downscale, crop, resize ou conversão para 1080×1350.
-- **Dimensão de geração:** Higgsfield CLI com `--aspect_ratio "3:4"` e `--resolution "2k"`. Não usar parâmetro legado de tamanho fixo. Se o arquivo vier em dimensão alta (ex.: ~1856px na maior aresta), entregue assim.
+- **Dimensão final:** o PNG original retornado pelo Magnific. Não fazer downscale, crop, resize ou conversão para 1080×1350.
+- **Dimensão de geração:** Magnific com formato 4:5 e resolução 2k. Não usar parâmetro legado de tamanho fixo. Se o arquivo vier em dimensão alta (ex.: ~1856px na maior aresta), entregue assim.
 - **Resolução:** 72 DPI
 - **Formato de output:** PNG
 - **Espaço de cor:** sRGB
@@ -39,7 +39,7 @@ Todo slide tem exatamente 3 níveis de leitura. Nunca mais, nunca menos.
 | **2 — Contexto** | O que explica a âncora | Médio: body text, parágrafos |
 | **3 — Metadata** | O que organiza sem competir | Menor: tag de seção, handle, assinatura visual discreta |
 
-**Regra de prompt:** quando a R2 monta o prompt do slide, sempre descreve explicitamente os 3 níveis ao GPT Image 2. Exemplo:
+**Regra de prompt:** quando a R2 monta o prompt do slide, sempre descreve explicitamente os 3 níveis ao o modelo de imagem do Magnific. Exemplo:
 
 ```
 Hierarchy:
@@ -161,7 +161,7 @@ DARK_BG        = #1B1411  (warm dark)
 
 ## Componentes visuais — quando usar cada um
 
-Cada slide pode usar **um componente visual** dependendo do conteúdo. A R2 descreve o componente escolhido no prompt do GPT Image 2.
+Cada slide pode usar **um componente visual** dependendo do conteúdo. A R2 descreve o componente escolhido no prompt do o modelo de imagem do Magnific.
 
 ### Card (slides com citação ou lista curta)
 **Usar quando:** texto precisa de destaque extra, ou lista de 2-3 itens dentro do slide.

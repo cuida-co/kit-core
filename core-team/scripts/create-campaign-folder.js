@@ -101,7 +101,7 @@ writeIfMissing(path.join(projectDir, 'refs', 'kv', 'LEIA-ME.md'), `# Referencias
 
 Coloque aqui referencias de KV/campanha, com preferencia por imagem + lettering.
 
-Essas referencias serao enviadas ao \`gpt_image_2\` como guia de estilo, hierarquia, composicao e densidade tipografica.
+Essas referencias serao enviadas ao \`Magnific\` como guia de estilo, hierarquia, composicao e densidade tipografica.
 
 Regra: nao copiar texto, imagem, logo, personagem, produto ou layout exato da referencia.
 `);

@@ -34,7 +34,7 @@ Workflow: {{WORKFLOW_SUMMARY}}
 5. Se o usuário aprovar uma mudança de estilo, voz ou workflow, atualize o `DNA.md`.
 6. Depois de qualquer ajuste relevante, regenere `resultado/DNA.pdf`.
 7. Depois de qualquer ajuste relevante, teste gerando uma nova versão curta.
-8. Se o pedido envolver imagem ou vídeo real, siga a premissa do projeto: Higgsfield CLI como base principal.
+8. Se o pedido envolver imagem ou vídeo real, siga a premissa do projeto: Magnific como base principal.
 
 ---
 

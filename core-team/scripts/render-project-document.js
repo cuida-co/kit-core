@@ -28,7 +28,7 @@ const TECHNICAL_LINE_PATTERNS = [
   /\b(codinome interno|data de abertura|modo de entrada|substitui:|arquivada|documentos?)\b/i,
   /\b(markdown|\.md\b|\.yaml\b|\.yml\b|\.json\b|\.html\b|\.txt\b)\b/i,
   /\b(internal\/|output\/|squads\/|assets\/|ads\/|final\/|derivadas\/|refs\/|input\/|calendar\/)\b/i,
-  /\b(higgsfield|nano banana|prompts?|metadata|bash|comando|command|mcp|api|batch|cr[eé]ditos?|serverside|retries)\b/i,
+  /\b(magnific|magnific|prompts?|metadata|bash|comando|command|mcp|api|batch|cr[eé]ditos?|serverside|retries)\b/i,
   /\b(disparar|gerar|gera[cç][aã]o)\s+(batch|visual|imagem|imagens)\b/i,
   /^\s*[-*]\s*\[[ x]\]/i,
   /^\s*[├└│]/,

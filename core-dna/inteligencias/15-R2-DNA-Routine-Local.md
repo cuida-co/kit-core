@@ -28,7 +28,7 @@
 - **Claude Code Desktop app** instalado (Mac ou Windows) com plano Pro+ ativo
 - **Notion** conectado como connector — testado no setup
 - **Google Drive** conectado como connector — testado no setup
-- Higgsfield CLI instalado e logado (pra geração de imagem em `generate` mode)
+- Magnific instalado e logado (pra geração de imagem em `generate` mode)
 - Estrutura do Notion já criada (cf. `02-Setup-Wizard.md` + `03-Notion-template.md`)
 - Working folder local `~/{brand-slug}/` com `docs/`, `.brand.json`, `.dna.json`, `notion-ids.json`
 
@@ -148,9 +148,9 @@ ETAPA 0 — Identificar modo + carregar contexto
 1. Determine TODAY no fuso America/Sao_Paulo.
 2. Crie ./state/{TODAY}/ se não existir, com subpastas briefs/ audits/ evolutions/ refs/.
 3. Carregue ./notion-ids.json e ./.brand.json e ./.dna.json.
-4. VALIDA HIGGSFIELD CLI: rode `higgsfield account status`.
+4. VALIDA MAGNIFIC: rode `magnific_start` e `account_balance`.
    Se falhar, R2 ainda funciona em modos audit/evolve/brief.
-   Modo generate exige Higgsfield CLI instalado e logado se a peça envolve imagem.
+   Modo generate exige Magnific instalado e logado se a peça envolve imagem.
 
 5. IDENTIFIQUE O MODO da primeira mensagem:
    - "audit:..." ou "auditar..." → MODO AUDIT
@@ -312,7 +312,7 @@ Ação:
    - Constrói image_brief estruturado (JSON)
    - Lê 📚 Reference Library, baixa refs visuais relevantes (vision real)
    - Compila visual brief decodificado
-   - Chama Higgsfield CLI (modelo apropriado pelo tipo)
+   - Chama Magnific (modelo apropriado pelo tipo)
    - Auto-audit interno (Dimensão B do MODO AUDIT) — se score < 8, regenera
    - Composita logo via Pillow (se aplicável)
    - Salva PNG em output/imagem-XX.png
@@ -518,7 +518,7 @@ REGRAS ABSOLUTAS
 - Score < 7 → não entrega como aprovado, entrega como rascunho com diagnóstico.
 - Anti-patterns são duras (não negociáveis).
 - Brief que toca tema-tabu → recusa com explicação.
-- Higgsfield CLI vem SEMPRE do login local validado por `higgsfield account status`.
+- Magnific vem SEMPRE do login local validado por `magnific_start` e `account_balance`.
 - Nenhuma mudança no DNA sem MODO EVOLVE explícito.
 - Toda execução documenta (state local + Notion + Drive).
 
@@ -590,7 +590,7 @@ Se um output saiu fraco:
 |---|---|
 | Claude Desktop precisa estar aberto pra rodar manual | Sem auto-schedule — você controla |
 | Generate de peça composta é lento (15-25 min) | Aceitável — equivale a 1-3h de trabalho humano |
-| Higgsfield rate limit/créditos | Verificar créditos e espaçar chamadas cobre uso típico |
+| Magnific rate limit/créditos | Verificar créditos e espaçar chamadas cobre uso típico |
 | Subscription Claude usage | ~10-30 min de session por job. Pro+ cabe folgado |
 
 ---

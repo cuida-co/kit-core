@@ -15,7 +15,7 @@ outputFile: squads/team/output/internal/storyboard.md
 - `squads/team/pipeline/data/campaign-delivery-system.md` — plataforma narrativa, KV e desdobramentos de campanha
 - `squads/team/pipeline/data/expertise/storyboarder.md` — repertório avançado de narrativa visual, grid, continuidade e previsualização estática
 
-Geração visual: quando um KV ou peça com lettering precisar ser produzido por IA, use Higgsfield CLI + `gpt_image_2` com a referência de KV enviada por `--image`. Quando uma imagem solta sem lettering precisar ser produzida, use Higgsfield CLI + Nano Banana 2. `image-creator` pode ser usado apenas como apoio conceitual, nunca como provedor final da campanha.
+Geração visual: quando um KV ou peça com lettering precisar ser produzido por IA, use Magnific com a referência de KV enviada por referência. Quando uma imagem solta sem lettering precisar ser produzida, use Magnific. `image-creator` pode ser usado apenas como apoio conceitual, nunca como provedor final da campanha.
 
 ## Instructions
 
@@ -26,7 +26,7 @@ Geração visual: quando um KV ou peça com lettering precisar ser produzido por
 3. Verifique **continuidade visual e emocional**: cor dominante, posição do sujeito, eyeline, energia dominante e papel do produto/personagem. Saltos abruptos = redo.
 4. Para conteúdo estático (carrossel), defina o **grid de cada slide** e a **hierarquia visual** (o que o olho lê primeiro).
 5. Marque os quadros que precisam de **asset visual específico** (lista para Producer).
-6. Indique peças onde **mock visual** vale a pena e especifique prompt, aspect ratio, resolucao e pasta de saida. KV e peças com texto usam `gpt_image_2`; imagens soltas usam Nano Banana 2.
+6. Indique peças onde **mock visual** vale a pena e especifique prompt, aspect ratio, resolucao e pasta de saida. KV e peças com texto usam o modelo de imagem do Magnific; imagens soltas usam o modelo de imagem do Magnific.
 7. Para campanha completa, escreva como o storyboard desdobra o KV e a plataforma narrativa: posts principais, anuncios, thumbnails, email e aplicações.
 
 ### Decision Criteria
@@ -60,9 +60,9 @@ Geração visual: quando um KV ou peça com lettering precisar ser produzido por
 - Quadro X: ...
 - Quadro Y: ...
 
-## Peças para Higgsfield
-- KV/peça com lettering: prompt integrado para `gpt_image_2`, aspect ratio, resolucao, referencias de KV enviadas por `--image`, output esperado
-- Imagem solta sem lettering: prompt visual para Nano Banana 2, aspect ratio, resolucao, referencias, output esperado
+## Peças para Magnific
+- KV/peça com lettering: prompt integrado para o modelo de imagem do Magnific, aspect ratio, resolucao, referencias de KV enviadas por referência, output esperado
+- Imagem solta sem lettering: prompt visual para o modelo de imagem do Magnific, aspect ratio, resolucao, referencias, output esperado
 
 ## Continuidade
 - Eyeline: ...
@@ -109,9 +109,9 @@ Geração visual: quando um KV ou peça com lettering precisar ser produzido por
 - **Relação com próxima peça**: abre a lista sem entregar tudo
 
 ## Assets visuais necessários (para Operação)
-- Quadro 1: referência de KV com imagem + lettering enviada pelo usuário; logotipo/assinatura oficial; prompt integrado `gpt_image_2`
-- Quadro 2: adaptação vertical via `gpt_image_2` com mesma referência de KV
-- Quadro 3: ícones ou mock-ups sem lettering via Nano Banana 2, se necessários
+- Quadro 1: referência de KV com imagem + lettering enviada pelo usuário; logotipo/assinatura oficial; prompt integrado o modelo de imagem do Magnific
+- Quadro 2: adaptação vertical via Magnific com mesma referência de KV
+- Quadro 3: ícones ou mock-ups sem lettering via Magnific, se necessários
 
 ## Continuidade
 - Direção de leitura: headline primeiro, prova depois, CTA por último
@@ -134,6 +134,6 @@ Geração visual: quando um KV ou peça com lettering precisar ser produzido por
 - [ ] Continuidade visual verificada (eyeline, cor, sujeito)
 - [ ] Continuidade emocional verificada
 - [ ] Lista de assets visuais para Producer anexada
-- [ ] Peças com lettering especificam Higgsfield CLI + `gpt_image_2`, referência de KV por `--image`, aspect ratio, resolucao e output
-- [ ] Imagens soltas sem lettering especificam Higgsfield CLI + Nano Banana 2, aspect ratio, resolucao e output
+- [ ] Peças com lettering especificam Magnific, referência de KV por referência, aspect ratio, resolucao e output
+- [ ] Imagens soltas sem lettering especificam Magnific, aspect ratio, resolucao e output
 - [ ] Desdobramentos de campanha conectados ao KV

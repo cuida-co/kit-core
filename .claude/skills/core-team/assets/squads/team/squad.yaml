@@ -25,7 +25,7 @@ data:
   - pipeline/data/domain-framework.md
   - pipeline/data/campaign-delivery-system.md
   - pipeline/data/image-prompt-system.md
-  - pipeline/data/gpt-image-kv-system.md
+  - pipeline/data/kv-system.md
   - pipeline/data/headline-intelligence-system.md
   - pipeline/data/quality-criteria.md
   - pipeline/data/output-examples.md

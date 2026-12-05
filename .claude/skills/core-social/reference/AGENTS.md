@@ -27,11 +27,11 @@ O arquivo `${SOCIAL_HOME}/.Codex/skills/desdobrar/SKILL.md` existe apenas como c
 ## Regras principais
 
 - O fluxo e white label. Nao usar exemplos, textos, imagens ou marcas antigas como default.
-- Todo desdobramento visual usa Higgsfield CLI + `gpt_image_2`.
+- Todo desdobramento visual usa Magnific.
 - Desdobramento nao e redesign: preserve a identidade visual, a fonte, as cores, os elementos graficos, o logo/assinatura do usuario e a logica de composicao da arte-mae.
-- Toda geracao visual recebe a mesma arte-mae por `--base`, que entra como primeira referencia enviada ao GPT Image 2.
-- Use `--reference-mode base-only` como padrao. So use `--reference-mode all` quando as outras imagens forem deliberadamente parte do mesmo sistema visual.
-- Prompt visual deve ser curto: formato destino, texto exato e ajustes permitidos. O GPT Image 2 ja entende a imagem enviada.
+- Toda geracao visual recebe a mesma arte-mae por `--base`, que entra como primeira referencia enviada ao o modelo de imagem do Magnific.
+- Use `referência-mode base-only` como padrao. So use `referência-mode all` quando as outras imagens forem deliberadamente parte do mesmo sistema visual.
+- Prompt visual deve ser curto: formato destino, texto exato e ajustes permitidos. O o modelo de imagem do Magnific ja entende a imagem enviada.
 - Os elementos visiveis da arte-mae devem permanecer em Feed e LinkedIn: foto/fundo, fonte, paleta, logo, grafismos e composicao. Variar formato e texto nao pode virar uma nova direcao visual.
 - Stories sao excecao controlada: os 3 frames usam a arte-mae como identidade, mas precisam ter textos e imagens/backgrounds diferentes. A imagem de fundo nao pode ser igual nos 3. Pode variar crop, cena, fundo, angulo, pose, iluminacao e area de texto, mantendo campanha, marca, fonte, paleta e linguagem.
 - As imagens finais devem nascer integradas: imagem + design + lettering + texto no mesmo render.
@@ -43,7 +43,7 @@ O arquivo `${SOCIAL_HOME}/.Codex/skills/desdobrar/SKILL.md` existe apenas como c
 ## Fluxo minimo
 
 1. Validar que `${SCRIPT}` existe.
-2. Rodar `python3 "${SCRIPT}" check-cli`.
+2. Conferir o conector Magnific (`magnific_start`).
 3. Rodar `python3 "${SCRIPT}" prep "${INPUT_FOLDER}"`.
 4. Analisar visualmente as imagens de entrada e escolher uma arte-mae.
 5. Criar prompts curtos: formato destino + texto exato + o que preservar.

@@ -36,8 +36,14 @@ mkdir -p "core-output/image/{project_slug}"
 
 6. Pré-flight do CLI (conduza o usuário ao login se faltar, sem expor stack trace):
 
-```bash
-python3 "$HOME/.claude/skills/core-image/scripts/render_image.py" check-cli
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 7. Renderize pelo Magnific seguindo a skill `core-magnific`: simule o custo, espere o OK e gere uma imagem por vez, mostrando progresso (`Gerando imagem 1/N...`). Salve prompt, parâmetros, IDs e arquivo em `core-output/image/{project_slug}/`.

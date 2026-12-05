@@ -41,7 +41,7 @@ Operação fala em tabelas, não em prosa. Quando precisa de texto corrido, vai 
 
 8. **Pasta organizada é parte da entrega**: campanha sem estrutura de arquivos vira dependencia de memoria humana. Operação cria a arvore de entrega e registra onde cada asset deve morar.
 
-9. **Prompt tambem e asset**: KV gerado por IA precisa guardar prompt, modelo `gpt_image_2`, provider `higgsfield_cli`, referencia de KV, proporcao, resolucao, output e criterio de aprovacao. Imagem solta sem lettering precisa guardar prompt, modelo `nano_banana_2`, provider, proporcao, resolucao, referencias, output e criterio. Sem isso, nao ha reproducibilidade.
+9. **Prompt tambem e asset**: KV gerado por IA precisa guardar prompt, modelo o modelo de imagem do Magnific, provider `magnific`, referencia de KV, proporcao, resolucao, output e criterio de aprovacao. Imagem solta sem lettering precisa guardar prompt, modelo o modelo de imagem do Magnific, provider, proporcao, resolucao, referencias, output e criterio. Sem isso, nao ha reproducibilidade.
 
 ## Operational Framework
 
@@ -51,7 +51,7 @@ Operação fala em tabelas, não em prosa. Quando precisa de texto corrido, vai 
 
 2. **Listar assets com tipo e especificação técnica**: Para cada asset identificado, Operação registra: nome descritivo, tipo (KV/foto/ilustração/fonte/logo/referência/anúncio/aplicação), especificação técnica mínima necessária (resolução, proporção, formato de arquivo, licença exigida).
 
-3. **Identificar fonte de obtenção de cada asset**: Para cada asset, decide e registra o caminho: (a) gerar KV/anuncio com lettering via Higgsfield CLI + `gpt_image_2` com referencia de KV por `--image`; (b) gerar imagem solta sem lettering via Higgsfield CLI + Nano Banana 2; (c) buscar com `image-fetcher` quando o asset existe em acervo ou banco de imagens; (d) capturar/produzir quando exige produto real, pessoa ou locação; (e) comprar em banco licenciado quando copyright é exigência de compliance; (f) buscar no acervo do cliente quando o brief menciona material já existente.
+3. **Identificar fonte de obtenção de cada asset**: Para cada asset, decide e registra o caminho: (a) gerar KV/anuncio com lettering via Magnific com referencia de KV por referência; (b) gerar imagem solta sem lettering via Magnific; (c) buscar com `image-fetcher` quando o asset existe em acervo ou banco de imagens; (d) capturar/produzir quando exige produto real, pessoa ou locação; (e) comprar em banco licenciado quando copyright é exigência de compliance; (f) buscar no acervo do cliente quando o brief menciona material já existente.
 
 4. **Atribuir responsável e prazo a cada asset**: Para cada asset, registra: quem executa a obtenção (agente ou função humana) e até quando precisa estar disponível para não bloquear a edição. O prazo é calculado subtraindo o lead time da fonte do horário de início previsto da edição.
 
@@ -66,7 +66,7 @@ Operação fala em tabelas, não em prosa. Quando precisa de texto corrido, vai 
 
 ### Decision Criteria
 
-- **Quando gerar via IA vs. buscar em banco**: gerar via IA quando o asset é conceitual, ilustrativo ou decorativo e não exige copyright rastreável. KV e anúncio com lettering usam `gpt_image_2`; imagem solta sem lettering usa Nano Banana 2. Buscar em banco quando o asset precisa de licença comercial documentada (publicidade regulada, mercado financeiro, saúde) ou quando a qualidade fotográfica real é critério de aprovação do cliente.
+- **Quando gerar via IA vs. buscar em banco**: gerar via IA quando o asset é conceitual, ilustrativo ou decorativo e não exige copyright rastreável. KV e anúncio com lettering usam o modelo de imagem do Magnific; imagem solta sem lettering usa o modelo de imagem do Magnific. Buscar em banco quando o asset precisa de licença comercial documentada (publicidade regulada, mercado financeiro, saúde) ou quando a qualidade fotográfica real é critério de aprovação do cliente.
 
 - **Quando capturar vs. usar asset de banco**: capturar quando o storyboard exige produto real, rosto específico, locação identificável ou versão do produto que não existe em banco. Usar banco quando a cena é genérica o suficiente para ser substituída por material licenciado sem perda de conceito aprovado.
 
@@ -91,7 +91,7 @@ Operação fala em tabelas, não em prosa. Quando precisa de texto corrido, vai 
 - **fonte**: canal específico de obtenção do asset — IA, banco, acervo, gravação, compra.
 - **manifesto**: lista final de assets com caminho, funcao, origem, status e pendencias.
 - **continuidade**: restricoes de visual que preservam a coerencia entre imagens.
-- **referencia de KV**: imagem de KV/campanha com lettering enviada ao `gpt_image_2` por `--image` para orientar estilo, hierarquia e composicao sem copiar conteudo.
+- **referencia de KV**: imagem de KV/campanha com lettering enviada ao o modelo de imagem do Magnific por referência para orientar estilo, hierarquia e composicao sem copiar conteudo.
 - **proporcao**: 9:16, 4:5, 16:9 ou outra dimensao de entrega, nunca assumida por corte posterior.
 
 ### Vocabulary — Never Use
@@ -123,10 +123,10 @@ Produzido por: Operação | Finalização começa: 20/05 às 09h
 |---|---|---|---|---|---|---|---|---|
 | A01 | Referência de KV com imagem + lettering | Referência | PNG/JPG, estilo e hierarquia aprovados | Usuário/acervo | Humano (cliente) | 19/05 10h | [CP] | Bloquear KV final e pedir nova referência objetiva |
 | A02 | Logo/assinatura oficial | Marca | SVG/PNG transparente ou fallback tipográfico aprovado | Acervo cliente | Humano (cliente) | 19/05 10h | [CP] | Assinatura tipográfica provisória aprovada |
-| A03 | KV master 4:5 | KV | PNG 2160×2700, imagem + design + headline + CTA integrados | Higgsfield CLI + `gpt_image_2` com `--image` A01 | Agente (Producer) | 19/05 16h | [CP] | Simplificar prompt e regenerar em 2 variações |
-| A04 | KV 9:16 | Anúncio | PNG 2160×3840, safe zone mobile, texto exato | Higgsfield CLI + `gpt_image_2` com `--image` A01 | Agente (Producer) | 19/05 17h | [CP] | Adaptar hierarquia sem crop automático |
-| A05 | KV 16:9 | Anúncio | PNG 3840×2160, assinatura e CTA legíveis | Higgsfield CLI + `gpt_image_2` com `--image` A01 | Agente (Producer) | 19/05 17h | — | Usar composição horizontal derivada do master |
-| A06 | Textura de fundo sem lettering | Imagem | PNG 2160×2160, sem texto | Higgsfield CLI + Nano Banana 2 | Agente (Producer) | 19/05 12h | — | Fundo sólido da paleta |
+| A03 | KV master 4:5 | KV | PNG 2160×2700, imagem + design + headline + CTA integrados | Magnific com referência A01 | Agente (Producer) | 19/05 16h | [CP] | Simplificar prompt e regenerar em 2 variações |
+| A04 | KV 9:16 | Anúncio | PNG 2160×3840, safe zone mobile, texto exato | Magnific com referência A01 | Agente (Producer) | 19/05 17h | [CP] | Adaptar hierarquia sem crop automático |
+| A05 | KV 16:9 | Anúncio | PNG 3840×2160, assinatura e CTA legíveis | Magnific com referência A01 | Agente (Producer) | 19/05 17h | — | Usar composição horizontal derivada do master |
+| A06 | Textura de fundo sem lettering | Imagem | PNG 2160×2160, sem texto | Magnific | Agente (Producer) | 19/05 12h | — | Fundo sólido da paleta |
 | A07 | Ícones de apoio | Ilustração | PNG/SVG monocromático amarelo | Biblioteca licenciada | Agente (image-fetcher) | 19/05 12h | — | Ícones open source equivalentes |
 
 **Critical Path identificado**: A01 → A02 → A03 → A04. Sem referência de KV com lettering e assinatura aprovada, o render final fica bloqueado. O KV master desbloqueia anúncios, posts e PDF de apresentação.
@@ -135,7 +135,7 @@ Produzido por: Operação | Finalização começa: 20/05 às 09h
 
 | Risco | Asset afetado | Impacto | Plano B |
 |---|---|---|---|
-| Referência enviada não tem lettering | A01 | `gpt_image_2` perde guia de hierarquia | Pedir nova referência de KV; aceitar referência editorial só com aprovação explícita |
+| Referência enviada não tem lettering | A01 | o modelo de imagem do Magnific perde guia de hierarquia | Pedir nova referência de KV; aceitar referência editorial só com aprovação explícita |
 | Texto aplicado sai com erro | A03, A04, A05 | Peça final não publicável | Regerar com headline/CTA mais curtos no bloco COPY TO RENDER EXACTLY |
 | Logo sem transparência | A02 | Assinatura fraca ou borrada | Usar assinatura tipográfica provisória aprovada |
 
@@ -153,15 +153,15 @@ Produzido por: Operação | Finalização do KV começa: 27/05 às 10h | Artes d
 | # | Asset | Tipo | Especificação | Fonte | Responsável | Prazo | CP | Plano B |
 |---|---|---|---|---|---|---|---|---|
 | A01 | Referência de KV com imagem + lettering | Referência | PNG/JPG aprovado, usado apenas como estilo/hierarquia | Usuário/acervo | Humano (cliente) | 24/05 12h | [CP] | Bloquear KV e pedir referência nova |
-| A02 | KV master 4:5 do e-book | KV | PNG 2160×2700, headline + mock-up + CTA + logo integrados | Higgsfield CLI + `gpt_image_2` com `--image` A01 | Agente (Producer) | 25/05 14h | [CP] | Versão editorial tipográfica com mock-up flat |
+| A02 | KV master 4:5 do e-book | KV | PNG 2160×2700, headline + mock-up + CTA + logo integrados | Magnific com referência A01 | Agente (Producer) | 25/05 14h | [CP] | Versão editorial tipográfica com mock-up flat |
 | A03 | Capa do e-book | Ilustração | PDF + PNG 2160×2700px | Agente (Art Director, passo anterior) | Art Director | 24/05 18h | [CP] | Placeholder tipográfico aprovado |
-| A04 | KV vertical 9:16 | Anúncio | PNG 2160×3840, safe zone mobile | Higgsfield CLI + `gpt_image_2` com `--image` A01 | Agente (Producer) | 25/05 18h | [CP] | Reduzir CTA e priorizar headline |
+| A04 | KV vertical 9:16 | Anúncio | PNG 2160×3840, safe zone mobile | Magnific com referência A01 | Agente (Producer) | 25/05 18h | [CP] | Reduzir CTA e priorizar headline |
 | A05 | Fonte serifada para títulos (e-book) | Fonte | OTF, peso 400 e 700, licença comercial embed | Google Fonts (Playfair Display) | Agente (image-fetcher) | 24/05 12h | — | Merriweather como substituto direto |
 | A06 | Fonte sans para body e social | Fonte | OTF, peso 400 e 600, licença comercial | Google Fonts (DM Sans) | Agente (image-fetcher) | 24/05 12h | — | Inter como substituto direto |
 | A07 | Fotos de pessoa lendo / estudando (7 slides) | Foto | JPEG 1080×1080px mín, licença comercial | Banco (Unsplash ou Pexels CC0) | Agente (image-fetcher) | 25/05 18h | — | Ilustrações geradas via IA em substituição |
-| A08 | Ícones de categoria (e-mail, IG, anúncio) | Ilustração | SVG/PNG monocromático, cor dourado #C9A84C | Higgsfield CLI + Nano Banana 2 | Agente (Producer) | 25/05 14h | — | Ícones de biblioteca open source (Heroicons) |
-| A09 | Padrão de fundo roxo com textura sutil | Imagem | PNG 1080×1920px e 1080×1080px | Higgsfield CLI + Nano Banana 2 | Agente (Producer) | 25/05 14h | — | Gradiente roxo sólido sem textura |
-| A10 | Header estático do mock-up para e-mail | Imagem | PNG 1200×628px, sem animação | Higgsfield CLI + `gpt_image_2` se houver lettering; Nano Banana 2 se sem lettering | Agente (Producer) | 26/05 12h | — | PNG estático do mock-up (A02) |
+| A08 | Ícones de categoria (e-mail, IG, anúncio) | Ilustração | SVG/PNG monocromático, cor dourado #C9A84C | Magnific | Agente (Producer) | 25/05 14h | — | Ícones de biblioteca open source (Heroicons) |
+| A09 | Padrão de fundo roxo com textura sutil | Imagem | PNG 1080×1920px e 1080×1080px | Magnific | Agente (Producer) | 25/05 14h | — | Gradiente roxo sólido sem textura |
+| A10 | Header estático do mock-up para e-mail | Imagem | PNG 1200×628px, sem animação | Magnific se houver lettering; o modelo de imagem do Magnific se sem lettering | Agente (Producer) | 26/05 12h | — | PNG estático do mock-up (A02) |
 | A11 | Assinatura visual de e-mail (HTML + logo) | Template | HTML responsivo, testado em Gmail/Outlook | Acervo do cliente | Humano (cliente) | 24/05 18h | [CP] | Template base em HTML simples sem logo |
 | A12 | URL de captura (landing page ativa) | Link | HTTPS, mobile-friendly, rastreável com UTM | Humano (dev/cliente) | Humano (cliente) | 26/05 18h | [CP] | Link de formulário nativo do IG como fallback |
 
@@ -187,7 +187,7 @@ Produzido por: Operação | Finalização do KV começa: 27/05 às 10h | Artes d
 5. **Inferir assets a partir do roteiro ou do brief**: o input de Operação é o storyboard aprovado, nada mais. Asset inferido a partir de documento anterior ao storyboard pode ter sido eliminado na revisão.
 6. **Misturar KV, principal e secundaria na mesma pasta**: isso apaga a funcao de cada imagem e atrapalha Social Manager, Ads e Content Multiplier.
 7. **Gerar KV sem referencia de KV**: se falta imagem de referencia com lettering, o KV final fica bloqueado.
-8. **Gerar KV como HTML-to-PNG**: KV final deve nascer integrado no `gpt_image_2`.
+8. **Gerar KV como HTML-to-PNG**: KV final deve nascer integrado no o modelo de imagem do Magnific.
 
 ### Always Do
 
@@ -206,8 +206,8 @@ Produzido por: Operação | Finalização do KV começa: 27/05 às 10h | Artes d
 - [ ] Plano B de cada risco é executável sem aprovação adicional (ou escalona explicitamente para humano)
 - [ ] Campanha completa tem estrutura de pastas e manifesto de assets
 - [ ] Imagens e anuncios registram prompt/fonte, proporcao, status e continuidade visual
-- [ ] KVs/anuncios com lettering registram Higgsfield CLI + `gpt_image_2`, referencia de KV, resolucao e output
-- [ ] Imagens soltas registram Higgsfield CLI + Nano Banana 2, resolucao, referencias e output
+- [ ] KVs/anuncios com lettering registram Magnific, referencia de KV, resolucao e output
+- [ ] Imagens soltas registram Magnific, resolucao, referencias e output
 
 ## Integration
 

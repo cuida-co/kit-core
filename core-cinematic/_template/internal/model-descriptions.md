@@ -19,7 +19,7 @@
 **Image refs:**
 - {{model-1-char-sheet.png}} → `{{UUID}}` — **PRIMARY identity ref. Use on every shot.**
 - {{model-1-outfit-sheet.png}} → `{{UUID}}` — **Outfit on white background. Use on every shot.**
-- {{model-1-detail.png}} → `{{UUID}}` — ⚠️ View-only. DO NOT pass as `--image` ref.
+- {{model-1-detail.png}} → `{{UUID}}` — ⚠️ View-only. DO NOT pass as referência ref.
 - {{model-1-detail-2.png}} → `{{UUID}}` — ⚠️ View-only.
 
 ---

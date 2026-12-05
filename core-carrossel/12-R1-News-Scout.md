@@ -64,7 +64,7 @@ Isto resolve o problema "todas as notícias com Tem hero? = false" — R1 nunca 
 - ✅ WebFetch
 - ✅ MCP Notion (notion-fetch, notion-search, notion-create-pages, notion-update-page)
 
-> R1 não usa Bash, Drive, nem render visual. Render fica com R2 Local + Higgsfield CLI.
+> R1 não usa Bash, Drive, nem render visual. Render fica com R2 Local + Magnific.
 
 ### Permissões
 Deixe o permission mode **automático** (não "Ask Permissions"). Uma Routine que pede confirmação a cada ação não roda sozinha. Ver `13-R2-Routine-Local.md`, seção "Permissões" — vale igual pra R1.

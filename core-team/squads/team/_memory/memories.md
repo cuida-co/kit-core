@@ -1,7 +1,7 @@
 # Squad Memory: Time Criativo
 
 ## Pacing
-- Em campanhas completas, o fundador prefere fluxo continuo sem checkpoints intermediarios. Pausar somente para acoes irreversiveis ou que envolvem custo real (chamar Higgsfield CLI pago, publicar, comprar dominio).
+- Em campanhas completas, o fundador prefere fluxo continuo sem checkpoints intermediarios. Pausar somente para acoes irreversiveis ou que envolvem custo real (chamar Magnific pago, publicar, comprar dominio).
 - Quando o brief e generoso, nao re-confirmar a cada agente — entregar pacote completo e oferecer ajustes pontuais depois.
 
 ## Estilo de Escrita
@@ -27,12 +27,12 @@
 - Sem nomear concorrente diretamente.
 
 ## Tecnico
-- KV, anuncio com lettering e peca principal com texto aplicado: usar Higgsfield CLI + `gpt_image_2`, sempre enviando referencia de KV com imagem + lettering por `--image` quando houver KV final.
-- Imagem solta sem lettering, textura, fundo e asset secundario: usar Higgsfield CLI + Nano Banana 2 (`nano_banana_2`).
-- Prompts de KV seguem `pipeline/data/gpt-image-kv-system.md`; prompts de imagem solta seguem formato core-images: CAMERA / LENS / LIGHT / SUBJECT / FOREGROUND / MIDGROUND / BACKGROUND / WARDROBE TONAL BEHAVIOR / MAKEUP SURFACE PHYSICS / POST BEHAVIOR / COMPOSITIONAL GEOMETRY / MOOD & ART DIRECTION.
+- KV, anuncio com lettering e peca principal com texto aplicado: usar Magnific, sempre enviando referencia de KV com imagem + lettering por referência quando houver KV final.
+- Imagem solta sem lettering, textura, fundo e asset secundario: usar Magnific.
+- Prompts de KV seguem `pipeline/data/kv-system.md`; prompts de imagem solta seguem formato core-images: CAMERA / LENS / LIGHT / SUBJECT / FOREGROUND / MIDGROUND / BACKGROUND / WARDROBE TONAL BEHAVIOR / MAKEUP SURFACE PHYSICS / POST BEHAVIOR / COMPOSITIONAL GEOMETRY / MOOD & ART DIRECTION.
 - Camera trava em IMAX MK IV 65mm (cenas contemplativas) ou ARRI Alexa 35 (cenas com movimento).
 
-## Prompt Engineering Higgsfield Nano Banana 2 (aprendizados v1 -> v2 da run Petlove Copa 2026)
+## Prompt Engineering Magnific o modelo de imagem do Magnific (aprendizados v1 -> v2 da run Petlove Copa 2026)
 - **Instrucoes negativas falham em ~40% das geracoes.** "no TV screen visible" foi ignorado. Solucao: substituir por instrucao POSITIVA do que se quer no lugar.
 - **Repeticao em sinonimo aumenta aderencia.** Para "olhos fechados" usar "eyes softly closed, eyelids gently shut, sleeping peacefully" — tres formulacoes em uma frase.
 - **Referencias cinematograficas familiares ao modelo elevam densidade visual.** "shot on Portra 400 medium format film", "Hoyte van Hoytema cinematography", "warm tungsten domestic light".

@@ -25,7 +25,7 @@ Quando o pedido for sobre still, packshot, foto de produto, hero product, campan
 Entregar um sistema de 3 etapas:
 
 1. **Visual Intent** — Claude extrai direção criativa do briefing.
-2. **Geração, iteração e inpainting** — Claude gera, avalia, corrige e refina com Higgsfield CLI.
+2. **Geração, iteração e inpainting** — Claude gera, avalia, corrige e refina com Magnific.
 3. **Polish final** — upscale, micro-refinamentos e fechamento para entrega.
 
 Resultado esperado: uma série de product shots profissionais, não apenas um prompt solto.
@@ -95,7 +95,7 @@ O Visual Intent deve ser simples de entender, mas útil para produção real.
 
 ## Etapa 2 — Geração, iteração e inpainting
 
-Use Higgsfield CLI como base principal para geração real.
+Use Magnific como base principal para geração real.
 
 Leia também:
 
@@ -105,9 +105,9 @@ Fluxo operacional:
 
 1. Criar ou identificar a campanha ativa em `core-cinematic/campaigns/{nome}/`.
 2. Salvar imagens de produto recebidas em `internal/product ref/`.
-3. Subir referências limpas de produto com `higgsfield upload create`.
+3. Subir referências limpas de produto com anexar a ref (com papel escrito).
 4. Registrar UUIDs em `internal/ref-ids.md`.
-5. Escrever prompts em inglês para Nano Banana 2.
+5. Escrever prompts em inglês para o modelo de imagem do Magnific.
 6. Gerar em batch quando houver mais de uma peça.
 7. Salvar resultados numerados em `output/`.
 8. Registrar prompts, modelos, UUIDs, job ids e feedback em `internal/prompt-log.md` e `internal/feedback.md`.
@@ -184,7 +184,7 @@ Se for produto de moda/roupa, aplique a regra do core-cinematic: o produto-vesti
 
 ---
 
-## Template de prompt para Nano Banana 2
+## Template de prompt para o modelo de imagem do Magnific
 
 Use inglês no prompt final.
 

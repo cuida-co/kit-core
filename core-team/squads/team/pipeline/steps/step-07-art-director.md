@@ -13,8 +13,8 @@ outputFile: squads/team/output/internal/art-bible.md
 - `squads/team/output/{run_id}/internal/roteiro.md` — beats e notas visuais
 - `_opensquad/_memory/company.md` — sistema visual existente da marca
 - `squads/team/pipeline/data/campaign-delivery-system.md` — sistema de imagens, roupa/look, continuidade e anuncios por proporcao
-- `squads/team/pipeline/data/image-prompt-system.md` — regras obrigatorias para prompts Higgsfield CLI + Nano Banana 2
-- `squads/team/pipeline/data/gpt-image-kv-system.md` — regra de KV integrado via `gpt_image_2` com referencia de KV enviada por `--image`
+- `squads/team/pipeline/data/image-prompt-system.md` — regras obrigatorias para prompts Magnific
+- `squads/team/pipeline/data/kv-system.md` — regra de KV integrado via Magnific com referencia de KV enviada por referência
 - `squads/team/pipeline/data/output-examples.md` — 2 art bibles exemplares
 - `squads/team/pipeline/data/expertise/art-director.md` — repertório avançado de design, composição, tipografia, cor, acessibilidade e sistemas visuais
 
@@ -47,7 +47,7 @@ Regra: se o visual parece pobre, generico ou sem marca, o nucleo deve voltar ant
 8. Se for campanha completa, defina o **sistema de imagens e peças**: KV, principais, secundarias, anuncios 9:16/4:5/16:9, Instagram feed, Stories, LinkedIn, e-mail, OOH/app/PDV/brinde quando fizer sentido, e como cada grupo conta parte da narrativa.
 9. Para campanha, defina obrigatoriamente o **KV (Key Visual)** antes dos demais assets. Antes de produzir o KV, peça e valide: logotipo/assinatura do cliente, referencia de KV com imagem + lettering e brand kit (cores, fontes, elementos proprietarios, produto/oferta). Sem referencia de KV, o KV fica bloqueado ou apenas em layout/prompt preparatório. Antes da aprovacao do documento oficial, qualquer KV, imagem, layout ou frame visual e apenas `PREVIEW / MATERIAL DE APROVACAO`; nao produza nem marque KV final.
 10. O KV precisa parecer peça de marca, não imagem bonita solta. Especifique composição-mãe, hierarquia de marca, assinatura/logo, headline, CTA, grid, área de produto/oferta, elementos proprietários, textura visual, proporções, desdobramentos, mockups e anti-usos.
-11. Todo KV deve ser renderizado integralmente via `gpt_image_2`: imagem, design, lettering, headline, CTA, assinatura e hierarquia no mesmo prompt. Nao use fluxo de gerar imagem e depois compor PNG de HTML como KV final.
+11. Todo KV deve ser renderizado integralmente via Magnific: imagem, design, lettering, headline, CTA, assinatura e hierarquia no mesmo prompt. Nao use fluxo de gerar imagem e depois compor PNG de HTML como KV final.
 12. Para cada imagem-base de IA prevista sem lettering, escreva a intenção fotográfica seguindo `image-prompt-system.md`: câmera permitida, lente permitida, luz física, textura, composição, post behavior e restrições de realismo. O prompt final será fechado pelo Producer, mas Arte precisa travar a direção visual e os critérios de aprovação.
 13. Defina critérios de realismo visual para a campanha: escala, anatomia, tamanho de objetos, perspectiva, sombra, textura, relação produto/personagem/cenário e sinais de imagem artificial que devem reprovar uma peça.
 14. Para anúncios e posts, não entregue apenas imagem base. Especifique layout com headline aplicada, CTA, logo/assinatura, safe zones, proporção nativa e diferença entre Instagram, Meta Ads e LinkedIn.
@@ -115,8 +115,8 @@ Regra: se o visual parece pobre, generico ou sem marca, o nucleo deve voltar ant
 - KV / Key Visual: ...
   - Status: PREVIEW / MATERIAL DE APROVACAO / bloqueado por falta de logo / bloqueado por falta de referencias / fallback aprovado
   - Logo: arquivo recebido / assinatura provisoria / pendente
-  - Renderer: Higgsfield CLI + `gpt_image_2`
-  - Referencias obrigatorias: referencia de KV com lettering enviada por `--image`, logo, paleta, tipografia, produto/oferta, imagens base
+  - Renderer: Magnific
+  - Referencias obrigatorias: referencia de KV com lettering enviada por referência, logo, paleta, tipografia, produto/oferta, imagens base
 - Elementos de campanha: ...
   - Layout-mãe: ...
   - Textos aplicados: headline, apoio, CTA
@@ -193,14 +193,14 @@ Urgência didática — provoca, mas ensina.
 3. Ignora sistema visual da marca já existente.
 4. Campanha completa sem sistema de imagens e continuidade visual.
 5. KV sem logotipo ou assinatura provisoria aprovada, paleta, tipografia, produto/oferta ou elementos proprietarios quando esses materiais existem.
-6. KV gerado como imagem generica sem registrar referencia de KV, renderer `gpt_image_2`, prompt, regras de aplicacao e razão criativa.
+6. KV gerado como imagem generica sem registrar referencia de KV, renderer o modelo de imagem do Magnific, prompt, regras de aplicacao e razão criativa.
 7. KV final produzido sem pedir referência de KV com lettering e logotipo do cliente ou sem registrar fallback aprovado.
 8. Mood visual incoerente com a plataforma narrativa sem justificativa estratégica.
 9. KV sem regras de desdobramento para as demais peças da campanha.
 10. Aceitar imagem com erro de escala, anatomia, perspectiva, objeto impossível ou aparência artificial sem reprovar.
 11. Chamar asset de anúncio quando não existe headline/CTA/texto aplicado e proporção nativa.
 12. Prompt visual de imagem solta descrito com buzzwords ou sem câmera, lente, luz física, textura, post behavior e composição.
-15. KV final gerado por HTML-to-PNG ou por imagem base + texto composto depois, em vez de integrado no `gpt_image_2`.
+15. KV final gerado por HTML-to-PNG ou por imagem base + texto composto depois, em vez de integrado no o modelo de imagem do Magnific.
 13. KV com cara de banco/imagem genérica, sem aderência visível à marca.
 14. KV/campanha completa sem registrar o núcleo visual e a contribuição de cada agente.
 
@@ -219,7 +219,7 @@ Urgência didática — provoca, mas ensina.
 - [ ] Se campanha completa, anúncios e posts foram especificados como peças reais com texto aplicado
 - [ ] Critérios de realismo visual foram definidos para reprovar imagens com “cara de IA”
 - [ ] Prompts visuais de imagens soltas seguem `image-prompt-system.md`
-- [ ] KV usa `gpt_image_2` com referencia de KV enviada junto por `--image`
+- [ ] KV usa o modelo de imagem do Magnific com referencia de KV enviada junto por referência
 - [ ] KV parece peça proprietária da marca, não imagem genérica com texto em cima
 - [ ] Núcleo visual foi acionado para KV/campanha completa
 - [ ] Se houver pessoa/produto/personagem, continuidade visual definida

@@ -29,7 +29,7 @@ Olá! Vou montar uma peça de conteúdo com você do zero. Pra eu chamar o time 
 Se houver campanha, KV, key visual, imagem principal, anúncios ou identidade visual, peça também:
 
 6. **Logotipo do cliente**: arquivo local, link ou informe que ainda não existe.
-7. **Referência de KV**: 1 a 5 imagens/prints/links de KV ou campanha com imagem + lettering para guiar estilo, hierarquia e composição. A referência não será copiada; ela será enviada ao `gpt_image_2` como guia visual.
+7. **Referência de KV**: 1 a 5 imagens/prints/links de KV ou campanha com imagem + lettering para guiar estilo, hierarquia e composição. A referência não será copiada; ela será enviada ao o modelo de imagem do Magnific como guia visual.
 8. **Brand kit**: cores oficiais, fontes, elementos gráficos, guideline, produto/oferta ou materiais existentes. Se não houver, registre como pendência antes de produzir o KV.
 
 Quanto mais específico, mais o time entrega exato. Vago demais, eu te devolvo perguntas antes de seguir.

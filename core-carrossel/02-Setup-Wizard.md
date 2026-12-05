@@ -187,7 +187,7 @@ Quando você confirma, o agente:
 7. Cria a estrutura no Notion seguindo o **procedimento à prova de erro** de `03-Notion-template.md` (2 databases + 10 sub-páginas)
 8. Popula `🏷️ Brand Identity` com as variáveis confirmadas
 9. Popula as outras 9 páginas com o conteúdo dos `.md`, interpolando todas as variáveis
-10. Cria `🔐 Configuração` com checklist Higgsfield CLI e valida `higgsfield account status`
+10. Cria `🔐 Configuração` com checklist Magnific e valida `magnific_start` e `account_balance`
 11. **Testa os conectores** Notion + Google Drive (cf. `03-Notion-template.md`, "Verificação de conectores")
 12. Salva `~/core-academy/notion-ids.json` com todos os IDs
 13. **Guia você pela criação das 2 Routines no chat**, uma Routine de cada vez — cada uma entregue numa mensagem só, com todos os campos (ver seção abaixo) — incluindo deixar o permission mode da R2 em automático

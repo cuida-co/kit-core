@@ -1,6 +1,6 @@
 ---
 name: desdobrar
-description: Compatibilidade Codex para o core-social. Desdobra uma pasta com texto + imagens em Instagram Feed, Instagram Stories e LinkedIn Feed usando Higgsfield CLI + GPT Image 2, imagem-base por referencia e PDF final.
+description: Compatibilidade Codex para o core-social. Desdobra uma pasta com texto + imagens em Instagram Feed, Instagram Stories e LinkedIn Feed usando Magnific, imagem-base por referencia e PDF final.
 ---
 
 # /desdobrar — core-social
@@ -28,9 +28,9 @@ Antes de executar, leia:
 python3 "$CORE_HOME/core-social/scripts/desdobrar.py" ...
 ```
 
-- Todo render visual usa `gpt_image_2`.
+- Todo render visual usa o modelo de imagem do Magnific.
 - Toda chamada `generate` precisa receber `--base <arte-mae>`.
-- O padrao e `--reference-mode base-only`, para manter todos os formatos muito perto da arte-mae.
+- O padrao e `referência-mode base-only`, para manter todos os formatos muito perto da arte-mae.
 - Desdobramento nao e redesign: preservar identidade, fonte, paleta, elementos, logo/assinatura e hierarquia da imagem enviada.
 - Feed e LinkedIn ficam muito fieis a foto/fundo da arte-mae. Stories precisam variar imagem/background/crop/cena/iluminacao entre os 3 frames, mantendo campanha, marca, fonte, paleta e linguagem.
 - Toda execucao concluida termina com:

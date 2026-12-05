@@ -1,6 +1,6 @@
 # Universal AI Cinematic Automation — Setup Guide
 
-A productised, brand-agnostic version of the cinematic automation workflow. Drop in your brand, characters, product, and environment references — Claude + Higgsfield handle the rest. Image stills use Nano Banana 2 (`nano_banana_2`).
+A productised, brand-agnostic version of the cinematic automation workflow. Drop in your brand, characters, product, and environment references — Claude + Magnific handle the rest. Image stills use o modelo de imagem do Magnific.
 
 This folder is a **template**. Every `.md` file has clearly marked `{{PLACEHOLDER}}` blocks. Replace them with your own details and you're ready to generate.
 
@@ -21,7 +21,7 @@ A repeatable system for producing **multi-shot cinematic ads, fashion editorials
 - Auditable prompt log so you can learn what works
 - Content-filter intelligence baked in (NSFW + IP trigger handling)
 
-It is designed for the **Higgsfield CLI**. Image stills always use Nano Banana 2 (`nano_banana_2`). Video flows may use the video model defined by the project, but all image generation, product shots, frames and stills stay on Higgsfield CLI + Nano Banana 2.
+It is designed for the **Magnific**. Image stills always use o modelo de imagem do Magnific. Video flows may use the video model defined by the project, but all image generation, product shots, frames and stills stay on Magnific + o modelo de imagem do Magnific.
 
 ---
 
@@ -36,7 +36,7 @@ It is designed for the **Higgsfield CLI**. Image stills always use Nano Banana 2
 | [`model-descriptions.md`](model-descriptions.md) | Identity + outfit description for each character / model / talent | **EDIT** |
 | [`product-description.md`](product-description.md) | Hero product description and ref UUIDs | **EDIT** |
 | [`env-descriptors.md`](env-descriptors.md) | Text descriptors for each environment ref image | **EDIT per shoot** |
-| [`ref-ids.md`](ref-ids.md) | All uploaded Higgsfield UUIDs and copy-paste-ready ref stacks | **FILL IN as you upload** |
+| [`ref-ids.md`](ref-ids.md) | All uploaded Magnific UUIDs and copy-paste-ready ref stacks | **FILL IN as you upload** |
 | [`seedance-prompt-framework.md`](seedance-prompt-framework.md) | Tool-agnostic prompt framework (camera, sound, multi-shot, genre) | Read once — light edits |
 | [`prompt-log.md`](prompt-log.md) | Running log of every prompt you fire, with results | Append-only |
 
@@ -69,7 +69,7 @@ Anywhere you see this format in any `.md` file, replace it:
 
 {{MODEL_2_NAME}} / {{MODEL_2_SUBJECT}} / {{MODEL_2_OUTFIT}}  → second model, repeat as needed
 
-{{HIGGSFIELD_ACCOUNT}}      → which Higgsfield account is active
+{{MAGNIFIC}}      → which Magnific account is active
 {{OUTPUTS_PATH}}            → absolute path to your outputs folder
 ```
 
@@ -88,9 +88,9 @@ If your project doesn't need something (e.g. only one model, or no hero product)
    - Outfit / trainer / accessory detail sheets on white background
    - Hero product on white background — ideally multi-angle
    - 10–20 environment reference images that define your project's visual world
-6. **Upload everything to Higgsfield:**
+6. **Upload everything to Magnific:**
    ```bash
-   higgsfield upload create model-1-char-sheet.png
+   anexar a ref (com papel escrito) model-1-char-sheet.png
    # → returns a UUID
    ```
 7. **Paste each UUID into `ref-ids.md`** under the right section. Build out the copy-paste ref stacks at the bottom of the file.
@@ -104,13 +104,13 @@ If your project doesn't need something (e.g. only one model, or no hero product)
 
 These are battle-tested from extensive use — they apply to any project.
 
-1. **Use char sheet + outfit/product-on-white refs only.** Never pass styled editorial/detail shots as `--image` refs — Seedance will copy them as literal frames into the output. Detail shots are for *you* to look at, not for the model to ingest.
+1. **Use char sheet + outfit/product-on-white refs only.** Never pass styled editorial/detail shots as referência refs — Seedance will copy them as literal frames into the output. Detail shots are for *you* to look at, not for the model to ingest.
 2. **8 refs = reliable ceiling** for Seedance 2.0. 10+ hard-fails.
 3. **Drop environment as TEXT, not as image ref** wherever possible — env ref images bleed their backgrounds into your final shot. Use `env-descriptors.md` to keep environment language consistent across prompts without uploading env refs.
 4. **Always write fire scripts to disk** (`bash /path/to/script.sh`) — don't inline `fire()` functions in single Bash calls; you'll hit "Too many positional args".
 5. **Strip `@` from prompt files at submission time** with `sed 's/@//g'`. Keep `@label` syntax in the source files for readability; strip on the way to the CLI.
-6. **`--prompt @filepath` expects JSON.** Don't use this pattern for plain text prompts — pipe the text in as a variable instead.
-7. **Always use `2k` resolution on Nano Banana 2**, never `4k` unless explicitly requested. 4k can lose film grain and look plastic.
+6. **prompt por arquivo expects JSON.** Don't use this pattern for plain text prompts — pipe the text in as a variable instead.
+7. **Always use `2k` resolution on o modelo de imagem do Magnific**, never `4k` unless explicitly requested. 4k can lose film grain and look plastic.
 8. **Retry once before rewriting** on NSFW flags — some are transient. If it fails twice, the trigger is real and you need to rewrite.
 9. **Content-filter awareness:** physical-contact verbs (`grabs`, `hauling`, `breathes in`) and brand-name camera/film stock (`Arri Alexa 65`, `Kodak Vision3`) trip filters. See the Content Filter Reference in `HANDOFF.md` for safe substitutes.
 10. **Always end video prompts with `No music.`** — sound design should be physical and material-specific (nylon rustle, gravel crunch, breath), never musical.
@@ -119,7 +119,7 @@ These are battle-tested from extensive use — they apply to any project.
 
 ## How Claude fits in
 
-Claude is the **prompt writer and project manager**, not the image model. You direct the scene in shorthand ("M1 climbs the cliff at dusk, ends on his face at the summit"), Claude turns that into a fully structured multi-shot prompt with timestamps, sound design, lighting notes, and the correct ref stack. Image stills render with Nano Banana 2; video renders with the selected Higgsfield video model.
+Claude is the **prompt writer and project manager**, not the image model. You direct the scene in shorthand ("M1 climbs the cliff at dusk, ends on his face at the summit"), Claude turns that into a fully structured multi-shot prompt with timestamps, sound design, lighting notes, and the correct ref stack. Image stills render with o modelo de imagem do Magnific; video renders with the selected Magnific video model.
 
 Claude uses these files as context:
 - `HANDOFF.md` → project state and rules

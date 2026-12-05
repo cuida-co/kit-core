@@ -1,6 +1,6 @@
 # Environment Text Descriptors
 
-Text descriptions of each environment in your project. Use these as **inline prompt text** instead of passing the env image as a `--image` ref. This eliminates "ref bleeding" (where the ref image's composition leaks into the generated frame) while still giving the model precise environment guidance.
+Text descriptions of each environment in your project. Use these as **inline prompt text** instead of passing the env image as a referência ref. This eliminates "ref bleeding" (where the ref image's composition leaks into the generated frame) while still giving the model precise environment guidance.
 
 **Usage**: Drop the descriptor text directly into the `Scene:` section or any `CUT —` description in place of vague environment labels. Be specific about texture, light colour, atmospheric density, scale, and what light source dominates.
 
@@ -67,8 +67,14 @@ When a specific env ref image causes problems (NSFW flags, consistent bleeding, 
 ## How to Use Env Descriptors
 
 Instead of:
-```
---image {{ENV_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 Write into your prompt:

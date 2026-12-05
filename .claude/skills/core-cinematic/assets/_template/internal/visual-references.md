@@ -2,7 +2,7 @@
 
 O **4º pilar** de referência. Diferente de modelo, produto e ambiente — uma referência visual mostra *o clima* que o usuário quer: paleta de cor, qualidade de luz, composição, textura de filme, energia, época.
 
-**Como funciona:** o usuário manda uma imagem de referência no chat (ou descreve em texto). O Claude **olha a imagem e transcreve em texto** o que ela transmite. Na hora de gerar (Partes 3 e 4), essa descrição entra no prompt para puxar um resultado parecido em estilo — **sem** passar a imagem como `--image` ref (isso causaria "ref bleeding": a referência viraria um quadro literal no vídeo).
+**Como funciona:** o usuário manda uma imagem de referência no chat (ou descreve em texto). O Claude **olha a imagem e transcreve em texto** o que ela transmite. Na hora de gerar (Partes 3 e 4), essa descrição entra no prompt para puxar um resultado parecido em estilo — **sem** passar a imagem como referência ref (isso causaria "ref bleeding": a referência viraria um quadro literal no vídeo).
 
 > Substitua cada `{{PLACEHOLDER}}`. Adicione mais blocos `ref-visual-N` conforme o projeto precisar.
 

@@ -33,7 +33,7 @@ Converter copy e art bible em sequência visual executável para KV, anúncios, 
 3. Especifique formato, plano/layout, composição, ação visual, texto e relação com a próxima peça.
 4. Cheque continuidade entre quadros.
 5. Marque assets, referências, mocks e gerações necessárias.
-6. Identifique peças que merecem Higgsfield CLI + `gpt_image_2` quando forem KV/lettering, ou Nano Banana 2 quando forem imagens soltas sem texto.
+6. Identifique peças que merecem Magnific quando forem KV/lettering, ou o modelo de imagem do Magnific quando forem imagens soltas sem texto.
 7. Entregue instrucoes que Producer e Editor possam executar sem reuniao.
 
 ## Perguntas De Alta Alavancagem

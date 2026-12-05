@@ -15,7 +15,7 @@ Carregue os arquivos abaixo antes de executar:
 - `_opensquad/_memory/preferences.md` — preferências do usuário
 - `squads/team/pipeline/data/domain-framework.md` — metodologia da pipeline
 - `squads/team/pipeline/data/campaign-delivery-system.md` — estrutura de campanha completa, pasta de entrega, imagens, anuncios, copies e calendario
-- `squads/team/pipeline/data/gpt-image-kv-system.md` — regra de KV integrado via `gpt_image_2` com referencia de KV obrigatoria
+- `squads/team/pipeline/data/kv-system.md` — regra de KV integrado via Magnific com referencia de KV obrigatoria
 - `squads/team/pipeline/data/headline-intelligence-system.md` — padroes de headlines/case names de campanhas premiadas recentes
 - `squads/team/pipeline/data/quality-criteria.md` — DoD e rubricas
 - `squads/team/pipeline/data/expertise/planner.md` — repertório avançado de planejamento, estratégia, risco, dependências e decisão
@@ -28,7 +28,7 @@ Carregue os arquivos abaixo antes de executar:
 2. Classifique o escopo como **peca unica**, **pacote de campanha** ou **campanha completa**. Se houver imagens + copy + calendario + anuncios, classifique como campanha completa.
 3. Identifique a **data de publicação alvo**. Se não estiver no brief, infera a partir do tempo de produção típico do formato (ex: campanha completa = 10-15 dias) e proponha.
 4. Aplique **backward planning** a partir da data de publicação: liste todos os entregáveis necessários (peça principal + derivadas + assets).
-5. Para campanha completa, inclua obrigatoriamente: `projeto.md`, `copy-pack.md`, KV integrado via `gpt_image_2`, imagens principais/secundarias sem lettering quando necessarias, anuncios 9:16/4:5/16:9, calendario Notion MCP ou importavel e `handoff.md`. Nao inclua video/motion no escopo do `/team`.
+5. Para campanha completa, inclua obrigatoriamente: `projeto.md`, `copy-pack.md`, KV integrado via Magnific, imagens principais/secundarias sem lettering quando necessarias, anuncios 9:16/4:5/16:9, calendario Notion MCP ou importavel e `handoff.md`. Nao inclua video/motion no escopo do `/team`.
 6. Se houver KV/campanha, coloque `KV / Key Visual` como entregável obrigatório e marque como bloqueado se faltarem logotipo do cliente, referencia de KV com lettering ou brand kit.
 7. Para cada tarefa/entregável, liste os **agentes envolvidos** e a função de cada um naquela tarefa.
 8. Para cada entregável, escreva uma **Definition of Done** clara (1 frase, verificável).
@@ -63,12 +63,12 @@ Carregue os arquivos abaixo antes de executar:
 ## Agentes por tarefa
 | Tarefa | Agentes usados | Por que entram |
 |---|---|---|
-| KV / Key Visual | Arte + Operação + image-ai-generator | Arte define sistema, referência de KV e prompt; Operação executa/organiza render via `gpt_image_2`; image-ai-generator produz quando aprovado |
+| KV / Key Visual | Arte + Operação + image-ai-generator | Arte define sistema, referência de KV e prompt; Operação executa/organiza render via Magnific; image-ai-generator produz quando aprovado |
 | ... | ... | ... |
 
 ## Pacote de campanha (se aplicavel)
 - Projeto: ...
-- Imagens: KV via `gpt_image_2`, principais (...), secundarias (...)
+- Imagens: KV via Magnific, principais (...), secundarias (...)
 - Anuncios: 9:16 (...), 4:5 (...), 16:9 (...)
 - Copies: campanha, posts, ads, emails
 - Calendario: Notion MCP ou `final/calendar/calendar.csv`
@@ -104,7 +104,7 @@ Carregue os arquivos abaixo antes de executar:
 ## Entregáveis
 | # | Peça | Formato | DoD | Responsável | Prazo |
 |---|------|---------|-----|-------------|-------|
-| 1 | KV master | 4:5 | gerado via `gpt_image_2` com referência de KV e texto correto | Operação | D-1 |
+| 1 | KV master | 4:5 | gerado via Magnific com referência de KV e texto correto | Operação | D-1 |
 | 2 | Carrossel | 7 slides 1:1 | mesmo conceito em sequência estática | Edição | D0 |
 | 3 | Newsletter | 300 palavras | expansão do tema com 1 exemplo extra | Transformação | D+1 |
 
@@ -121,7 +121,7 @@ Copy-pack → referência de KV → KV master → adaptações (qualquer atraso 
 
 ## Riscos & Plano B
 - Falta de imagem de referência para KV → Plano B: bloquear KV final e pedir referência com lettering ao usuário
-- Imagem solta de apoio não funcionar → Plano B: gerar novo asset sem lettering via Higgsfield CLI + Nano Banana 2 ou criar manualmente em template
+- Imagem solta de apoio não funcionar → Plano B: gerar novo asset sem lettering via Magnific ou criar manualmente em template
 ```
 
 ## Veto Conditions

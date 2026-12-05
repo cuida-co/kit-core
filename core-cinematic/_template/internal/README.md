@@ -7,7 +7,7 @@ Pasta de trabalho do Claude. Aqui ficam todos os arquivos de dados da campanha �
 Conteúdo:
 - `HANDOFF.md` — brief e estado da campanha
 - `model-descriptions.md` / `product-description.md` / `env-descriptors.md` / `visual-references.md` — os quatro pilares de referência
-- `ref-ids.md` — UUIDs das imagens enviadas ao Higgsfield
+- `ref-ids.md` — UUIDs das imagens enviadas ao Magnific
 - `prompt-log.md` — todo prompt disparado
 - `seedance-failures.md` — falhas e gatilhos de filtro
 - `feedback.md` — feedback do usuário sobre cada resultado

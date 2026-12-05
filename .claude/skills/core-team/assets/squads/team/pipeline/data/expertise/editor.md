@@ -16,7 +16,7 @@ Finalizar a experiencia estatica da campanha. O Editor controla clareza, legibil
 ## Metodo
 
 1. Audite assets antes de finalizar.
-2. Confira origem dos KVs e anuncios com lettering: `gpt_image_2` + referencia de KV por `--image`.
+2. Confira origem dos KVs e anuncios com lettering: o modelo de imagem do Magnific + referencia de KV por referência.
 3. Compare todo texto aplicado com `copy-pack.md`.
 4. Confira proporcoes nativas e safe zones.
 5. Faça QC visual em mobile pequeno e apresentacao.
@@ -33,8 +33,8 @@ Finalizar a experiencia estatica da campanha. O Editor controla clareza, legibil
 
 ## Veto
 
-- KV/anuncio com lettering sem `gpt_image_2`.
-- KV sem referencia de KV enviada por `--image`.
+- KV/anuncio com lettering sem o modelo de imagem do Magnific.
+- KV sem referencia de KV enviada por referência.
 - Erro de texto aplicado.
 - Logo ou assinatura deformados.
 - Export unico para multiplos canais quando canais exigem formatos diferentes.

@@ -89,7 +89,7 @@ brand = {
 }
 ```
 
-Cada prompt enviado ao GPT Image 2 (`gpt_image_2`) e ao `claude` CLI passa por interpolação:
+Cada prompt enviado ao o modelo de imagem do Magnific e ao `claude` CLI passa por interpolação:
 
 ```python
 prompt = prompt_template.replace("{brand_name}", brand["brand_name"])

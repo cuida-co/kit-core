@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Instagram Carousel Publisher
-// Usage: node --env-file=.env publish.js --images "slide1.jpg,slide2.jpg" --caption "..." [--dry-run]
+// Usage: node --env-file=.env publish.js referências "slide1.jpg,slide2.jpg" --caption "..." [--dry-run]
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 export function parseArgs(argv) {
   const args = { images: [], caption: '', dryRun: false };
   for (let i = 2; i < argv.length; i++) {
-    if (argv[i] === '--images') {
+    if (argv[i] === 'referências') {
       if (i + 1 < argv.length) args.images = argv[++i].split(',').map(s => s.trim());
     }
     else if (argv[i] === '--caption') {
@@ -106,7 +106,7 @@ export async function getPermalink(mediaId, accessToken) {
 async function main() {
   const { images, caption, dryRun } = parseArgs(process.argv);
 
-  if (!images.length) throw new Error('--images is required (e.g. --images "slide1.jpg,slide2.jpg")');
+  if (!images.length) throw new Error('referências is required (e.g. referências "slide1.jpg,slide2.jpg")');
   if (!caption) throw new Error('--caption is required');
   if (images.length < 2 || images.length > 10) {
     throw new Error(`Instagram carousels require 2–10 images (got ${images.length})`);

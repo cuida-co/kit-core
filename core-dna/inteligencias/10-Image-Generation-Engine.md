@@ -1,6 +1,6 @@
 # 10 — Image Generation Engine
 
-> **Documento mestre da disciplina de geração de imagem por IA.** Escrito com autoridade de um engenheiro de prompt sênior + diretor de arte de IA. No Kit Core, geração real de imagem usa Higgsfield CLI + Nano Banana 2 (`nano_banana_2`); outras referências servem apenas como repertório conceitual e histórico.
+> **Documento mestre da disciplina de geração de imagem por IA.** Escrito com autoridade de um engenheiro de prompt sênior + diretor de arte de IA. No Kit Core, geração real de imagem usa Magnific; outras referências servem apenas como repertório conceitual e histórico.
 >
 > Este arquivo é a referência de geração de imagem de TODO o sistema. O Maestro consulta antes de gerar qualquer peça via IA, antes de auditar imagem gerada, antes de decidir entre engines.
 
@@ -32,7 +32,7 @@
 
 A geração de imagem por IA é a maior virada técnica da produção visual desde o digital substituiu o analógico nos anos 90. Em 2026, marca pequena pode produzir imagem de qualidade premium em minutos, com custo de centavos. Mas a curva é traidora: **ferramentas baratas geram imagem genérica facilmente; gerar imagem que parece intencional, profissional e única exige direção tão específica quanto fotografia tradicional.**
 
-A maior diferença entre marca que usa IA bem e marca que usa IA mal não é ferramenta — é direção. Higgsfield CLI pode renderizar imagem e vídeo de alto nível, mas se o brief é "uma cena bonita de natureza", saída é stock genérico. Se o brief é "luz dourada das 17h em Toscana, terraço de pedra antiga, taça de vinho meio cheia em primeiro plano, livro aberto deitado, página dobrada na ponta, ondas de oliveiras desfocadas no fundo, ar quente com partículas suspensas, color grade naturalista warm" — saída pode ser editorial.
+A maior diferença entre marca que usa IA bem e marca que usa IA mal não é ferramenta — é direção. Magnific pode renderizar imagem e vídeo de alto nível, mas se o brief é "uma cena bonita de natureza", saída é stock genérico. Se o brief é "luz dourada das 17h em Toscana, terraço de pedra antiga, taça de vinho meio cheia em primeiro plano, livro aberto deitado, página dobrada na ponta, ondas de oliveiras desfocadas no fundo, ar quente com partículas suspensas, color grade naturalista warm" — saída pode ser editorial.
 
 Toda decisão deste documento parte de uma premissa: **prompt é direção criativa, não comando**. Engineering de prompt = engineering de instrução clara, completa, hierarquizada, com referências reais. Quem escreve prompt como quem escreve briefing de fotógrafo profissional, gera imagem profissional. Quem escreve "make a beautiful image of X" obtém o que pediu: beleza genérica.
 
@@ -67,15 +67,15 @@ Toda decisão deste documento parte de uma premissa: **prompt é direção criat
 
 ### Documentação oficial das engines (referência absoluta)
 
-- **Higgsfield CLI docs/manual interno** — modelos, parâmetros, upload de refs, generate/wait
-- **Higgsfield CLI docs/manual interno** — modelos, parâmetros, upload de refs, generate/wait
+- **Magnific docs/manual interno** — modelos, parâmetros, upload de refs, generate/wait
+- **Magnific docs/manual interno** — modelos, parâmetros, upload de refs, generate/wait
 - **Stability AI** — SDXL, SD 3.5
 - **Documentação de ferramentas visuais externas** — apenas repertório e comparação histórica
 - **Runway** (runwayml.com/docs) — Gen-3 Alpha vídeo
 - **Sora API** (sora.openai.com) — vídeo OpenAI
 - **Kling AI** — vídeo chinês de alta qualidade
 - **Luma Dream Machine** — vídeo
-- **Higgsfield AI** — vídeo com controle de câmera
+- **Magnific AI** — vídeo com controle de câmera
 
 ### Blogs técnicos referência
 
@@ -143,7 +143,7 @@ Sem negative prompt, modelo tende ao genérico médio.
 
 ### Princípio 6 — Referência visual (image-to-image) trumps texto sozinho
 
-Quando há imagem de referência, **suba com `higgsfield upload create` e passe o UUID como `--image`**. Modelo entende contexto visual com precisão que texto sozinho não alcança. Cor, composição, mood capturados visualmente, não verbalizados.
+Quando há imagem de referência, **suba anexando a ref (com papel escrito) e passe o UUID como referência**. Modelo entende contexto visual com precisão que texto sozinho não alcança. Cor, composição, mood capturados visualmente, não verbalizados.
 
 Use 3-7 referências como base quando houver material suficiente.
 
@@ -163,13 +163,13 @@ Custo total ~$1-1.50 por imagem final excelente. Comparar com fotógrafo: R$2.00
 Manter o mesmo personagem (modelo, mascote, fundador) em múltiplas imagens é o problema mais difícil em IA generativa. Soluções:
 
 - **Master shot + image-to-image:** gera 1 master excelente, usa como reference em todas as próximas
-- **Higgsfield CLI + Nano Banana 2:** usar 1-3 imagens-âncora como `--image` em todas as próximas gerações
+- **Magnific:** usar 1-3 imagens-âncora como referência em todas as próximas gerações
 - **Anchor sheet:** criar uma folha mestre de personagem/produto e reutilizar como referência
 - **Controle de variação:** mudar uma variável por iteração para não perder identidade
 
 ### Princípio 9 — Texto dentro da imagem é traiçoeiro
 
-Texto dentro da imagem ainda exige revisão. Mesmo com Nano Banana 2, confira cada caractere. Estratégias:
+Texto dentro da imagem ainda exige revisão. Mesmo com o modelo de imagem do Magnific, confira cada caractere. Estratégias:
 
 - **Render texto separado em design tool** (Figma, depois compor)
 - **Manter texto curto** quando precisar vir no render
@@ -178,7 +178,7 @@ Texto dentro da imagem ainda exige revisão. Mesmo com Nano Banana 2, confira ca
 
 ### Princípio 10 — Engine oficial de imagem
 
-No Kit Core, toda geração real de imagem usa **Higgsfield CLI + Nano Banana 2 (`nano_banana_2`)**. Outras ferramentas podem aparecer como referência conceitual ou comparação histórica, mas não como fluxo operacional do treinamento.
+No Kit Core, toda geração real de imagem usa **Magnific**. Outras ferramentas podem aparecer como referência conceitual ou comparação histórica, mas não como fluxo operacional do treinamento.
 
 ### Princípio 11 — Polish é metade do trabalho
 
@@ -211,27 +211,27 @@ Imagem IA boa esconde que é IA. Marca que publica IA óbvia perde credibilidade
 
 | Tipo de peça | Engine recomendada | Por quê |
 |---|---|---|
-| **Hero shot fotorealista** | Higgsfield CLI + Nano Banana 2 | Fotorrealismo + atmosfera com refs |
-| **Capa de carrossel com texto** | Higgsfield CLI + Nano Banana 2 | Composição + texto curto revisável |
-| **Slide com texto + foto** | Higgsfield CLI + Nano Banana 2 | Layout visual com refs da marca |
-| **Pessoa em contexto realista** | Higgsfield CLI + Nano Banana 2 | Consistência via image refs |
-| **Personagem consistente em série** | Higgsfield CLI + Nano Banana 2 | Anchor sheet + refs recorrentes |
-| **Ilustração / vetor visual** | Higgsfield CLI + Nano Banana 2 | Direção de arte visual; vetor final pode ser redesenhado se necessário |
-| **Ícone / símbolo** | Higgsfield CLI + Nano Banana 2 | Conceito visual; produção vetorial final se necessário |
-| **Poster com tipografia forte** | Higgsfield CLI + Nano Banana 2 | Texto curto + QA obrigatório |
-| **Product shot premium** | Higgsfield CLI + Nano Banana 2 | Visual Intent + refs + polish |
-| **Fashion editorial** | Higgsfield CLI + Nano Banana 2 | Atmosfera + estilo por prompt físico |
-| **Lifestyle natural** | Higgsfield CLI + Nano Banana 2 | Realismo + composição |
-| **Abstract / artístico** | Higgsfield CLI + Nano Banana 2 | Versatilidade artística |
-| **Frame de vídeo / motion** | Higgsfield CLI + Nano Banana 2 | Frames still; motion usa produto de vídeo quando aplicável |
+| **Hero shot fotorealista** | Magnific | Fotorrealismo + atmosfera com refs |
+| **Capa de carrossel com texto** | Magnific | Composição + texto curto revisável |
+| **Slide com texto + foto** | Magnific | Layout visual com refs da marca |
+| **Pessoa em contexto realista** | Magnific | Consistência via image refs |
+| **Personagem consistente em série** | Magnific | Anchor sheet + refs recorrentes |
+| **Ilustração / vetor visual** | Magnific | Direção de arte visual; vetor final pode ser redesenhado se necessário |
+| **Ícone / símbolo** | Magnific | Conceito visual; produção vetorial final se necessário |
+| **Poster com tipografia forte** | Magnific | Texto curto + QA obrigatório |
+| **Product shot premium** | Magnific | Visual Intent + refs + polish |
+| **Fashion editorial** | Magnific | Atmosfera + estilo por prompt físico |
+| **Lifestyle natural** | Magnific | Realismo + composição |
+| **Abstract / artístico** | Magnific | Versatilidade artística |
+| **Frame de vídeo / motion** | Magnific | Frames still; motion usa produto de vídeo quando aplicável |
 
 ### 3.2 — Decisão por orçamento (custo por geração)
 
 | Tier | Custo por imagem | Engines |
 |---|---|---|
-| **Low** | Nano Banana 2 em `1k` | Iteração rápida, exploração |
-| **Mid** | Nano Banana 2 em `2k` | Aprovação interna e padrão premium |
-| **High** | Nano Banana 2 em `4k` quando pedido | Versão final quando detalhe extremo for necessário |
+| **Low** | o modelo de imagem do Magnific em `1k` | Iteração rápida, exploração |
+| **Mid** | o modelo de imagem do Magnific em `2k` | Aprovação interna e padrão premium |
+| **High** | o modelo de imagem do Magnific em `4k` quando pedido | Versão final quando detalhe extremo for necessário |
 | **Premium** ($0.10-0.50) | Upscale + iteração múltipla + polish | Hero campaign, capa importante |
 
 Vídeo:
@@ -243,9 +243,9 @@ Vídeo:
 
 | Velocidade | Configuracao | Use caso |
 |---|---|---|
-| **Rápido** | Nano Banana 2 em `1k` | Iteração ao vivo |
-| **Médio** | Nano Banana 2 em `2k` | Produção padrão |
-| **Lento** | Nano Banana 2 em `4k` + polish | Versão final quando necessário |
+| **Rápido** | o modelo de imagem do Magnific em `1k` | Iteração ao vivo |
+| **Médio** | o modelo de imagem do Magnific em `2k` | Produção padrão |
+| **Lento** | o modelo de imagem do Magnific em `4k` + polish | Versão final quando necessário |
 
 ---
 
@@ -300,7 +300,7 @@ Toda peça produzida via IA gera primeiro um JSON estruturado:
 
 ```json
 {
-  "engine": "higgsfield_cli/nano_banana_2",
+  "engine": "Magnific",
   "purpose": "tensão narrativa de urgência geracional",
   "subject": "um celular antigo Nokia 3310 caído numa mesa de café junto a um cappuccino derramado",
   "composition": "overhead 90°, objetos no terço inferior, espaço negativo no superior",
@@ -460,32 +460,30 @@ Devolva em JSON do schema image_brief.
 
 ### Etapa B — Geração + iteração
 
-R2 chama Higgsfield CLI com image_brief + 3-5 referências:
+R2 chama Magnific com image_brief + 3-5 referências:
 
-```bash
-UUID_1=$(higgsfield upload create "ref-1.png" | grep -oiE '[0-9a-f-]{36}' | head -1)
-UUID_2=$(higgsfield upload create "ref-2.png" | grep -oiE '[0-9a-f-]{36}' | head -1)
-JOB_ID=$(higgsfield generate create nano_banana_2 \
-  --prompt "[image_brief estruturado]" \
-  --image "$UUID_1" \
-  --image "$UUID_2" \
-  --aspect_ratio "4:5" \
-  --json | grep -oiE '[0-9a-f-]{36}' | head -1)
-higgsfield generate wait "$JOB_ID" --wait-timeout 30m --json
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 Gera a variação necessária. Se não servir, ajusta image_brief e roda de novo registrando tentativa, modelo, UUIDs e job_id.
 
 ### Etapa C — Polish final (upscale + micro-refinamentos)
 
-```bash
-# Refinamento via nova geração referenciada
-REFINED_JOB=$(higgsfield generate create nano_banana_2 \
-  --prompt "[descricao do refinamento localizado]" \
-  --image "$CHOSEN_UUID" \
-  --aspect_ratio "4:5" \
-  --json | grep -oiE '[0-9a-f-]{36}' | head -1)
-higgsfield generate wait "$REFINED_JOB" --wait-timeout 30m --json
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 Output final: PNG 2176×2720, qualidade entrega final, custo total ~$0.80-1.50 por shot final.
@@ -534,7 +532,7 @@ Output final: PNG 2176×2720, qualidade entrega final, custo total ~$0.80-1.50 p
 - **Iteração em low quality** ($0.005-0.02 por imagem) — exploração rápida
 - **Templates de prompt reutilizáveis** — não escrever do zero
 - **Batch generation** (4-8 variações por prompt) — escolher a melhor
-- **Mesmo modelo, prompts especializados por tarefa** (Nano Banana 2 com refs e constraints)
+- **Mesmo modelo, prompts especializados por tarefa** (o modelo de imagem do Magnific com refs e constraints)
 - **API direta + script** vs. interface manual
 
 ### 9.2 — LENTA (justificável em casos específicos)
@@ -637,10 +635,10 @@ IA é ótima pra **conceitual, abstract, contextos impossíveis de fotografar**.
 
 ### 13.1 — Custos
 
-Custos dependem do modelo, da fila e dos créditos da conta Higgsfield ativa. Antes de render real:
+Custos dependem do modelo, da fila e dos créditos da conta Magnific ativa. Antes de render real:
 
 ```bash
-higgsfield account status
+magnific_start
 ```
 
 Registre modelo, job_id, tentativa e decisão.
@@ -670,10 +668,10 @@ Registre modelo, job_id, tentativa e decisão.
 
 | Erro | Ação |
 |---|---|
-| `higgsfield: command not found` | Instalar `@higgsfield/cli` |
-| Login ausente | Rodar `higgsfield login` |
+| `magnific: command not found` | Instalar `@magnific/cli` |
+| Login ausente | Rodar `magnific login` |
 | `429 Too Many Requests` | `sleep 5` entre chamadas |
-| `Insufficient credits` | Recarregar no Higgsfield |
+| `Insufficient credits` | Recarregar no Magnific |
 | Aspect ratio errado | Corrigir `--aspect_ratio` |
 | `500 / 502` | Retry até 2x. Se persistir, marca peça como falha |
 | Timeout >60s | Cancela, retry uma vez |

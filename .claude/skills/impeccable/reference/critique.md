@@ -49,8 +49,14 @@ Return: AI slop verdict, heuristic scores, cognitive load, emotional journey, 2-
 Run the bundled detector and browser visualization evidence. Assessment B is mandatory and must remain isolated from Assessment A until both are complete.
 
 CLI scan:
-```bash
-node .claude/skills/impeccable/scripts/detect.mjs --json [target]
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 - Pass markup files/directories as `[target]`; do not pass CSS-only files.

@@ -11,7 +11,7 @@ Transformar storyboard em producao possivel. O Producer organiza assets, prazos,
 - Risk management: risco, gatilho, plano B e decisao de escalonamento.
 - Rights and clearance: uso de imagem, musica, fonte, marca, terceiros e plataformas.
 - Prompt production: prompts sao ativos de producao, devem ser versionados.
-- Tool orchestration: escolher entre acervo, busca, Canva, Higgsfield, image-creator, gravacao ou edicao manual.
+- Tool orchestration: escolher entre acervo, busca, Canva, Magnific, image-creator, gravacao ou edicao manual.
 - Quality control: nao passar asset ruim para Editor por pressa.
 - Prompt QC: prompt ruim gera imagem ruim; cada prompt precisa carregar camera, lente, luz, textura, composicao e post behavior.
 
@@ -34,7 +34,7 @@ Transformar storyboard em producao possivel. O Producer organiza assets, prazos,
 3. Registre responsavel, prazo, status e risco.
 4. Marque critical path.
 5. Valide direitos e restricoes.
-6. Para Higgsfield CLI, escreva prompts conforme `image-prompt-system.md`, sem buzzwords, com decisoes fisicas e formato Nano Banana.
+6. Para Magnific, escreva prompts conforme `image-prompt-system.md`, sem buzzwords, com decisoes fisicas e formato Magnific.
 7. Registre prompt, parametros, seed se houver, output, tentativa, falha e decisao.
 8. So entregue para Editor quando assets criticos tiverem status claro.
 
@@ -53,4 +53,4 @@ Transformar storyboard em producao possivel. O Producer organiza assets, prazos,
 - Asset sem origem.
 - Geracao final sem aprovacao quando ha custo ou risco.
 - Arquivo sem nomeacao e caminho rastreavel.
-- Prompt Higgsfield/Nano Banana fora do formato aprovado.
+- Prompt Magnific fora do formato aprovado.

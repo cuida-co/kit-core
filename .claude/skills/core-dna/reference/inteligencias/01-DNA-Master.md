@@ -682,7 +682,7 @@ Lista exaustiva do que NUNCA aparece:
 
 ### 3.8.12 Anchor sheet — personagem e produto recorrentes
 
-(Input crítico pra IA manter consistência em múltiplas gerações — Higgsfield CLI + Nano Banana 2.)
+(Input crítico pra IA manter consistência em múltiplas gerações — Magnific.)
 
 **Tipo de anchor predominante na marca:**
 - [ ] Fundador (personal brand) — face única recorrente
@@ -712,7 +712,7 @@ Lista exaustiva do que NUNCA aparece:
 - **Tela canônica aprovada:** [screenshot referência em `referencias/`]
 - **Elementos sempre visíveis:** [logo, badge, footer, etc.]
 
-**Como usar nas gerações:** sempre passar 1-3 fotos-âncora como reference image. Engine obrigatória para imagem: Higgsfield CLI + Nano Banana 2 (`nano_banana_2`).
+**Como usar nas gerações:** sempre passar 1-3 fotos-âncora como reference image. Engine obrigatória para imagem: Magnific.
 
 ---
 
@@ -1019,11 +1019,11 @@ Quando o pipeline precisa gerar imagem, o roteamento é:
 
 | Tipo de peça | Engine preferida | Por quê |
 |---|---|---|
-| Logo placement / mockup | Higgsfield CLI + Nano Banana 2 | [razão] |
-| Product shot | Higgsfield CLI + Nano Banana 2 | [razão] |
-| Carrossel ilustrativo | Higgsfield CLI + Nano Banana 2 | [razão] |
-| Foto editorial | Higgsfield CLI + Nano Banana 2 | [razão] |
-| Frame de motion / vídeo | Higgsfield CLI + Nano Banana 2 para frames; engine de video do produto para motion | [razão] |
+| Logo placement / mockup | Magnific | [razão] |
+| Product shot | Magnific | [razão] |
+| Carrossel ilustrativo | Magnific | [razão] |
+| Foto editorial | Magnific | [razão] |
+| Frame de motion / vídeo | Magnific para frames; engine de video do produto para motion | [razão] |
 
 **Polish final:** [upscaler + retoque — qual ferramenta, em que peças aplica]
 

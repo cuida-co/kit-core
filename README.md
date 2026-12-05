@@ -27,17 +27,12 @@ As skills já vêm em `.claude/skills/` e carregam sozinhas quando você abre es
 
 ## Estrutura
 
-```
-CLAUDE.md            regras e roteamento (AGENTS.md aponta pra ele)
-.claude/commands/    um roteador por comando
-.claude/skill-factory.md
-.claude/skills/      skills do kit; carregam sozinhas ao abrir a pasta
-core-images/         /image (guia + scripts/render_image.py)
-core-cinematic/      /product (guias, _template/, campaigns/, product-ad-cinema/)
-core-dna/            /dna
-core-carrossel/      /carrossel
-core-social/         /social e /desdobrar (instagram-agent/ + desdobrar)
-core-team/           /team
-core-motion/         /motion (Motion.md + pipeline/ Remotion)
-modelo/              modelos de ata, decisão e ficha de cliente
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```

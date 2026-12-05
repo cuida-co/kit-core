@@ -52,7 +52,7 @@
 - [ ] Mood board com 8-15 referências, todas categorizadas
 - [ ] Mood visual coerente com energia emocional e momento cultural
 - [ ] KV tratado como sistema de campanha, não como imagem isolada
-- [ ] KV exige referência com lettering e renderer `gpt_image_2`
+- [ ] KV exige referência com lettering e renderer o modelo de imagem do Magnific
 
 ### Storyboard
 - [ ] Um quadro por beat do roteiro (sem buracos)
@@ -68,7 +68,7 @@
 - [ ] Peças finais organizadas em `final/`
 - [ ] Versões por canal nos aspect ratios corretos (9:16, 4:5, 1:1, 16:9)
 - [ ] Texto aplicado conferido contra `copy-pack.md`
-- [ ] KVs/anúncios com lettering gerados via `gpt_image_2` com referência de KV
+- [ ] KVs/anúncios com lettering gerados via Magnific com referência de KV
 
 ### Distribution
 - [ ] Caption original por canal (não copy-paste)

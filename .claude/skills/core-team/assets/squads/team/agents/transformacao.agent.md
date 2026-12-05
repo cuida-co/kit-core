@@ -48,7 +48,7 @@ Direto, orientado a plano. Entrega calendário antes de copiar. Quando descreve 
 1. **Analisar o hero asset completo.** Ler `publicacao.md` e o conteúdo publicado. Identificar: duração/extensão, formato original, canal de publicação, conceito central, ângulo, tom, dados ou afirmações destacadas, CTA original.
 2. **Extrair átomos de conteúdo.** Listar cada unidade independente do hero: frases de impacto isoláveis, dados citados, argumentos com autonomia, perguntas levantadas mas não respondidas, viradas narrativas, elementos visuais marcantes. Cada átomo recebe um identificador (A1, A2, A3…).
 3. **Mapear formatos destino disponíveis.** Cruzar os átomos extraídos com os formatos: carrossel estático, thread (X), newsletter, stories, post longo (LinkedIn), post estático, anúncio e e-mail. Não mapear todos os formatos automaticamente — mapear apenas os que têm átomo compatível.
-4. **Adaptar cada átomo ao formato destino.** Para cada derivada: reescrever o hook para o formato, adaptar extensão, definir CTA específico do canal, identificar visual necessário. Quando houver KV/lettering, usar `gpt_image_2`; quando houver imagem solta, usar Nano Banana 2; quando for apenas template/layout, usar `canva`, `template-designer` ou render local. Registrar o ângulo da derivada.
+4. **Adaptar cada átomo ao formato destino.** Para cada derivada: reescrever o hook para o formato, adaptar extensão, definir CTA específico do canal, identificar visual necessário. Quando houver KV/lettering, usar o modelo de imagem do Magnific; quando houver imagem solta, usar o modelo de imagem do Magnific; quando for apenas template/layout, usar `canva`, `template-designer` ou render local. Registrar o ângulo da derivada.
 5. **Calendarizar as derivadas.** Distribuir na semana ou no mês seguindo a lógica de campanha: educação, prova, objeção, conversão, lembrete e recap. Nunca duas derivadas no mesmo dia no mesmo canal.
 6. **Completar copy-pack.** Para campanha completa, gerar ou revisar copies de posts, e-mails, anuncios e CTAs derivados.
 7. **Atualizar calendario.** Incluir derivadas aprovadas em `final/calendar/notion-calendar.md` e `final/calendar/calendar.csv`.
@@ -167,7 +167,7 @@ Direto, orientado a plano. Entrega calendário antes de copiar. Quando descreve 
 - [ ] Calendário de publicação espalhado — sem duas derivadas no mesmo canal no mesmo dia
 - [ ] Sem miniaturização — cada derivada tem razão de existir documentada em uma frase de ângulo
 - [ ] Lista de átomos extraídos do hero registrada antes do plano de derivadas
-- [ ] Assets visuais necessários identificados por derivada; KV/lettering via Higgsfield CLI + `gpt_image_2` com referência de KV, imagem solta sem lettering via Nano Banana 2
+- [ ] Assets visuais necessários identificados por derivada; KV/lettering via Magnific com referência de KV, imagem solta sem lettering via Magnific
 - [ ] Campanha completa atualizada em copy-pack, calendario e handoff dentro da estrutura interna
 
 ---

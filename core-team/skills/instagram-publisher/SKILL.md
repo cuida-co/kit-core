@@ -20,7 +20,7 @@ version: "1.0.0"
 script:
   path: scripts/publish.js
   runtime: node
-  invoke: "node --env-file=.env {skill_path}/scripts/publish.js --images \"{images}\" --caption \"{caption}\""
+  invoke: "node --env-file=.env {skill_path}/scripts/publish.js referências \"{images}\" --caption \"{caption}\""
 env:
   - INSTAGRAM_ACCESS_TOKEN
   - INSTAGRAM_USER_ID
@@ -48,7 +48,7 @@ Use the Instagram Publisher when you need to publish carousel posts directly to 
 4. Run the publish script:
    ```
    node --env-file=.env squads/{squad}/tools/publish.js \
-     --images "<comma-separated-ordered-paths>" \
+     referências "<comma-separated-ordered-paths>" \
      --caption "<caption>"
    ```
    Add `--dry-run` to test the full flow without actually publishing.

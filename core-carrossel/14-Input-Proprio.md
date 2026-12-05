@@ -137,33 +137,16 @@ Depois transforme em:
 
 ## Saída mínima sem render
 
-Quando ainda não existe setup de marca, Notion, Drive ou Higgsfield, entregue:
+Quando ainda não existe setup de marca, Notion, Drive ou Magnific, entregue:
 
 ```text
-Headline:
-
-Slides:
-1. ...
-2. ...
-...
-9. ...
-
-Legenda:
-
-Direção visual:
-- Slide 1:
-- Slide 2:
-...
-
-Checklist para render:
-- formato 3:4 via Higgsfield (`--aspect_ratio "3:4"` + `--resolution "2k"`), mantendo o PNG original baixado sem normalizar/cortar;
-- 9 slides;
-- paleta;
-- tipografia;
-- imagens/metáforas por slide;
-- capa como referência mestre + refs visuais em todos os slides internos;
-- sem número de slide visível;
-- CTA final.
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 Não bloqueie a criação só porque a automação visual ainda não está configurada.

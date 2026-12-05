@@ -591,7 +591,7 @@ def _cmd_presentation_pdf_reportlab(
     c.setFont(font_regular, 15)
     c.setFillColor(colors.HexColor("#D7DCE6"))
     c.drawString(90, 304, "Feed, Stories e LinkedIn a partir de uma arte-mãe.")
-    draw_chip("GPT IMAGE 2", 90, 254, accent_2)
+    draw_chip("MAGNIFIC", 90, 254, accent_2)
     c.setFillColor(colors.HexColor("#D7DCE6"))
     c.setFont(font_regular, 9)
     c.drawString(90, 98, f"Gerado em {now_iso()} · {p.name}")
@@ -734,7 +734,7 @@ def cmd_presentation_pdf(pasta: str) -> int:
     pdf = SimplePDF()
 
     cmds = ["BT /F2 26 Tf 42 790 Td (Apresentacao do desdobramento) Tj ET"]
-    cmds += ["BT /F1 11 Tf 42 760 Td (core-social / GPT Image 2) Tj ET"]
+    cmds += ["BT /F1 11 Tf 42 760 Td (core-social / o modelo de imagem do Magnific) Tj ET"]
     cmds += ["BT /F1 10 Tf 42 742 Td (" + _pdf_escape(str(p)) + ") Tj ET"]
     cmds += ["BT /F1 10 Tf 42 724 Td (Gerado em: " + _pdf_escape(now_iso()) + ") Tj ET"]
     cmds += ["BT /F2 14 Tf 42 666 Td (Base textual) Tj ET"]

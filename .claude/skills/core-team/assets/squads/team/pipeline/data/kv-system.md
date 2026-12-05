@@ -1,10 +1,10 @@
-# GPT Image 2 KV System — core-team
+# o modelo de imagem do Magnific KV System — core-team
 
 Este documento define a regra oficial para Key Visual dentro do `/team`.
 
 ## Regra central
 
-Todo KV de campanha deve ser gerado como uma imagem final integrada no Higgsfield CLI com o modelo `gpt_image_2`.
+Todo KV de campanha deve ser gerado como uma imagem final integrada no Magnific com o modelo o modelo de imagem do Magnific.
 
 KV nao e:
 
@@ -19,36 +19,33 @@ KV e uma peca de campanha completa, renderizada ja com composicao, imagem, desig
 
 Use:
 
-```bash
-higgsfield generate create gpt_image_2 \
-  --prompt "<prompt integrado do KV>" \
-  --image "<referencia-kv.png>" \
-  --image "<logo-ou-brand-asset.png>" \
-  --aspect_ratio "4:5" \
-  --quality high \
-  --resolution 4k \
-  --wait
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 O wrapper local `image-ai-generator` tambem pode ser usado, desde que o asset seja marcado como `--asset-type kv` e receba ao menos uma referencia:
 
-```bash
-python3 skills/image-ai-generator/scripts/generate.py \
-  --asset-type kv \
-  --prompt "<prompt integrado do KV>" \
-  --output "Campanhas/{campaign_slug}/final/assets/kv/kv-master.png" \
-  --reference "Campanhas/{campaign_slug}/refs/kv/kv-reference.png" \
-  --reference "Campanhas/{campaign_slug}/refs/marca/logo.png" \
-  --aspect-ratio "4:5" \
-  --quality high \
-  --mode production
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ## Referencia obrigatoria de KV
 
 Antes de gerar KV, peça ao usuario uma referencia de KV, preferencialmente uma imagem com lettering. A referencia deve estar em `refs/kv/`, `refs/design/`, `input/` ou caminho local informado pelo usuario.
 
-A referencia deve ser enviada junto com o prompt pelo parametro `--image`.
+A referencia deve ser enviada junto com o prompt pelo parametro referência.
 
 Use a referencia para entender:
 
@@ -88,7 +85,7 @@ Sem esses insumos, gere apenas `internal/kv-spec.md` com pendencias e prompt pre
 
 ## Estrutura do prompt integrado
 
-O prompt de KV para `gpt_image_2` deve ser em ingles e conter estes blocos:
+O prompt de KV para o modelo de imagem do Magnific deve ser em ingles e conter estes blocos:
 
 ```text
 TASK
@@ -124,7 +121,7 @@ Aspect ratio, resolution, final file target.
 
 ## Diferenca entre KV e imagem solta
 
-Use `gpt_image_2` para:
+Use o modelo de imagem do Magnific para:
 
 - KV master;
 - KV por proporcao;
@@ -132,7 +129,7 @@ Use `gpt_image_2` para:
 - posts principais com lettering;
 - pecas editoriais de campanha onde texto faz parte do layout.
 
-Use `nano_banana_2` para:
+Use o modelo de imagem do Magnific para:
 
 - imagem solta sem lettering;
 - foto conceitual sem texto;
@@ -141,7 +138,7 @@ Use `nano_banana_2` para:
 - imagem secundaria sem tipografia;
 - mock visual sem texto final.
 
-Nunca substitua KV por Nano Banana 2 quando houver lettering, headline ou design aplicado.
+Nunca substitua KV por o modelo de imagem do Magnific quando houver lettering, headline ou design aplicado.
 
 ## Controle de qualidade
 
@@ -161,8 +158,8 @@ Reprove e refaca se:
 
 Para cada KV, registre em `internal/generation/kv/{asset-slug}/metadata.json`:
 
-- provider: `higgsfield_cli`;
-- model: `gpt_image_2`;
+- provider: `magnific`;
+- model: o modelo de imagem do Magnific;
 - prompt completo;
 - referencias enviadas;
 - aspect ratio;
