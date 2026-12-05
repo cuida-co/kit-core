@@ -5,7 +5,7 @@ sistemas Core para usar com o Claude Code (e o Codex): imagem, filme de produto,
 ## Instalar
 
 1. Instale o Claude Code (Mac, Linux ou Windows) pela documentação oficial.
-2. Instale o Higgsfield CLI e faça login uma vez: `npm install -g @higgsfield/cli` e `higgsfield auth login`. Sem isso, os sistemas entregam só prompt e plano, sem imagem nem vídeo.
+2. Conecte o Magnific ao Claude Code (conector `claude.ai Mag`, login uma vez). Sem isso, os sistemas entregam só prompt e plano, sem imagem nem vídeo. Alternativa: Higgsfield CLI (`npm install -g @higgsfield/cli`, `higgsfield auth login`).
 3. Abra esta pasta no terminal e rode `claude`.
 4. Teste: `/image um retrato numa janela com luz de fim de tarde`.
 
@@ -15,7 +15,7 @@ As skills já vêm em `.claude/skills/` e carregam sozinhas quando você abre es
 
 | Comando | O que faz |
 |---|---|
-| `/image` | Prompt cinematográfico e render de imagem (Nano Banana 2). |
+| `/image` | Prompt cinematográfico e render de imagem (Magnific). |
 | `/product` | Campanha cinematográfica: roteiro, personagens, frames, vídeo; anúncio de produto a partir de foto. |
 | `/dna` | Cria, audita e usa o DNA criativo de uma marca, com PDF. |
 | `/carrossel` | Carrossel de notícia com rotina, Notion e render. |

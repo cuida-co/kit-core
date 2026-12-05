@@ -18,6 +18,8 @@ O Instagram Agent tem instalador próprio: além da `core-social`, rode `python3
 
 As skills do kit já ficam em `.claude/skills/` neste repositório (padrão: carregam sozinhas ao abrir a pasta no Claude Code; uma pasta `Skills/` solta não carrega). O `/instalar` leva as skills para `~/.claude/skills/` só para uso fora do repositório.
 
+`core-magnific` não tem pasta de produto: é só skill (`.claude/skills/core-magnific/`). No `/instalar`, copie-a como está para `~/.claude/skills/core-magnific/`.
+
 ## Fluxo obrigatório
 
 1. **Ler.** Para cada produto da fila, ler a pasta de origem e a linha dele no `CLAUDE.md` da raiz.
@@ -31,7 +33,7 @@ As skills do kit já ficam em `.claude/skills/` neste repositório (padrão: car
       - corpo curto que diz qual arquivo de `references/` ler primeiro e segue o roteador `.claude/commands/{comando}.md` do produto;
       - regra de caminho: todo caminho que no repositório começa pela pasta do produto (ou por `$CORE_HOME/{pasta}`) passa a apontar para `references/` desta skill;
       - regra de saída: `core-output/{skill}/{run_slug}/` na pasta atual da pessoa (core-social: `{pasta-de-entrada}/desdobramento/`; core-product: `core-output/product/campaigns/{campanha}/`, copiando `references/_template/`);
-      - as regras gerais do `CLAUDE.md` da raiz que valem para o produto (Higgsfield CLI, custo com OK, nada é publicado).
+      - as regras gerais do `CLAUDE.md` da raiz que valem para o produto (Magnific via `core-magnific`, custo simulado e com OK, nada é publicado).
    4. Dependências de script, uma vez por skill, dentro da própria skill:
       - `core-dna`: `python3 -m venv references/scripts/.venv` e `references/scripts/.venv/bin/pip install reportlab pillow` (Windows: `references\scripts\.venv\Scripts\pip`).
       - `core-motion`: `npm install` dentro de `references/pipeline/` (Node 18+ e ffmpeg no computador).

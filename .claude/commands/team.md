@@ -16,4 +16,4 @@ description: Aciona o Time de Agentes Criativos (core-team).
 
    O navegador roda em perfil temporário, sem tocar nos dados do Comet. Sem essa variável, o script usa o navegador do próprio playwright, que só existe depois de `npx playwright install`.
 
-5. Nada é publicado, enviado ou gerado com custo (Higgsfield CLI) sem aprovação explícita da pessoa.
+5. Nada é publicado, enviado ou gerado com custo (Magnific) sem aprovação explícita da pessoa.

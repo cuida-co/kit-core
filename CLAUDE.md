@@ -18,7 +18,7 @@ Este repositório reúne os sistemas Core. Este arquivo é a única fonte de reg
 
 Quando um comando for acionado, carregue o roteador correspondente e siga. Sem comando explícito, escolha pela intenção:
 
-- imagem, prompt visual, Nano Banana 2 → `/image`
+- imagem, prompt visual, Magnific → `/image`
 - filme, vídeo de produto, campanha cinematográfica, anúncio de produto, Seedance → `/product`
 - identidade de marca, DNA criativo, tom de voz, auditoria de marca → `/dna`
 - carrossel de notícia, rotina diária com Notion → `/carrossel`
@@ -44,8 +44,8 @@ No core-team, os agentes Roteiro e Planejamento usam essas mesmas donas para Ins
 ## Regras gerais
 
 - Português do Brasil. Mac e Windows: todo comando Unix precisa de alternativa Windows antes de virar treinamento.
-- Toda geração visual usa **Higgsfield CLI**. Imagem, still, frame e asset: **Nano Banana 2** (`nano_banana_2`), salvo quando a pasta do produto define outro modelo. core-carrossel e core-social usam **GPT Image 2** (`gpt_image_2`).
-- Antes de gerar: confirme login do Higgsfield, formato, resolução, referências e pasta de saída. Toda geração tem custo e só roda com OK explícito da pessoa.
+- Toda geração visual usa **Magnific** (MCP) pelo pipe da skill `core-magnific`: etapa 1 só imagem sem texto, etapa 2 cards, no máximo 3 referências com um papel escrito cada, logo e wordmark por código (nunca por IA), retoque pontual de palavra errada, regerar só o que falhou. Modelo: o que o Space da pessoa define; sem Space, `images_models_list`. Higgsfield CLI (Nano Banana 2, GPT Image 2) é alternativa só para quem não usa Magnific.
+- Antes de gerar: confirme formato, resolução, referências e pasta de saída, **simule o custo** (`simulate_cost`) e mostre o total. Toda geração gasta crédito e só roda com OK explícito da pessoa.
 - Saídas: cada execução em `core-output/{skill}/{run_slug}/`, na pasta de onde a pessoa chamou, com prompts, parâmetros, logs e finais. Exceções: core-social escreve em `{pasta-de-entrada}/desdobramento/`; core-cinematic escreve em `core-cinematic/campaigns/{campanha}/`.
 - Ao terminar, informe a pasta final e os arquivos gerados (não `.md`) em links clicáveis.
 - Nada é publicado, postado, comentado ou enviado pela conta de ninguém. Os sistemas escrevem e geram; quem publica é a pessoa.
