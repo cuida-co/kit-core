@@ -1,5 +1,7 @@
 # News-to-Carrossel V2.5
 
+**Versão: core-v1.1**
+
 Sistema de geração de carrosséis Instagram em duas frentes: carrossel sob demanda a partir de tema ou conteúdo próprio, e geração diária automatizada a partir de notícias. O pipeline editorial faz pesquisa, triagem, headline, arquitetura narrativa, validação e render visual coerente via referência fixa no Magnific: capa gerada primeiro, depois slides internos em paralelo usando capa + referências visuais da marca.
 
 **White-label.** Sistema base não está atrelado a nenhuma marca. Identidade visual e editorial vêm da página `🏷️ Brand Identity` no Notion (cor, handle, nicho, audiência, veículo editorial de referência). Trocar a marca = trocar o conteúdo dessa página + as referências visuais.

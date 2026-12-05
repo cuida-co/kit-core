@@ -1,5 +1,7 @@
 # DNA Criativo V1.0
 
+**Versão: core-v1.1**
+
 Sistema-mestre de identidade de marca para IA. Não é um arquivo de configuração — é a **constituição** que toda outra inteligência (Carrossel, Vídeo, Deck, Ads, UGC, Email, Landing) lê antes de produzir qualquer coisa.
 
 O DNA é o `CLAUDE.md` da marca, expandido na profundidade de um manual de estúdio de branding (Pentagram, Wolff Olins, Collins, Porto Rocha, Manual). Captura propósito, estratégia, audiência, voz, visual, comportamento e anti-padrões num formato que IA lê e segue.
