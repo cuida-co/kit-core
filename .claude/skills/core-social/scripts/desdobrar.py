@@ -5,14 +5,11 @@ desdobrar.py — infraestrutura do desdobramento.
 Python stdlib apenas. A inteligencia (vision, prompts, copy) e do Claude
 que invoca a skill. Este script so faz:
 
-    check-cli                                       — testa Higgsfield CLI/login
-    check-key                                       — alias legado para check-cli
     prep <pasta>                                    — cria desdobramento/, lista inputs
-    generate <pasta> <formato> <prompt-file> ...    — gera 1 peca via Higgsfield CLI
     presentation-pdf <pasta>                        — gera PDF final da entrega
     download <url> <out>                            — baixa resultado pra disco
 
-Premissa atual do projeto: Higgsfield CLI e o provedor principal.
+As pecas sao geradas pelo Magnific (skill core-magnific), chamado pelo Claude via MCP.
 """
 from __future__ import annotations
 
@@ -48,137 +45,6 @@ def now_iso() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
-def higgsfield_model() -> str:
-    return os.environ.get("HIGGSFIELD_SOCIAL_IMAGE_MODEL", os.environ.get("HIGGSFIELD_GPT_IMAGE_MODEL", "gpt_image_2"))
-
-
-def higgsfield_quality() -> str:
-    quality = os.environ.get("HIGGSFIELD_SOCIAL_IMAGE_QUALITY", "high").lower()
-    return quality if quality in {"low", "medium", "high"} else "high"
-
-
-def higgsfield_resolution() -> str:
-    resolution = os.environ.get("HIGGSFIELD_IMAGE_RESOLUTION", "2k").lower()
-    return resolution if resolution in {"1k", "2k", "4k"} else "2k"
-
-
-def run_cmd(args: list[str], timeout: int = 1800) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        args,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        timeout=timeout,
-        check=False,
-    )
-
-
-def parse_first_uuid(text: str) -> str | None:
-    match = UUID_RE.search(text)
-    return match.group(0) if match else None
-
-
-def parse_first_url(text: str) -> str | None:
-    match = URL_RE.search(text)
-    return match.group(0) if match else None
-
-
-def story_variation_rules(output_name: str | None) -> str:
-    name = (output_name or "").lower()
-    if "02" in name or "-2" in name or "_2" in name:
-        return """Story 02 visual variation: create the clearest change in the sequence.
-Use a different derivative background/image from the master: alternate camera angle,
-pose, related setting, lighting, or a strong solid brand-color field with the
-campaign typography on top. Do not reuse the same background photo."""
-    if "03" in name or "-3" in name or "_3" in name:
-        return """Story 03 visual variation: create a closing frame with a different
-background/composition from Story 01 and Story 02. It may use a brand-color solid
-area, changed lighting, or a new derivative scene based on the master artwork.
-Do not reuse the same background photo."""
-    if "01" in name or "-1" in name or "_1" in name:
-        return """Story 01 visual variation: this may stay closest to the master artwork,
-but still adjust crop, depth, background extension or lighting enough that it is
-not just the same image with new text."""
-    return """Story visual variation: change the background image or composition visibly.
-Do not keep the exact same background and only replace the text."""
-
-
-def prompt_with_reference_rules(
-    prompt: str,
-    formato: str,
-    base_name: str,
-    ref_names: list[str],
-    output_name: str | None = None,
-) -> str:
-    secondary = ""
-    if len(ref_names) > 1:
-        secondary = f"\nSecondary references, only for style context: {', '.join(ref_names[1:6])}."
-    if formato == "ig-stories":
-        return f"""First image is the master artwork for Instagram Stories: {base_name}.
-Use it as the visual identity reference, not as a frame to copy.
-Preserve the campaign identity: brand/logo/signature, font style, palette,
-graphic language, mood, and the recognizable product/person archetype.
-Create a derivative story frame with a visibly different image/background:
-alternate angle, pose, related setting, crop, lighting, background/canvas,
-or a clean solid brand-color field. The exact same background photo with
-only new text is NOT acceptable.
-The three Stories must feel like one sequence, but each must have its own
-visual background/composition.
-{story_variation_rules(output_name)}
-Do not change the brand identity, invent unrelated objects or abandon the original campaign style.
-Render one final integrated 9:16 image with design and lettering included.{secondary}
-
-{prompt.strip()}"""
-    return f"""First image is the master artwork for {formato}: {base_name}.
-Stay very faithful to the master artwork: keep the same photo/background, visible elements,
-font style, palette, graphic elements, logo/signature and composition logic.
-Do not add new objects, remove important elements, change the brand style or redesign the piece.
-Change only the requested format/crop/canvas, safe area, background extension and text.
-Render one final integrated image with design and lettering included.{secondary}
-
-{prompt.strip()}"""
-
-
-def resolve_base_path(pasta_p: Path, base: str) -> Path:
-    base_p = Path(base).expanduser()
-    if not base_p.is_absolute():
-        base_p = pasta_p / base_p
-    return base_p.resolve()
-
-
-def cmd_check_cli() -> int:
-    if not shutil.which("higgsfield"):
-        print(json.dumps({
-            "status": "missing",
-            "message": "Higgsfield CLI nao encontrado. Instale com: npm install -g @higgsfield/cli",
-        }, ensure_ascii=False))
-        return 1
-
-    result = run_cmd(["higgsfield", "account", "status"], timeout=60)
-    if result.returncode == 0:
-        print(json.dumps({
-            "status": "ok",
-            "message": "Higgsfield CLI instalado e autenticado.",
-            "detail": result.stdout.strip()[:800],
-        }, ensure_ascii=False))
-        return 0
-
-    print(json.dumps({
-        "status": "login_required",
-        "message": "Higgsfield CLI existe, mas precisa de login. Rode higgsfield auth login.",
-        "detail": result.stdout.strip()[:800],
-    }, ensure_ascii=False))
-    return 2
-
-
-def cmd_save_key_legacy(_: str) -> int:
-    print(json.dumps({
-        "status": "deprecated",
-        "message": "save-key e legado. Agora use Higgsfield CLI com higgsfield auth login.",
-    }, ensure_ascii=False))
-    return 0
-
-
 def cmd_prep(pasta: str) -> int:
     p = Path(pasta).expanduser().resolve()
     if not p.exists() or not p.is_dir():
@@ -206,17 +72,15 @@ def cmd_prep(pasta: str) -> int:
     manifest = {
         "pasta": str(p),
         "criado_em": now_iso(),
-        "provider": "higgsfield_cli",
-        "model": higgsfield_model(),
-        "quality": higgsfield_quality() if higgsfield_model() == "gpt_image_2" else None,
+        "provider": "magnific",
         "inputs": {
             "texto": texto.name,
             "imagens": [img.name for img in imagens],
         },
         "outputs": {
-            "instagram_feed": {"imagem": None, "legenda": None, "higgsfield_url": None},
+            "instagram_feed": {"imagem": None, "legenda": None, "url": None},
             "instagram_stories": {"frames": [], "roteiro": None},
-            "linkedin_feed": {"imagem": None, "legenda": None, "higgsfield_url": None},
+            "linkedin_feed": {"imagem": None, "legenda": None, "url": None},
             "presentation_pdf": None,
             "output_folder": "output",
         },
@@ -232,159 +96,9 @@ def cmd_prep(pasta: str) -> int:
         "texto_conteudo": texto.read_text(encoding="utf-8"),
         "imagens": [str(img) for img in imagens],
         "manifest": str(saida / "manifest.json"),
-        "provider": "higgsfield_cli",
-        "model": higgsfield_model(),
-        "quality": higgsfield_quality() if higgsfield_model() == "gpt_image_2" else None,
+        "provider": "magnific",
     }
     print(json.dumps(info, indent=2, ensure_ascii=False))
-    return 0
-
-
-def upload_reference(path: Path) -> str | None:
-    result = run_cmd(["higgsfield", "upload", "create", str(path)], timeout=300)
-    uuid = parse_first_uuid(result.stdout)
-    if not uuid:
-        print(f"ERRO: nao consegui extrair UUID do upload de {path.name}. Saida: {result.stdout[:500]}", file=sys.stderr)
-    return uuid
-
-
-def cmd_generate(
-    pasta: str,
-    formato: str,
-    prompt_file: str,
-    base: str | None,
-    output_name: str | None,
-    reference_mode: str,
-) -> int:
-    if formato not in _DIMENSIONS:
-        print(f"ERRO: formato invalido '{formato}'. Aceitos: {list(_DIMENSIONS.keys())}", file=sys.stderr)
-        return 1
-
-    check = cmd_check_cli()
-    if check != 0:
-        return check
-
-    pasta_p = Path(pasta).expanduser().resolve()
-    saida_root = pasta_p / "desdobramento"
-    if not saida_root.exists():
-        print("ERRO: desdobramento/ nao existe. Rode `prep` primeiro.", file=sys.stderr)
-        return 1
-
-    prompt_p = Path(prompt_file).expanduser().resolve()
-    if not prompt_p.exists():
-        print(f"ERRO: prompt-file nao existe: {prompt_p}", file=sys.stderr)
-        return 1
-    prompt = prompt_p.read_text(encoding="utf-8")
-
-    imagens = sorted(x for x in pasta_p.iterdir() if x.is_file() and x.suffix.lower() in IMG_EXTS)
-    if not imagens:
-        print(f"ERRO: nenhuma imagem na pasta {pasta_p}", file=sys.stderr)
-        return 1
-
-    if base:
-        base_p = resolve_base_path(pasta_p, base)
-        if not base_p.exists():
-            print(f"ERRO: imagem base '{base}' nao encontrada em {pasta_p}", file=sys.stderr)
-            return 1
-        ordem = [base_p] + ([img for img in imagens if img != base_p] if reference_mode == "all" else [])
-    else:
-        ordem = imagens if reference_mode == "all" else [imagens[0]]
-    ordem = ordem[:16]
-    base_reference = ordem[0]
-    prompt = prompt_with_reference_rules(prompt, formato, base_reference.name, [img.name for img in ordem], output_name)
-
-    refs: list[str] = []
-    for img in ordem:
-        uuid = upload_reference(img)
-        if uuid:
-            refs.append(uuid)
-    if not refs:
-        print("ERRO: nenhum UUID de referencia foi criado no Higgsfield.", file=sys.stderr)
-        return 1
-
-    w, h, aspect = _DIMENSIONS[formato]
-    model = higgsfield_model()
-    resolution = higgsfield_resolution()
-    quality = higgsfield_quality()
-    args = [
-        "higgsfield", "generate", "create", model,
-        "--prompt", prompt,
-        "--aspect_ratio", aspect,
-        "--resolution", resolution,
-        "--json",
-    ]
-    if model == "gpt_image_2":
-        args.extend(["--quality", quality])
-    for ref in refs:
-        args.extend(["--image", ref])
-
-    create = run_cmd(args, timeout=300)
-    job_id = parse_first_uuid(create.stdout)
-    if not job_id:
-        print(f"ERRO: Higgsfield nao retornou job_id. Saida: {create.stdout[:800]}", file=sys.stderr)
-        return 1
-
-    wait = run_cmd(["higgsfield", "generate", "wait", job_id, "--timeout", "30m", "--json"], timeout=2100)
-    combined = create.stdout + "\n" + wait.stdout
-    out_url = parse_first_url(combined)
-    if not out_url:
-        print(f"ERRO: Higgsfield nao retornou URL de imagem. Saida: {combined[:1000]}", file=sys.stderr)
-        return 1
-
-    if formato == "ig-stories":
-        out_dir = saida_root / "instagram-stories"
-        out_dir.mkdir(exist_ok=True)
-        nome = output_name or "story.png"
-    elif formato == "ig-feed":
-        out_dir = saida_root
-        nome = output_name or "instagram-feed.png"
-    else:
-        out_dir = saida_root
-        nome = output_name or "linkedin-feed.png"
-    out_path = out_dir / nome
-
-    try:
-        with urllib.request.urlopen(out_url, timeout=120) as resp:
-            img_bytes = resp.read()
-        out_path.write_bytes(img_bytes)
-    except (urllib.error.HTTPError, urllib.error.URLError) as exc:
-        print(f"ERRO ao baixar imagem gerada: {exc}", file=sys.stderr)
-        return 1
-
-    log_path = saida_root / "_logs" / f"{out_path.stem}.json"
-    log_path.write_text(json.dumps({
-        "provider": "higgsfield_cli",
-        "model": model,
-        "resolution": resolution,
-        "quality": quality if model == "gpt_image_2" else None,
-        "job_id": job_id,
-        "base_reference": str(base_reference),
-        "reference_mode": reference_mode,
-        "reference_files": [str(img) for img in ordem],
-        "references": refs,
-        "url": out_url,
-        "stdout": combined[-4000:],
-    }, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    result = {
-        "status": "ok",
-        "provider": "higgsfield_cli",
-        "model": model,
-        "resolution": resolution,
-        "quality": quality if model == "gpt_image_2" else None,
-        "formato": formato,
-        "job_id": job_id,
-        "output_path": str(out_path),
-        "output_size_kb": len(img_bytes) // 1024,
-        "higgsfield_url": out_url,
-        "base_reference": str(base_reference),
-        "reference_mode": reference_mode,
-        "reference_files": [str(img) for img in ordem],
-        "dimensions": {"width": w, "height": h, "aspect_ratio": aspect},
-        "references_count": len(refs),
-        "log": str(log_path),
-    }
-    print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -1023,7 +737,6 @@ def cmd_presentation_pdf(pasta: str) -> int:
     cmds += ["BT /F1 11 Tf 42 760 Td (core-social / GPT Image 2) Tj ET"]
     cmds += ["BT /F1 10 Tf 42 742 Td (" + _pdf_escape(str(p)) + ") Tj ET"]
     cmds += ["BT /F1 10 Tf 42 724 Td (Gerado em: " + _pdf_escape(now_iso()) + ") Tj ET"]
-    cmds += ["BT /F1 10 Tf 42 706 Td (Modelo: " + _pdf_escape(higgsfield_model()) + " / qualidade: " + _pdf_escape(higgsfield_quality()) + ") Tj ET"]
     cmds += ["BT /F2 14 Tf 42 666 Td (Base textual) Tj ET"]
     text_cmds, _ = _text_commands(source_text or "Nenhum texto-base encontrado.", 42, 642, size=10, max_chars=94, leading=13, max_lines=32)
     cmds += text_cmds
@@ -1106,27 +819,8 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="desdobrar.py", description="Infraestrutura do desdobramento social.")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("check-cli", help="valida Higgsfield CLI/login (status JSON)")
-    sub.add_parser("check-key", help="alias legado: valida Higgsfield CLI/login")
-
-    p_sav = sub.add_parser("save-key", help="alias legado: nao salva chave; use higgsfield auth login")
-    p_sav.add_argument("chave")
-
     p_prep = sub.add_parser("prep", help="cria desdobramento/ e lista inputs em JSON")
     p_prep.add_argument("pasta")
-
-    p_gen = sub.add_parser("generate", help="gera 1 peca via Higgsfield CLI")
-    p_gen.add_argument("pasta")
-    p_gen.add_argument("formato", choices=list(_DIMENSIONS.keys()))
-    p_gen.add_argument("prompt_file")
-    p_gen.add_argument("--base", default=None, help="imagem arte-mae; aceita nome na pasta, caminho relativo ou caminho absoluto")
-    p_gen.add_argument("--output", default=None)
-    p_gen.add_argument(
-        "--reference-mode",
-        choices=["base-only", "all"],
-        default="base-only",
-        help="base-only keeps outputs close to one master artwork; all sends every source image as secondary references",
-    )
 
     p_pdf = sub.add_parser("presentation-pdf", help="gera PDF final com base, pecas e textos")
     p_pdf.add_argument("pasta")
@@ -1136,14 +830,8 @@ def main(argv: list[str]) -> int:
     p_dl.add_argument("output")
 
     args = parser.parse_args(argv)
-    if args.cmd in ("check-cli", "check-key"):
-        return cmd_check_cli()
-    if args.cmd == "save-key":
-        return cmd_save_key_legacy(args.chave)
     if args.cmd == "prep":
         return cmd_prep(args.pasta)
-    if args.cmd == "generate":
-        return cmd_generate(args.pasta, args.formato, args.prompt_file, args.base, args.output, args.reference_mode)
     if args.cmd == "presentation-pdf":
         return cmd_presentation_pdf(args.pasta)
     if args.cmd == "download":
