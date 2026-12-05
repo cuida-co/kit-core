@@ -8,11 +8,13 @@ sistemas Core para usar com o Claude Code (e o Codex): imagem, filme de produto,
 
 1. Instale o Claude Code (Mac, Linux ou Windows) pela documentação oficial.
 2. Conecte o Magnific ao Claude Code (conector `claude.ai Mag`, login uma vez). Sem isso, os sistemas entregam só prompt e plano, sem imagem nem vídeo.
-3. Abra o **terminal da sua máquina**, entre na pasta `kit-core` e rode `claude`.
+3. Abra a pasta `kit-core`. Há dois caminhos:
+   - **Aplicativo do Claude:** clique no ícone `</>` no canto superior direito, marque **Este computador** no seletor de ambiente (seção Local) e, em **Escolha uma pasta**, selecione a `kit-core`.
+   - **Terminal:** entre na pasta `kit-core` e rode `claude`.
 4. Digite `/instalar`. Ele transforma cada produto numa skill em `~/.claude/skills/` (para usar em qualquer pasta) e termina com uma entrevista de 10 a 15 minutos sobre voz, marca, editorias e gosto. Pode pular camadas e refazer depois.
 5. Teste: `/image um retrato numa janela com luz de fim de tarde`.
 
-**Precisa ser local.** O `/instalar` e a entrevista gravam em `~/.claude/skills/` e `~/.core/` no seu computador. Em sessão na nuvem (Claude Code web) eles não rodam; ali só funcionam as skills de `.claude/skills/`, que carregam sozinhas ao abrir a pasta. Roteiro completo do `/instalar` em `.claude/skill-factory.md`.
+**Precisa ser local.** No aplicativo, o ambiente tem que ser **Este computador**; com o ícone de nuvem (Automático) nada é gravado. Se o `/instalar` não aparecer na lista ao digitar `/`, falta escolher a pasta `kit-core`. O `/instalar` e a entrevista gravam em `~/.claude/skills/` e `~/.core/` no seu computador. Em sessão na nuvem (Claude Code web) eles não rodam; ali só funcionam as skills de `.claude/skills/`, que carregam sozinhas ao abrir a pasta. Roteiro completo do `/instalar` em `.claude/skill-factory.md`.
 
 ## Comandos
 
