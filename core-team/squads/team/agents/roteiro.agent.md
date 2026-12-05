@@ -126,7 +126,7 @@ Variações para teste:
 3. "Antes de pedir o clique, crie motivo para ficar."
 ```
 
-**Notas de produção**: a headline master vai para o prompt `gpt_image_2` no bloco COPY TO RENDER EXACTLY; variações alimentam ads e carrosséis sem trocar a promessa central.
+**Notas de produção**: a headline master vai para o prompt o modelo de imagem do Magnific no bloco COPY TO RENDER EXACTLY; variações alimentam ads e carrosséis sem trocar a promessa central.
 
 ### Example 2: E-mail de vendas em PAS — Guia de Headlines
 

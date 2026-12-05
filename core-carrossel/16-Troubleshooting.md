@@ -123,19 +123,19 @@ Diagnóstico dos problemas mais comuns. Versão V2.5 — Routines do Claude Desk
 
 - **Critério de aceitação:** rode **Run now** e observe. Se passar do início ao fim **sem um único prompt de permissão**, a automação vai funcionar. Se aparecer qualquer prompt, ainda não está certo — ajuste e teste de novo.
 
-### Higgsfield CLI ausente, sem login ou sem crédito
+### Magnific ausente, sem login ou sem crédito
 - **Sintoma:** render abortado antes de gerar capa ou slides
 - **Diagnóstico:** testa manualmente na própria session da Routine:
   ```bash
-  higgsfield account status
+  magnific_start
   ```
-  - command not found → instalar `npm install -g @higgsfield/cli`
-  - login ausente → rodar `higgsfield auth login`
-  - créditos insuficientes → recarregar no Higgsfield
+  - command not found → instalar conectar o conector `claude.ai Mag`
+  - login ausente → rodar conectar o conector `claude.ai Mag`
+  - créditos insuficientes → recarregar no Magnific
 
-### R2 para logo com Higgsfield não autenticado
+### R2 para logo com Magnific não autenticado
 - **Causa:** CLI não instalado ou login local não concluído.
-- **Solução:** rode `higgsfield auth login`, confirme no navegador e rode `higgsfield account status`.
+- **Solução:** rode conectar o conector `claude.ai Mag`, confirme no navegador e rode `magnific_start` e `account_balance`.
 
 ### Logo não aparece nos slides 1 e 9
 - **Sintoma:** `brand_has_logo=true` mas o carrossel sai sem logo
@@ -147,17 +147,17 @@ Diagnóstico dos problemas mais comuns. Versão V2.5 — Routines do Claude Desk
 ### Pipeline editorial roda mas render falha
 - **Sintoma:** `narrativa.json` existe, `slides/` vazio (ou só `cover-url.txt`)
 - **Verificar:** `cat ~/{brand-slug}/state/$(date +%Y-%m-%d)/log.txt`
-- **Causa comum 1:** Higgsfield CLI/login/créditos (ver acima)
-- **Causa comum 2:** UUIDs `--image` ausentes nos slides 2-9
+- **Causa comum 1:** Magnific/login/créditos (ver acima)
+- **Causa comum 2:** referências (máx. 3, papel escrito) ausentes nos slides 2-9
 - **Solução:** ver bug do `COVER_URL` abaixo
 
 ### Capa sai mas slides 2-9 não mantêm coerência
-- **Causa principal:** UUIDs `--image` não estão sendo passados nos slides 2-9
+- **Causa principal:** referências (máx. 3, papel escrito) não estão sendo passados nos slides 2-9
 - **Diagnóstico:** ver `state/$TODAY/url-N.txt` — se vazio, falhou. Confere logs da session.
-- **Solução:** garantir que a Routine está subindo a capa sem logo + refs visuais da marca com `higgsfield upload create` e passando esses UUIDs em todos os slides internos.
+- **Solução:** garantir que a Routine está subindo a capa sem logo + refs visuais da marca anexando a ref (com papel escrito) e passando esses UUIDs em todos os slides internos.
 
 ### Bug do `COVER_URL` vazio
-- **Sintoma:** slides 2-9 chamam Higgsfield sem referência
+- **Sintoma:** slides 2-9 chamam Magnific sem referência
 - **Causa:** session capturou URL/job da capa mas não persistiu antes de iniciar o batch paralelo
 - **Solução:** garante que o prompt da Routine sempre grava `cover-url.txt` ANTES de iniciar slides 2-9:
   ```bash
@@ -185,7 +185,7 @@ Diagnóstico dos problemas mais comuns. Versão V2.5 — Routines do Claude Desk
 
 ### Slides aparecem só depois de horas no Notion
 - **Causa:** estava usando upload de PNG (lento) em vez de external URLs
-- **Solução:** prompt da Routine usa external URLs retornadas pelo Higgsfield ou URLs do Drive. Aparece imediato. Se ainda lento, confere se properties.Slides está com type=external no PATCH.
+- **Solução:** prompt da Routine usa external URLs retornadas pelo Magnific ou URLs do Drive. Aparece imediato. Se ainda lento, confere se properties.Slides está com type=external no PATCH.
 
 ### Routine consumindo muito subscription
 - **Sintoma:** cota Pro+ apertando
@@ -227,20 +227,20 @@ Diagnóstico dos problemas mais comuns. Versão V2.5 — Routines do Claude Desk
 
 ---
 
-## Higgsfield CLI
+## Magnific
 
 ### Erro com aspect ratio ou dimensões
 - **Causa:** proporção não declarada ou saída fora do esperado
-- **Solução:** usar `--aspect_ratio "3:4"` e `--resolution "2k"` na chamada, validar que a saída é 3:4 e entregar o PNG original baixado. Não normalizar, cortar, redimensionar nem converter para 1080×1350.
+- **Solução:** usar formato 4:5 e resolução 2k na chamada, validar que a saída é 4:5 e entregar o PNG original baixado. Não normalizar, cortar, redimensionar nem converter para 1080×1350.
 
 ### Custo está alto
 Soluções:
-- Verifique créditos com `higgsfield account status`
+- Verifique créditos com `magnific_start` e `account_balance`
 - Gere só as variações necessárias
 - Re-render só quando vale (não fica trocando por achismo)
 
 ### `Insufficient credits`
-- Solução: recarrega no Higgsfield. Routine marca slides como falha e continua.
+- Solução: recarrega no Magnific. Routine marca slides como falha e continua.
 
 ### Slides estão saindo idênticos à capa
 - **Causa:** prompt do slide interno está copiando a capa em vez de usar a capa como estilo
@@ -269,7 +269,7 @@ Encontra o passo onde quebrou. Fix vai ser em uma página do Notion (instrução
 
 | Aprendizado | Onde virou regra |
 |---|---|
-| Sandbox bloqueava chamada direta de API | Arquitetura híbrida: R2 vira Routine Local com Higgsfield CLI |
+| Sandbox bloqueava chamada direta de API | Arquitetura híbrida: R2 vira Routine Local com Magnific |
 | Scripts + launchd têm muita superfície de erro | Tudo colapsa em UM prompt do Routine Local |
 | Vision das refs precisa de bytes reais | Routine baixa via curl + Read nativo do Claude |
 | Render sequencial é lento | Slides 2-9 sempre em paralelo via bash & + wait |

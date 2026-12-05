@@ -30,7 +30,7 @@ Você pode editar essa página a qualquer momento. Adiciona linha, remove, ajust
 | Google DeepMind Blog | https://deepmind.google/discover/blog/ | EN | alta |
 | Black Forest Labs | https://blackforestlabs.ai/announcements/ | EN | alta |
 | Runway Research | https://research.runwayml.com/ | EN | alta |
-| Higgsfield Blog | https://higgsfield.ai/blog | EN | média |
+| Magnific Blog | https://magnific.ai/blog | EN | média |
 | OpenAI News | https://openai.com/news/ | EN | alta |
 | The Verge — AI | https://www.theverge.com/ai-artificial-intelligence | EN | alta |
 | Ars Technica — AI | https://arstechnica.com/ai/ | EN | alta |
@@ -76,7 +76,7 @@ Cada notícia ganha nota 1-5:
 | Nota | Critério |
 |---|---|
 | **5** | Lançamento de modelo/ferramenta principal + capacidade nova relevante + fonte primária. Ex: "OpenAI lança Sora 3 com controle de câmera dolly." |
-| **4** | Lançamento ou capacidade nova, mas com escopo mais limitado ou de player médio. Ex: "Higgsfield lança Soul 2 com 4 novas trends." |
+| **4** | Lançamento ou capacidade nova, mas com escopo mais limitado ou de player médio. Ex: "Magnific lança Soul 2 com 4 novas trends." |
 | **3** | Análise editorial forte de fonte respeitada sobre tendência verificável. Ex: "Stratechery — por que vídeo IA matou produção de stock." |
 | **2** | Caso de uso isolado, interessante mas não inédito. Ex: "Estúdio paulistano usou Veo 3 em comercial da Skol." |
 | **1** | Marginalmente interessante. Ex: "Lista das 10 ferramentas IA mais populares em outubro." |

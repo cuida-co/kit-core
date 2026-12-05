@@ -79,6 +79,6 @@ Você só mexe em `projetos/`. O resto é técnico — o Maestro cuida.
 
 - **Claude Code** — plano Pro+ da Anthropic (necessário)
 - **Notion** — opcional, conector ativado no Claude Desktop
-- **Higgsfield CLI** — opcional, só se for gerar imagem/video
+- **Magnific** — opcional, só se for gerar imagem/video
 
 Pra construir o DNA em si, só precisa do Claude Code.

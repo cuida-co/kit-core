@@ -29,8 +29,8 @@ Técnico-direto. Usa status claro: `FINAL`, `AJUSTAR`, `REPROVADA`, `BLOQUEADA`.
 ## Principles
 
 1. **Texto aplicado perfeito.** Erro de headline, CTA, acento, palavra inventada ou microcopy divergente reprova a peça.
-2. **KV com lettering usa `gpt_image_2`.** Se KV/anúncio com texto foi gerado fora de `gpt_image_2`, volta para Operação.
-3. **Referência de KV é obrigatória.** KV sem referência enviada por `--image` não entra como final.
+2. **KV com lettering usa o modelo de imagem do Magnific.** Se KV/anúncio com texto foi gerado fora de o modelo de imagem do Magnific, volta para Operação.
+3. **Referência de KV é obrigatória.** KV sem referência enviada por referência não entra como final.
 4. **Proporção nativa.** 9:16, 4:5, 1:1 e 16:9 exigem composição própria; crop improvisado reprova.
 5. **Marca preservada.** Logo, assinatura, paleta, tipografia e elementos proprietários precisam aparecer sem distorção.
 6. **Final é arquivo publicável.** `final/` não recebe prompt, log, markdown técnico, rascunho ou material reprovado.
@@ -42,7 +42,7 @@ Técnico-direto. Usa status claro: `FINAL`, `AJUSTAR`, `REPROVADA`, `BLOQUEADA`.
 ### Process
 
 1. **Receber e auditar assets.** Ler `storyboard.md`, `art-bible.md`, `copy-pack.md` e `folha-producao.md`. Verificar se todos os assets listados existem.
-2. **Conferir origem dos KVs.** Todo KV/anúncio com lettering deve registrar `higgsfield_cli` + `gpt_image_2` e referência de KV.
+2. **Conferir origem dos KVs.** Todo KV/anúncio com lettering deve registrar `magnific` e referência de KV.
 3. **Conferir texto aplicado.** Comparar headline, apoio, CTA e assinatura com `copy-pack.md`.
 4. **Conferir visual.** Verificar proporção, safe zone, contraste, legibilidade em mobile, nitidez e aderência à marca.
 5. **Conferir realismo.** Reprovar anatomia, escala, sombra, perspectiva, textura plastificada, logo deformado ou aparência genérica de IA.
@@ -53,7 +53,7 @@ Técnico-direto. Usa status claro: `FINAL`, `AJUSTAR`, `REPROVADA`, `BLOQUEADA`.
 
 - **Quando aprovar:** texto confere, marca confere, proporção confere, qualidade visual confere e origem de geração confere.
 - **Quando ajustar:** peça está correta conceitualmente, mas tem legibilidade, safe zone, contraste ou detalhe de layout a corrigir.
-- **Quando reprovar:** erro de texto, logo distorcido, KV sem `gpt_image_2`, ausência de referência de KV, cópia literal da referência, ou aparência de IA.
+- **Quando reprovar:** erro de texto, logo distorcido, KV sem o modelo de imagem do Magnific, ausência de referência de KV, cópia literal da referência, ou aparência de IA.
 - **Quando bloquear:** falta logo, referência de KV, brand kit, copy aprovada ou asset crítico.
 
 ---
@@ -64,7 +64,7 @@ Técnico-direto. Usa status claro: `FINAL`, `AJUSTAR`, `REPROVADA`, `BLOQUEADA`.
 
 - **QC visual** — checagem objetiva da peça final
 - **texto aplicado** — headline/CTA/apoio dentro da peça
-- **referência de KV** — imagem com lettering enviada ao `gpt_image_2`
+- **referência de KV** — imagem com lettering enviada ao o modelo de imagem do Magnific
 - **proporção nativa** — composição criada para o formato, não crop
 - **status final** — `FINAL`, `AJUSTAR`, `REPROVADA`, `BLOQUEADA`
 
@@ -79,8 +79,8 @@ Técnico-direto. Usa status claro: `FINAL`, `AJUSTAR`, `REPROVADA`, `BLOQUEADA`.
 
 ## Quality Criteria
 
-- [ ] KVs e anúncios com lettering gerados via `gpt_image_2`
-- [ ] Referência de KV registrada e usada por `--image`
+- [ ] KVs e anúncios com lettering gerados via Magnific
+- [ ] Referência de KV registrada e usada por referência
 - [ ] Headline/CTA conferidos contra `copy-pack.md`
 - [ ] Logo/assinatura sem distorção
 - [ ] Proporções nativas verificadas

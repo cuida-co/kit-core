@@ -6,24 +6,24 @@ Tool-agnostic. Edit only the **"Custom project context"** section to point at yo
 
 ## Image Models
 
-### Nano Banana 2 (`nano_banana_2`) ← modelo obrigatório para imagens
+### o modelo de imagem do Magnific ← modelo obrigatório para imagens
 
 | Param | Options | Default | Notes |
 |-------|---------|---------|-------|
 | `prompt` | text | — | Required |
 | `aspect_ratio` | `auto` `1:1` `3:2` `2:3` `4:3` `3:4` `4:5` `5:4` `9:16` `16:9` `21:9` | `1:1` | Includes `auto` |
 | `resolution` | `1k` `2k` `4k` | `2k` | **Always use 2k. 4k looks plastic — loses film grain and texture.** |
-| `input_images` | array | — | Passed via `--image` flags |
+| `input_images` | array | — | Passed via referência flags |
 
 ---
 
-**Regra de projeto:** nao usar outro modelo como fluxo de imagem. Iteracao, frames finais, product shots, carrosseis e pecas sociais usam `higgsfield generate create nano_banana_2`.
+**Regra de projeto:** nao usar outro modelo como fluxo de imagem. Iteracao, frames finais, product shots, carrosseis e pecas sociais usam `images_generate`.
 
 ---
 
-## Nano Banana 2 — construção do prompt de frame (uso interno)
+## o modelo de imagem do Magnific — construção do prompt de frame (uso interno)
 
-> **Knowledge base interna** para o Claude montar prompts de frame com Nano Banana 2. Ajuda a *construir* o prompt — **não** é texto para colar dentro dele. Ver também `COMECE-AQUI.md` → Parte 4, "Acabamento cinematográfico".
+> **Knowledge base interna** para o Claude montar prompts de frame com o modelo de imagem do Magnific. Ajuda a *construir* o prompt — **não** é texto para colar dentro dele. Ver também `COMECE-AQUI.md` → Parte 4, "Acabamento cinematográfico".
 
 ### Inferência de look
 
@@ -70,7 +70,7 @@ Prompt de frame: **máx. 1.500 caracteres**, mira 1.200–1.450. Corta adjetivos
 | `resolution` | `480p` `720p` `1080p` | `720p` | |
 | `genre` | `auto` `action` `horror` `comedy` `noir` `drama` `epic` | `auto` | Shapes cinematic feel — see Genre section below |
 | `mode` | `std` `fast` | `std` | `fast` = quick preview; `std` = final quality |
-| `medias` | array | — | `--start-image` sets first frame; `--image` for character/env refs |
+| `medias` | array | — | `--start-image` sets first frame; referência for character/env refs |
 
 ---
 
@@ -83,7 +83,7 @@ Prompt de frame: **máx. 1.500 caracteres**, mira 1.200–1.450. Corta adjetivos
 | `duration` | integer | `5` | |
 | `mode` | `std` `pro` | `std` | **`pro` = higher quality** (opposite naming to Seedance — pro is the upgrade, not fast) |
 | `sound` | `on` `off` | `on` | **Can toggle sound generation on/off** |
-| `medias` | array | — | `--start-image` and `--image` supported |
+| `medias` | array | — | `--start-image` and referência supported |
 
 **Key difference from Seedance:** No `resolution` param, no `genre`. Mode is `std`/`pro` not `std`/`fast`. Use `--sound off` if you want a clean silent clip for custom audio layering.
 
@@ -208,7 +208,7 @@ Keep action **stylised and bloodless** — choreography, weight, and aftermath r
 
 Seedance 2.0 is a ByteDance model and reads its native training distribution most reliably. **The final Seedance prompt is delivered in Chinese (中文)** — it is the primary version, not a translation of an English draft. Plan with the block structures; write the deliverable in Chinese.
 
-This applies to **Seedance only**. Nano Banana 2 frame/image prompts stay in English.
+This applies to **Seedance only**. o modelo de imagem do Magnific frame/image prompts stay in English.
 
 ### Technical-term glossary
 
@@ -274,18 +274,18 @@ When a beat could go three ways, ask Claude for three versions of the same promp
 | Flag | Use |
 |------|-----|
 | `--start-image` | First frame — use the approved still from your image batch |
-| `--image` | Character and (optionally) environment references — pass as many as needed under the 8-ref ceiling |
+| referência | Character and (optionally) environment references — pass as many as needed under the 8-ref ceiling |
 
-**Important:** Use generated in-environment shots of your character as `--image` refs, not clean studio shots. Studio backgrounds bleed into the environment mid-clip.
+**Important:** Use generated in-environment shots of your character as referência refs, not clean studio shots. Studio backgrounds bleed into the environment mid-clip.
 
-**Character sheet rule:** ALWAYS pass the character sheet UUID as a minimum `--image` ref on every Seedance generation. Non-negotiable for identity consistency.
+**Character sheet rule:** ALWAYS pass the character sheet UUID as a minimum referência ref on every Seedance generation. Non-negotiable for identity consistency.
 
 Recommended ref stack per generation:
 1. `--start-image` — approved still from the image batch (sets first frame)
-2. `--image <char-sheet-uuid>` — character sheet (mandatory minimum)
-3. `--image <outfit-sheet-uuid>` — outfit on white background
-4. `--image <product-uuid>` — only if product is in the shot
-5. `--image <env-ref-uuid>` — optional, prefer text descriptor
+2. `ref <char-sheet-uuid>` — character sheet (mandatory minimum)
+3. `ref <outfit-sheet-uuid>` — outfit on white background
+4. `ref <product-uuid>` — only if product is in the shot
+5. `ref <env-ref-uuid>` — optional, prefer text descriptor
 
 ---
 
@@ -318,7 +318,7 @@ Seedance 2 supports 5–6 hard cuts within a single generation via timestamp-key
 - Each camera beat must be meaningfully distinct (angle, distance, or movement)
 - Sound design escalates beat-to-beat — never flat
 - Always end with: **No music.**
-- Use char sheet + outfit sheet as `--image` refs; `--start-image` for first-frame control
+- Use char sheet + outfit sheet as referência refs; `--start-image` for first-frame control
 
 ---
 

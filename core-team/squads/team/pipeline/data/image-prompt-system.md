@@ -1,4 +1,4 @@
-# Image Prompt System — Imagens Soltas via Nano Banana 2
+# Image Prompt System — Imagens Soltas via Magnific
 
 Este arquivo e regra obrigatoria para todo prompt visual gerado pelo core-team. Ele deriva da inteligencia de criacao de prompt fornecida em `/Users/marioo/Documents/imageprompts.md`.
 
@@ -8,7 +8,7 @@ O time escreve prompts como Diretor de Fotografia e Diretor de Arte, nao como ch
 
 Este sistema vale para imagens soltas sem lettering: fotos conceituais, texturas, fundos, detalhes, imagens principais/secundarias e assets visuais que nao precisam renderizar texto.
 
-KV, anuncio com lettering, peca principal com headline/CTA ou layout de campanha com texto aplicado nao usam este sistema como regra principal. Esses casos usam `squads/team/pipeline/data/gpt-image-kv-system.md` com Higgsfield CLI + `gpt_image_2` e referencia de KV enviada por `--image`.
+KV, anuncio com lettering, peca principal com headline/CTA ou layout de campanha com texto aplicado nao usam este sistema como regra principal. Esses casos usam `squads/team/pipeline/data/kv-system.md` com Magnific e referencia de KV enviada por referência.
 
 ## Proibicoes
 
@@ -31,7 +31,7 @@ Nao usar linguagem generica ou buzzwords no prompt:
 - hyperrealistic
 - ultra detailed
 
-Nao pedir texto livre dentro de imagem Nano Banana. Se houver texto, logo, CTA, preco, headline, assinatura ou lettering como parte da peca final, mude para o fluxo `gpt_image_2` de KV/lettering.
+Nao pedir texto livre dentro de imagem Magnific. Se houver texto, logo, CTA, preco, headline, assinatura ou lettering como parte da peca final, mude para o fluxo o modelo de imagem do Magnific de KV/lettering.
 
 Nunca incluir watermark, frame numbers, sprocket holes, film borders, mock logos falsos ou letras aleatorias.
 
@@ -78,7 +78,7 @@ Para Alexa 35:
 - Canon K35 55mm T1.5: retrato urbano.
 - Canon K35 85mm T1.8: close-up.
 
-## Estrutura Obrigatoria Do Prompt Nano Banana
+## Estrutura Obrigatoria Do Prompt Magnific
 
 O prompt final deve ser em ingles, com paragrafos nesta ordem e headers exatamente assim:
 

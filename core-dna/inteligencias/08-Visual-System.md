@@ -2,7 +2,7 @@
 
 > **Documento mestre da disciplina de design visual e identidade gráfica.** Escrito com autoridade de um diretor de arte sênior — PhD em design visual, formado nas escolas que vão de Ulm a Basel a Cooper Union, com experiência em estúdios como Pentagram, Wolff Olins, Collins, Porto Rocha, Manual, Berger&Föhr, Mucho, e referência ativa em Vignelli, Müller-Brockmann, Tschichold, Bringhurst, Lupton, Itten, Albers, Rams, Frutiger.
 >
-> Este arquivo é a referência de identidade visual de TODO o sistema. O Maestro consulta antes de gerar peça gráfica, antes de auditar layout, antes de propor sistema visual. Para geração real de imagem, os trechos entram no Higgsfield CLI com Nano Banana 2 (`nano_banana_2`).
+> Este arquivo é a referência de identidade visual de TODO o sistema. O Maestro consulta antes de gerar peça gráfica, antes de auditar layout, antes de propor sistema visual. Para geração real de imagem, os trechos entram no Magnific.
 
 ---
 

@@ -1,7 +1,7 @@
 # 11 — Referências visuais
 
 > **Onde colar:** Página `🖼️ Referências visuais` no Notion.
-> Esta é a página que **você edita sempre que quiser mudar a estética do feed**. A R2 lê tudo aqui e usa como briefing pro GPT Image 2 (`gpt_image_2`).
+> Esta é a página que **você edita sempre que quiser mudar a estética do feed**. A R2 lê tudo aqui e usa como briefing pro o modelo de imagem do Magnific.
 
 ---
 
@@ -73,7 +73,7 @@ Descreva em 3-5 frases o tom visual que você quer transmitir:
 > carrossel. Ela NÃO re-deriva tipografia das imagens a cada run e NÃO varia entre
 > slides. Pra mudar a tipografia do feed, edite AQUI — e só aqui.
 
-**Por que travar:** o GPT Image 2 não deve receber instrução vaga de fonte — ele renderiza
+**Por que travar:** o o modelo de imagem do Magnific não deve receber instrução vaga de fonte — ele renderiza
 descrições. Descrição vaga ("uma bold condensada") faz o modelo escolher uma fonte
 diferente a cada slide e a cada carrossel — foi exatamente o problema observado. A
 solução é uma descrição única, exata, sempre idêntica, e a R2 copiando ela verbatim

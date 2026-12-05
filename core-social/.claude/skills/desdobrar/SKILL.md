@@ -1,6 +1,6 @@
 ---
 name: desdobrar
-description: Desdobra uma pasta com texto + imagens em peças nativas para Instagram Feed, Instagram Stories e LinkedIn Feed via Higgsfield CLI + GPT Image 2 com chain de referência. Pre-flight conversacional para CLI/login (usuário nunca toca arquivo). Use quando o usuário digitar `/desdobrar <pasta>` ou pedir para "desdobrar carrossel" / "criar versões pra cada plataforma" a partir de um material local.
+description: Desdobra uma pasta com texto + imagens em peças nativas para Instagram Feed, Instagram Stories e LinkedIn Feed via Magnific com chain de referência. Pre-flight conversacional para CLI/login (usuário nunca toca arquivo). Use quando o usuário digitar `/desdobrar <pasta>` ou pedir para "desdobrar carrossel" / "criar versões pra cada plataforma" a partir de um material local.
 ---
 
 # /desdobrar — Pipeline com onboarding zero-técnico
@@ -14,7 +14,7 @@ Uso:
 
 ---
 
-## Passo 0 — Pre-flight Higgsfield CLI (CONVERSACIONAL — antes de qualquer outra coisa)
+## Passo 0 — Pre-flight Magnific (CONVERSACIONAL — antes de qualquer outra coisa)
 
 Resolva `CORE_HOME` antes de rodar qualquer comando. O script nao fica no projeto atual do usuario; fica dentro da instalacao central:
 
@@ -25,43 +25,41 @@ test -f "$SOCIAL_SCRIPT"
 
 Roda:
 ```bash
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" check-cli
 ```
 
 A saída é JSON com `status`. Trate cada caso:
 
 ### `status: "ok"`
-O Higgsfield CLI existe e está logado. Não alonga. Pula direto pro Passo 1.
+O Magnific existe e está logado. Não alonga. Pula direto pro Passo 1.
 
 ### `status: "missing"`
-O Higgsfield CLI não está instalado. Manda no chat (texto humano, copie e adapte):
+O Magnific não está instalado. Manda no chat (texto humano, copie e adapte):
 
-> Antes de começar, preciso conectar o Higgsfield aqui no Claude Code — é ele que vai gerar as imagens novas pra cada rede.
+> Antes de começar, preciso conectar o Magnific aqui no Claude Code — é ele que vai gerar as imagens novas pra cada rede.
 >
-> Vou instalar o CLI com `npm install -g @higgsfield/cli`. Se faltar Node.js, eu te aviso e paro.
+> Vou instalar o CLI com conectar o conector `claude.ai Mag`. Se faltar Node.js, eu te aviso e paro.
 >
 > Depois eu faço o login com você.
 
-Depois da instalação, rode `higgsfield auth login` e peça para o usuário concluir o login no navegador.
+Depois da instalação, rode conectar o conector `claude.ai Mag` e peça para o usuário concluir o login no navegador.
 
 ### `status: "login_required"`
 O CLI existe, mas precisa login. Manda:
 
-> O Higgsfield está instalado, só falta conectar a conta. Vou abrir o login com `higgsfield auth login`; conclui no navegador e me avisa.
+> O Magnific está instalado, só falta conectar a conta. Vou abrir o login com conectar o conector `claude.ai Mag`; conclui no navegador e me avisa.
 
 Use o comando real:
 
 ```bash
-higgsfield auth login
+conectar o conector claude.ai Mag
 ```
 
 Depois roda:
 
 ```bash
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" check-cli
 ```
 
-- Se voltar `ok`: responde **"Higgsfield conectado. Vamos seguir."** e segue pro Passo 1.
+- Se voltar `ok`: responde **"Magnific conectado. Vamos seguir."** e segue pro Passo 1.
 - Se continuar `login_required`: pede para refazer o login.
 
 ---
@@ -104,9 +102,9 @@ Anote só o essencial:
 - logo/assinatura;
 - composição e hierarquia.
 
-Regra operacional: toda geração visual usa `gpt_image_2` e recebe a arte-mãe por `--base`. O script usa `--reference-mode base-only` por padrão para não deixar outras imagens confundirem o modelo. Use `--reference-mode all` só se o usuário pedir ou se as outras imagens forem claramente parte do mesmo sistema visual.
+Regra operacional: toda geração visual usa o modelo de imagem do Magnific e recebe a arte-mãe por `--base`. O script usa `referência-mode base-only` por padrão para não deixar outras imagens confundirem o modelo. Use `referência-mode all` só se o usuário pedir ou se as outras imagens forem claramente parte do mesmo sistema visual.
 
-Prompt bom aqui é curto. O GPT Image 2 já vê a arte. Não escreva briefing longo nem descreva tudo que está na imagem: diga só o formato destino, o texto que entra e o que pode mudar. Em geral, 4 a 7 linhas bastam. Reforce que os elementos visíveis da arte-mãe continuam: foto, fundo, fonte, logo, grafismos, cores e composição. Para Stories, o foco muda: preserve identidade e personagem/produto, mas peça variação real de background/cena entre os frames.
+Prompt bom aqui é curto. O o modelo de imagem do Magnific já vê a arte. Não escreva briefing longo nem descreva tudo que está na imagem: diga só o formato destino, o texto que entra e o que pode mudar. Em geral, 4 a 7 linhas bastam. Reforce que os elementos visíveis da arte-mãe continuam: foto, fundo, fonte, logo, grafismos, cores e composição. Para Stories, o foco muda: preserve identidade e personagem/produto, mas peça variação real de background/cena entre os frames.
 
 Para ajuste pontual em uma peça já gerada, use a própria peça como `--base` e peça só a troca:
 
@@ -133,11 +131,16 @@ No redesign. No new photo. No new style.
 ```
 
 Depois roda:
-```bash
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" generate "<pasta>" ig-feed "<pasta>/desdobramento/_prompts/ig-feed.txt" --base <arte-mae.png>
+```text
+Magnific (MCP), uma peça por vez, depois de simulate_cost e OK da pessoa:
+  images_generate
+    prompt:      <pasta>/desdobramento/_prompts/<formato>.txt
+    referência:  arte-mãe (papel escrito: "manter identidade, marca, fonte e paleta")
+    formato:     o do canal (ig-feed 3:4, ig-stories 9:16, linkedin-feed 16:9)
+  creations_wait(<id>) → baixar a URL para <pasta>/desdobramento/<formato>.png
 ```
 
-O script sobe as imagens com `higgsfield upload create`, chama `higgsfield generate create gpt_image_2`, espera com `higgsfield generate wait`, baixa o PNG resultante pra `<pasta>/desdobramento/instagram-feed.png`. Retorna JSON com `output_path`, `higgsfield_url`, `base_reference` e `reference_files`.
+O script sobe as imagens anexando a ref (com papel escrito), chama `images_generate`, espera com `creations_wait`, baixa o PNG resultante pra `<pasta>/desdobramento/instagram-feed.png`. Retorna JSON com `output_path`, `magnific_url`, `base_reference` e `reference_files`.
 
 Depois do render, compare com a arte-mãe. Se a foto, fonte, paleta ou linguagem mudaram demais, reprove e regenere com prompt ainda mais direto: "make it much closer to the attached master artwork; only change the format and text".
 
@@ -169,12 +172,13 @@ No unrelated new objects. No new brand style. Do not keep the exact same backgro
 ```
 
 Roda em paralelo para cada story, sempre com a mesma arte-mãe:
-```bash
-# em paralelo
-for N in 01 02 03; do
-  python3 "$CORE_HOME/core-social/scripts/desdobrar.py" generate "<pasta>" ig-stories "<pasta>/desdobramento/_prompts/story-$N.txt" --base "<arte-mae.png>" --output "story-$N.png" &
-done
-wait
+```text
+Magnific (MCP), uma peça por vez, depois de simulate_cost e OK da pessoa:
+  images_generate
+    prompt:      <pasta>/desdobramento/_prompts/<formato>.txt
+    referência:  arte-mãe (papel escrito: "manter identidade, marca, fonte e paleta")
+    formato:     o do canal (ig-feed 3:4, ig-stories 9:16, linkedin-feed 16:9)
+  creations_wait(<id>) → baixar a URL para <pasta>/desdobramento/<formato>.png
 ```
 
 Se algum falhar, segue com os outros — registra no manifest.
@@ -195,8 +199,13 @@ No redesign. No new photo. No new style.
 ```
 
 Roda:
-```bash
-python3 "$CORE_HOME/core-social/scripts/desdobrar.py" generate "<pasta>" linkedin-feed "<pasta>/desdobramento/_prompts/linkedin-feed.txt" --base <arte-mae.png>
+```text
+Magnific (MCP), uma peça por vez, depois de simulate_cost e OK da pessoa:
+  images_generate
+    prompt:      <pasta>/desdobramento/_prompts/<formato>.txt
+    referência:  arte-mãe (papel escrito: "manter identidade, marca, fonte e paleta")
+    formato:     o do canal (ig-feed 3:4, ig-stories 9:16, linkedin-feed 16:9)
+  creations_wait(<id>) → baixar a URL para <pasta>/desdobramento/<formato>.png
 ```
 
 Salva em `<pasta>/desdobramento/linkedin-feed.png`.
@@ -250,7 +259,7 @@ Sticker: link sticker apontando pro post do feed
 
 ## Passo 7 — Atualizar manifest
 
-Lê `<pasta>/desdobramento/manifest.json`, preenche `outputs` com paths e URLs do Higgsfield (que vieram do JSON do `generate`), marca `status: "pronto"` ou `"parcial"`. Salva.
+Lê `<pasta>/desdobramento/manifest.json`, preenche `outputs` com paths e URLs do Magnific (que vieram do JSON do `generate`), marca `status: "pronto"` ou `"parcial"`. Salva.
 
 ---
 
@@ -274,7 +283,7 @@ O PDF precisa mostrar:
 - Instagram Feed gerado + legenda;
 - Stories gerados + roteiro;
 - LinkedIn Feed gerado + legenda;
-- modelo usado (`gpt_image_2`) e referências enviadas.
+- modelo usado (o modelo de imagem do Magnific) e referências enviadas.
 
 O PDF não deve listar nomes de arquivo na página. Ele deve parecer uma apresentação simples e bonita: layout 16:9, imagens grandes, respiro, hierarquia tipográfica, acentos corretos e textos legíveis. Cada página precisa deixar claro se é Base, Instagram Feed, Instagram Stories, roteiro dos Stories, LinkedIn ou entrega limpa.
 
@@ -302,7 +311,7 @@ Se uma peça falhou, o PDF ainda deve ser gerado com o que existe e o manifest f
 📄 PDF apresentação:  apresentacao-desdobramento.pdf
 📦 Entrega limpa:      output/
 
-Custo: conferir créditos no Higgsfield.
+Custo: conferir créditos no Magnific.
 ```
 
 Mostra paths absolutos pra usuário poder copiar/abrir no Finder.
@@ -312,15 +321,15 @@ Mostra paths absolutos pra usuário poder copiar/abrir no Finder.
 ## Regras invioláveis
 
 - **Pre-flight de CLI/login conversa, não bloqueia.** Nunca diga ao usuário "edite arquivo Y". Conduza instalação/login com linguagem humana.
-- **Usuário nunca vê o termo `.env`, "API key", "endpoint" ou "FAL_KEY".** Para ele: "Higgsfield conectado".
+- **Usuário nunca vê o termo `.env`, "API key", "endpoint" ou "FAL_KEY".** Para ele: "Magnific conectado".
 - **Vision SEMPRE nas imagens originais.** Nunca adivinhe paleta/mood — abre o arquivo e olha.
-- **GPT Image 2 SEMPRE.** Desdobramentos visuais são `higgsfield generate create gpt_image_2`.
+- **o modelo de imagem do Magnific SEMPRE.** Desdobramentos visuais são `images_generate`.
 - **Desdobramento, não redesign.** Se Feed ou LinkedIn parecem uma arte nova inspirada na original, está errado.
-- **Imagem-base SEMPRE junto.** Cada `generate` precisa usar `--base <arte-mae>`; o script sobe essa imagem como primeira referência e passa junto por `--image`.
+- **Imagem-base SEMPRE junto.** Toda peça é gerada com a arte-mãe como referência (papel escrito), pelo Magnific.
 - **Base-only como padrão.** Não mande todas as imagens se elas não forem necessárias. Várias refs competindo causam deriva visual.
-- **Prompt curto.** O GPT Image 2 já lê a arte. Peça transformação, formato, copy exata e só o que precisa trocar.
+- **Prompt curto.** O o modelo de imagem do Magnific já lê a arte. Peça transformação, formato, copy exata e só o que precisa trocar.
 - **Stories sempre em 3.** Gere três variações da mesma arte-mãe, com textos e imagens/backgrounds diferentes. O trio precisa variar cena/crop/fundo/iluminação sem inventar uma nova direção visual.
-- **Chain de referência é o `generate`.** Ele já sobe a arte-mãe e usa o UUID do Higgsfield. Não tente fazer chain manualmente.
+- **A arte-mãe é a cadeia de referência.** Use sempre a mesma arte-mãe em todas as peças; não encadeie peça sobre peça.
 - **Cada formato é independente.** Stories falhar não para Feed/LinkedIn.
 - **Copies completas, do zero.** Instagram Feed, roteiro de Stories e LinkedIn precisam ter textos finais próprios. Nada de adaptação preguiçosa.
 - **PDF final obrigatório.** Toda execução termina com `presentation-pdf`.

@@ -96,16 +96,16 @@ Diagnóstico dos problemas mais comuns. Sistema DNA Criativo V1.0 — Routines d
   
 - **Critério de aceitação:** rode Run now. Se passar do início ao fim sem prompt = OK.
 
-### Higgsfield CLI ausente ou sem login (modo Generate)
-- **Sintoma:** R2 para na Etapa 0 ao validar `higgsfield account status`
-- **Solução:** instale `npm install -g @higgsfield/cli`, rode `higgsfield login` e confirme com `higgsfield account status`.
+### Magnific ausente ou sem login (modo Generate)
+- **Sintoma:** R2 para na Etapa 0 ao validar `magnific_start` e `account_balance`
+- **Solução:** instale conectar o conector `claude.ai Mag`, rode `magnific login` e confirme com `magnific_start` e `account_balance`.
 
 ### R2 modo Generate falha em copy mas funciona em imagem (ou vice-versa)
 - **Sintoma:** generate de copy pura funciona; generate de imagem falha no CLI
 - **Causa:** problema de CLI/login/créditos/fila
 - **Solução:**
-  - CLI ausente → instalar `@higgsfield/cli`
-  - login ausente → `higgsfield login`
+  - CLI ausente → instalar `@magnific/cli`
+  - login ausente → `magnific login`
   - 429 → rate limit, sleep 5s entre chamadas
   - 500 → retry 1-2x
 
@@ -183,7 +183,7 @@ Diagnóstico dos problemas mais comuns. Sistema DNA Criativo V1.0 — Routines d
 
 ---
 
-## Higgsfield CLI (geração de imagem em modo Generate)
+## Magnific (geração de imagem em modo Generate)
 
 ### Erro 400 com `image_size`
 - **Causa:** dimensão não múltipla de 16
@@ -200,7 +200,7 @@ Diagnóstico dos problemas mais comuns. Sistema DNA Criativo V1.0 — Routines d
 | 1 generate de carrossel (9 imagens) | $0.50-0.70 |
 
 Soluções:
-- Verifique créditos com `higgsfield account status`
+- Verifique créditos com `magnific_start` e `account_balance`
 - Gere apenas variações necessárias
 - Registre modelo, job_id e tentativa
 
@@ -273,7 +273,7 @@ Soluções:
 3. R2 modo BRIEF lista jobs? → Run now sem mensagem
 4. R2 modo AUDIT funciona em texto? → cola um post simples, vê se devolve score
 5. R2 modo GENERATE de copy funciona? → "generate: caption simples sobre X"
-6. R2 modo GENERATE de imagem funciona? → "generate: hero shot pra landing X" (precisa Higgsfield CLI ok)
+6. R2 modo GENERATE de imagem funciona? → "generate: hero shot pra landing X" (precisa Magnific ok)
 7. `.dna.json` reflete o Notion? → `cat .dna.json | jq .` e compara com `🧬 DNA Master`
 
 Encontra o passo onde quebrou. Fix vai ser em uma página do Notion (instrução, `🔐 Configuração`, `📚 Reference Library`) ou no prompt da Routine — quase nunca em código.
@@ -293,7 +293,7 @@ Encontra o passo onde quebrou. Fix vai ser em uma página do Notion (instrução
 | Onboarding de novo membro leva semanas → DNA explícito acelera | Protocolo de onboarding em 7 dias |
 | Concorrente sem monitoria gera diferenciação fraca | R1 monitora 3 concorrentes mensalmente |
 | Persona genérica gera copy genérica → persona como personagem de romance | `👥 Audience DNA` exige bio densa de 6-10 linhas |
-| Chave de geração hardcoded é frágil | Higgsfield CLI fica autenticado localmente |
+| Chave de geração hardcoded é frágil | Magnific fica autenticado localmente |
 | Routine em "Ask Permissions" trava | Permission mode automático + `.claude/settings.json` |
 | Conflito entre Brand Identity legacy e DNA → resolver com precedência | DNA é canônico; Brand Identity vira legacy |
 | Mac pode estar offline | R2 DNA é manual (não tem schedule diário); R1 tem catch-up |

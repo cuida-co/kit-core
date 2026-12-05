@@ -1,6 +1,6 @@
 # News-to-Carrossel V2.5
 
-Sistema de geração de carrosséis Instagram em duas frentes: carrossel sob demanda a partir de tema ou conteúdo próprio, e geração diária automatizada a partir de notícias. O pipeline editorial faz pesquisa, triagem, headline, arquitetura narrativa, validação e render visual coerente via referência fixa no Higgsfield CLI: capa gerada primeiro, depois slides internos em paralelo usando capa + referências visuais da marca.
+Sistema de geração de carrosséis Instagram em duas frentes: carrossel sob demanda a partir de tema ou conteúdo próprio, e geração diária automatizada a partir de notícias. O pipeline editorial faz pesquisa, triagem, headline, arquitetura narrativa, validação e render visual coerente via referência fixa no Magnific: capa gerada primeiro, depois slides internos em paralelo usando capa + referências visuais da marca.
 
 **White-label.** Sistema base não está atrelado a nenhuma marca. Identidade visual e editorial vêm da página `🏷️ Brand Identity` no Notion (cor, handle, nicho, audiência, veículo editorial de referência). Trocar a marca = trocar o conteúdo dessa página + as referências visuais.
 
@@ -11,7 +11,7 @@ Sistema de geração de carrosséis Instagram em duas frentes: carrossel sob dem
 | Componente | Onde roda | Por quê |
 |---|---|---|
 | **R1 — News Scout** | Routine **Remote** (cloud Anthropic) | Só fala com Notion, Drive, web search — sandbox cobre, Mac pode estar fechado |
-| **R2 — Carousel Creator** | Routine **Local** (Claude Code Desktop, Mac/Windows) | Precisa Higgsfield CLI, vision real nas refs, render paralelo — Routine Local tem rede aberta + filesystem + MCPs |
+| **R2 — Carousel Creator** | Routine **Local** (Claude Code Desktop, Mac/Windows) | Precisa Magnific, vision real nas refs, render paralelo — Routine Local tem rede aberta + filesystem + MCPs |
 | **Setup inicial** | Claude Code CLI + Notion Integration Token | Cria 2 databases + 10 sub-páginas via API REST em ~30s |
 
 A V2.5 substitui o aparato V2 de scripts + `launchd` + Homebrew (jq/imagemagick/rclone/python local) por **uma única Routine Local** dentro do Claude Desktop. Schedule + catch-up built-in, sem dependências externas.
@@ -31,8 +31,8 @@ A V2.5 substitui o aparato V2 de scripts + `launchd` + Homebrew (jq/imagemagick/
 - R2 lê Brand Identity, escolhe notícia, executa pipeline editorial inteiro como **uma session do Claude** com Bash + MCPs
 - **Extrai a foto da notícia escolhida** (Etapa 1.5 — cascata local, rede aberta); se não houver foto boa, gera a partir da Dica visual do R1
 - Decodifica referências visuais com **vision nativa** (detecta grids automaticamente)
-- Gera capa via Higgsfield CLI + GPT Image 2 (`higgsfield upload create` + `higgsfield generate create gpt_image_2`)
-- Gera slides 2-9 **em paralelo** com **capa + refs visuais da marca + foto da notícia** como UUIDs de referencia (coerência slide-a-slide)
+- Gera capa via Magnific (anexar a ref (com papel escrito) + `images_generate`)
+- Gera slides 2-9 **em paralelo** com **capa + refs visuais da marca + foto da notícia** como referências (coerência slide-a-slide)
 - Aplica a logo via composição Pillow (slides 1 e 9) sem alterar proporção/tamanho, salva os 9 slides na pasta local e no Drive, registra no Notion
 
 **3. Manhã seguinte**
@@ -85,10 +85,10 @@ Quando o sistema sair com carrossel mediano, **edita a página, não o prompt da
 - **Claude Code Desktop app** (Mac ou Windows) com plano **Pro+** ativo
 - Conta **Notion** com Integration Token + workspace dedicado
 - Conta **Google Drive** (conectado via MCP/connector no Claude Desktop)
-- Higgsfield CLI instalado e logado (`higgsfield account status`)
+- Magnific instalado e logado (`magnific_start` e `account_balance`)
 - **Notion + Google Drive** ativados como connectors no Claude Desktop (testados no setup)
 
-Sem necessidade de: Homebrew, `jq`, `imagemagick`, `rclone`, Python local, `launchd`, `.plist`, Higgs MCP ou chave externa de geração. Tudo o que precisa roda via Claude Desktop + Higgsfield CLI.
+Sem necessidade de: Homebrew, `jq`, `imagemagick`, `rclone`, Python local, `launchd`, `.plist` ou chave externa de geração. Tudo o que precisa roda via Claude Desktop + Magnific.
 
 ---
 
@@ -139,7 +139,7 @@ Notion workspace
     ├── 🗞️  News Feed (database)
     ├── 🎨 Carrosséis (database)
     ├── 🏷️  Brand Identity        ← logo PNG anexada aqui
-    ├── 🔐 Configuração           ← checklist Higgsfield CLI
+    ├── 🔐 Configuração           ← checklist Magnific
     ├── 📋 Fontes de notícia
     ├── 📚 Manual editorial
     ├── 🎯 Engine de headlines

@@ -1,0 +1,6 @@
+node_modules/
+out/
+example/*.snapped.json
+example/*.final.json
+example/*.mp4
+example/*.png

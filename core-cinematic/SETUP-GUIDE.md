@@ -4,25 +4,25 @@ The step-by-step walkthrough for getting this system running from zero. Follow i
 
 ---
 
-## 1. Install the Higgsfield CLI
+## 1. Install the Magnific
 
 Three commands:
 
 ```bash
 # 1. Global install
-npm install -g @higgsfield/cli
+conectar o conector `claude.ai Mag`
 
-# 2. OAuth login — authenticates Higgsfield AND wires Claude up to it
-higgsfield auth login
+# 2. OAuth login — authenticates Magnific AND wires Claude up to it
+conectar o conector claude.ai Mag
 
-# 3. Load Higgsfield's Claude skills (made by Higgsfield, pre-baked workflows)
-higgsfield skills install
+# 3. Load Magnific's Claude skills (made by Magnific, pre-baked workflows)
+conectar o conector claude.ai Mag
 ```
 
 Confirm everything is alive:
 
 ```bash
-higgsfield account status
+magnific_start
 ```
 
 ---
@@ -37,13 +37,13 @@ Everything Claude needs is already laid out in this folder — the `.md` files f
 
 ## 3. Upload your reference images and capture UUIDs
 
-For Claude to **use** an image (as a model identity ref, an outfit ref, a product ref, or an environment ref), the image has to be uploaded to **Higgsfield's media assets library**. Each uploaded image gets a **UUID** (Universally Unique Identifier) — a permanent reference Claude can pass into any future generation.
+For Claude to **use** an image (as a model identity ref, an outfit ref, a product ref, or an environment ref), the image has to be uploaded to **Magnific's media assets library**. Each uploaded image gets a **UUID** (Universally Unique Identifier) — a permanent reference Claude can pass into any future generation.
 
 Tell Claude:
 
 > "Upload all of my reference images and capture the UUIDs."
 
-Claude will run `higgsfield upload create <file>` for each image in `model ref/`, `product ref/`, and `environment ref/`, then store the returned UUIDs.
+Claude will run `anexar a ref (com papel escrito) <file>` for each image in `model ref/`, `product ref/`, and `environment ref/`, then store the returned UUIDs.
 
 ### 3a. Log every UUID into `ref-ids.md`
 
@@ -58,7 +58,7 @@ Claude should also maintain:
 
 For every uploaded environment image, Claude should write a paragraph-form **text descriptor** in [`env-descriptors.md`](env-descriptors.md). This lets you **split-test**:
 
-- Half your shots use the env image as a `--image` ref
+- Half your shots use the env image as a referência ref
 - Half use the text descriptor inline in the prompt
 
 Compare which gives cleaner output. (In our experience: text descriptors win — image refs cause "ref bleeding".)
@@ -78,24 +78,24 @@ This compounds over time. After 20 shoots you have a personal content-filter map
 
 To inspect a UUID directly:
 
-1. Open Higgsfield in your browser
+1. Open Magnific in your browser
 2. Go to **Assets → Video**
 3. Right-click any reference image
 4. The UUID appears highlighted — it's a string like `b95c550b-b80a-4e2a-a3d1-1ea17f1cd31d`
 
-Each UUID is unique to **your Higgsfield account**. You cannot share UUIDs with someone else — they'd have to upload the same images on their own account to get their own UUIDs.
+Each UUID is unique to **your Magnific account**. You cannot share UUIDs with someone else — they'd have to upload the same images on their own account to get their own UUIDs.
 
 ---
 
 ## 5. What Claude is doing under the hood
 
-Steps 3–4 in plain English: **Claude is taking your local images and converting them into UUIDs that Higgsfield can use as generation references.** The UUIDs themselves are the durable handles — once they're in `ref-ids.md`, you never re-upload.
+Steps 3–4 in plain English: **Claude is taking your local images and converting them into UUIDs that Magnific can use as generation references.** The UUIDs themselves are the durable handles — once they're in `ref-ids.md`, you never re-upload.
 
 ---
 
 ## 6. UUIDs are account-specific
 
-⚠️ The UUIDs in your `ref-ids.md` only work on **your** Higgsfield account. If you share this folder with a collaborator, they have to re-upload the images on their own account to get their own UUIDs. The text files (descriptions, prompt structures, env descriptors) port across accounts; the UUIDs do not.
+⚠️ The UUIDs in your `ref-ids.md` only work on **your** Magnific account. If you share this folder with a collaborator, they have to re-upload the images on their own account to get their own UUIDs. The text files (descriptions, prompt structures, env descriptors) port across accounts; the UUIDs do not.
 
 ---
 
@@ -106,8 +106,8 @@ Now Claude has the prompt structure AND the UUID references. It can build image 
 Set **bypass permissions** on the relevant tools so you're not approving every CLI call manually:
 
 ```bash
-# Inside Claude Code, allow the higgsfield CLI globally:
-/permissions add "Bash(higgsfield:*)"
+# Inside Claude Code, allow the magnific CLI globally:
+/permissions add "Bash(magnific:*)"
 ```
 
 Then prompt Claude in plain English — e.g. *"Generate 4 hero stills of Model 1 with the product in environment 3, 4:5 aspect."*
@@ -129,7 +129,7 @@ outputs/
 ├── batch-03-environment-tests/
 ```
 
-Always tell Claude: model (`nano_banana_2` for images), aspect ratio (`16:9` / `9:16` / `4:5`), and resolution (`1k` / `2k` / `4k`). Do not use another image model as the default image flow.
+Always tell Claude: model (o modelo de imagem do Magnific for images), aspect ratio (`16:9` / `9:16` / `4:5`), and resolution (`1k` / `2k` / `4k`). Do not use another image model as the default image flow.
 
 ---
 
@@ -194,10 +194,10 @@ Over weeks of use, these three files become your single most valuable asset — 
 
 ## Summary — the 12-step loop
 
-1. Install Higgsfield CLI (3 commands)
+1. Install Magnific (3 commands)
 2. Open this folder in Claude Code
 3. Upload refs → capture UUIDs → log in `ref-ids.md` → write env text descriptors → start failure log
-4. Inspect UUIDs in Higgsfield Assets → Video to sanity-check
+4. Inspect UUIDs in Magnific Assets → Video to sanity-check
 5. (Concept) Claude converts images → UUIDs
 6. UUIDs are account-specific — don't share them
 7. Generate stills with bypass permissions enabled

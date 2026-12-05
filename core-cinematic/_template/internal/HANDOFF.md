@@ -15,11 +15,11 @@
 
 ---
 
-## Higgsfield Account
+## Magnific Account
 
-- **Active account**: {{HIGGSFIELD_ACCOUNT_EMAIL}} ({{CREDITS_REMAINING}} credits)
-- **CLI**: `higgsfield` — authenticated, use `higgsfield account status` to confirm
-- **Known account-level issues**: {{ANY_MODEL_RESTRICTIONS_ON_THIS_ACCOUNT — if `nano_banana_2` fails, pause and fix login/account/model access instead of switching image model}}
+- **Active account**: {{MAGNIFIC}} ({{CREDITS_REMAINING}} credits)
+- **CLI**: `magnific` — authenticated, use `magnific_start` e `account_balance` to confirm
+- **Known account-level issues**: {{ANY_MODEL_RESTRICTIONS_ON_THIS_ACCOUNT — if o modelo de imagem do Magnific fails, pause and fix login/account/model access instead of switching image model}}
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## Reference Image UUIDs
 
-> Fill these in as you upload via `higgsfield upload create <file>`. Keep this table in sync with `ref-ids.md`.
+> Fill these in as you upload via `anexar a ref (com papel escrito) <file>`. Keep this table in sync with `ref-ids.md`.
 
 ### {{MODEL_1_NAME}}
 | File | UUID |
@@ -71,32 +71,62 @@
 
 ## Ref Stacks (copy-paste ready)
 
-> ⚠️ **RULE: use ONLY clean character + outfit/product sheets on white background as `--image` refs. Never pass styled editorial / detail shots.**
+> ⚠️ **RULE: use ONLY clean character + outfit/product sheets on white background as referência refs. Never pass styled editorial / detail shots.**
 > Detail shots leak as literal frames into the generated output. Correct refs per character: **char sheet** (identity) + **outfit/garment sheet** on white background.
 
 ### Single model — {{MODEL_1_NAME}}, no product (char + outfit = 2 refs)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### Single model — {{MODEL_1_NAME}}, with product (3 refs)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}} --image {{PRODUCT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### Single model — {{MODEL_2_NAME}}, no product (2 refs)
-```
---image {{M2_CHAR_UUID}} --image {{M2_OUTFIT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### Duo — no product (4 refs)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}} --image {{M2_CHAR_UUID}} --image {{M2_OUTFIT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### Duo — with product (5 refs)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}} --image {{M2_CHAR_UUID}} --image {{M2_OUTFIT_UUID}} --image {{PRODUCT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 **DO NOT USE as refs** — list any styled/editorial detail images here so future runs avoid them:
@@ -108,53 +138,17 @@
 ## Standard Fire Function — geração em FILA (paralela)
 
 Nunca dispare um job, espere, e só então dispare o próximo. Submeta o batch inteiro
-primeiro (sem `--wait` — volta na hora com um job_id), depois colete. Os jobs
-renderizam em paralelo no servidor do Higgsfield. Sempre escreva isto em disco e rode com `bash`.
+primeiro (sem espera — volta na hora com um ID da geração), depois colete. Os jobs
+renderizam em paralelo no servidor do Magnific. Sempre escreva isto em disco e rode com `bash`.
 
-```bash
-#!/usr/bin/env bash
-set -u  # NOT -e — grep || true relies on this
-
-OUT="{{CAMPAIGN_PATH}}/output"
-LOG="{{CAMPAIGN_PATH}}/internal/logs"
-mkdir -p "$OUT" "$LOG"
-
-UUID='[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
-declare -a JOB_IDS JOB_NAMES
-
-# --- FASE 1: submeter todos os jobs (rápido, sem --wait) ---
-submit() {
-  local NAME="$1" MODEL="$2" REFS="$3" PFILE="$4"; shift 4   # resto = flags do modelo
-  local PROMPT JID
-  PROMPT=$(sed 's/@//g' "$PFILE")   # strip @ from structured prompts
-  JID=$(higgsfield generate create "$MODEL" --prompt "$PROMPT" $REFS "$@" --json 2>&1 \
-        | grep -oiE "$UUID" | head -1)
-  echo "SUBMETIDO: $NAME -> ${JID:-FALHA}"
-  JOB_IDS+=("$JID"); JOB_NAMES+=("$NAME")
-}
-
-# Uma chamada submit por job — todas disparam quase juntas:
-# submit "03-walk-in"   seedance_2_0 "--image UUID1 --image UUID2" p1.txt \
-#        --duration 15 --resolution 1080p --aspect_ratio 16:9 --genre epic --mode std
-# submit "04-close-face" seedance_2_0 "--image UUID1 --image UUID2" p2.txt \
-#        --duration 15 --resolution 1080p --aspect_ratio 16:9 --genre epic --mode std
-
-# --- FASE 2: coletar resultados conforme ficam prontos ---
-for i in "${!JOB_IDS[@]}"; do
-  NAME="${JOB_NAMES[$i]}"; JID="${JOB_IDS[$i]}"
-  [ -z "$JID" ] && { echo "FALHOU NA SUBMISSAO: $NAME"; continue; }
-  higgsfield generate wait "$JID" --wait-timeout 30m --json > "$LOG/$NAME.json" 2>&1
-  URL=$(grep -oE 'https://[^ "]+\.(mp4|png|jpg|jpeg)' "$LOG/$NAME.json" | head -1 || true)
-  if [ -n "$URL" ]; then
-    curl -s "$URL" -o "$OUT/$NAME.${URL##*.}" && echo "PRONTO: $NAME"
-  else
-    echo "FALHOU: $NAME"; tail -5 "$LOG/$NAME.json"
-  fi
-done
-
-# Allowed --genre values: auto, action, horror, comedy, noir, drama, epic
-# Allowed --mode values: std, fast (NOT cinematic)
-# Nota: confirmar no 1º disparo real o formato do --json (campo do job_id e da URL).
+```text
+Fila de geração (Magnific, MCP):
+  1. simulate_cost do batch inteiro → mostrar total → OK da pessoa
+  2. submeter todos os itens sem esperar: images_generate (imagem) ou video_generate (vídeo),
+     cada um com prompt, referências (máx. 3, papel escrito), formato e resolução
+  3. anotar o ID de cada geração em internal/logs/{nome}.json
+  4. creations_wait em cada ID → baixar a URL de saída para output/{nome}
+  5. falhou: regerar só o item que falhou
 ```
 
 ---
@@ -199,15 +193,15 @@ Se o QC apontar problema numa junção, re-encode só o segmento suspeito e mont
 2. **`grep ... || true`** — always append `|| true` to grep in scripts with `set -e`, or omit `set -e`.
 3. **8 refs = reliable ceiling** for Seedance 2.0. 10+ refs hard-fails.
 4. **`@label` syntax in prompts**: strip with `sed 's/@//g'` at submission — the CLI interprets `@word` as a file-read instruction. Keep `@` in prompt files for readability; strip only when firing.
-5. **`--prompt @filepath`** expects JSON — do not use this pattern for plain-text prompts.
+5. **prompt por arquivo** expects JSON — do not use this pattern for plain-text prompts.
 6. **`--video` flag** does not work reliably. For video extensions, extract a frame at ~13s and use it as `--start-image`:
    ```bash
    ffmpeg -ss 13 -i source.mp4 -vframes 1 -update 1 frame.png
-   higgsfield upload create frame.png   # → UUID
+   anexar a ref (com papel escrito) frame.png   # → UUID
    # then use --start-image <UUID> with "Continue this video..." prompt
    ```
 7. **Ref bleeding**: Seedance treats refs as compositional anchors, not just identity guides. Backgrounds in your ref images bleed into the generated environment. Fix: use lean refs (char sheet + 1 outfit shot only) and let the prompt drive the environment.
-8. **Nano Banana resolution**: always use `--resolution 2k`. `4k` looks plastic and loses film grain.
+8. **Resolução de imagem**: always use `resolução 2k`. `4k` looks plastic and loses film grain.
 
 ---
 

@@ -701,7 +701,7 @@ Pergunta 7: Em uma frase: o que sua marca faz?
 Hipótese observada (do site/posts):
   "Cursos e workshops de IA criativa pra brasileiros"
   Evidência: hero do site diz "Domine IA criativa em 2 dias"; 
-  posts dos últimos 30 dias falam de Claude/Higgsfield/automação
+  posts dos últimos 30 dias falam de Claude/Magnific/automação
   em 47/60 (78%); seção sobre fala em "ensinar".
   Confiança: alta
 

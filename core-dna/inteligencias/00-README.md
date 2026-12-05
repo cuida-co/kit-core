@@ -25,7 +25,7 @@ A diferença prática:
 | Componente | Onde roda | Por quê |
 |---|---|---|
 | **R1 — Brand Scout** | Routine **Remote** (cloud Anthropic) | Coleta contínua de inspirações, monitoramento de menções, análise de concorrentes — só fala com Notion + web search, sandbox cobre |
-| **R2 — DNA Routine** | Routine **Local** (Claude Code Desktop) | Geração compliante (copy, imagem, deck) + auditoria de aderência (qualquer asset existente vs. DNA) — precisa Higgsfield CLI, vision real, render |
+| **R2 — DNA Routine** | Routine **Local** (Claude Code Desktop) | Geração compliante (copy, imagem, deck) + auditoria de aderência (qualquer asset existente vs. DNA) — precisa Magnific, vision real, render |
 | **Setup inicial** | Claude Code CLI + Notion Integration Token | Cria 4 databases + 14 sub-páginas via API REST em ~60s, popula com discovery |
 
 A arquitetura espelha a do Carrossel — duas routines, working folder local, MCPs, Notion como fonte da verdade — mas o DNA é uma camada-mãe. Quando o sistema de Carrossel roda, ele lê o DNA do Notion ANTES de ler suas próprias páginas. Quando você cria um sistema novo (vídeo, ads), ele também lê o DNA.
@@ -67,12 +67,12 @@ Tudo via Notion. A R2 e qualquer agente derivado lê estas páginas:
 - `🗣️ Voice & Tone` — vocabulário, registros por canal, construções, anti-AI-slop expandido
 - `🎨 Visual System` — logo, paleta, tipografia, grid, espaço, motion
 - `📸 Photography Direction` — 7 setups de iluminação, composição, mood, anti-fotografia
-- `🖼️ Image Generation Engine` — templates de prompt Higgsfield CLI por tipo, branding com IA
+- `🖼️ Image Generation Engine` — templates de prompt Magnific por tipo, branding com IA
 - `🤝 Brand Behavior` — como age em cada canal, crisis playbook, calendário comportamental
 - `🚫 Anti-Patterns` — visual + verbal + comportamental + casos comparados
 - `📚 Reference Library` — exemplos canônicos aprovados, refs de inspiração, biblioteca viva
 - `🔍 Discovery Protocol` — roteiro de descoberta pra reuso em revisões anuais
-- `🔐 Configuração` — ambiente, conectores e checklist Higgsfield CLI
+- `🔐 Configuração` — ambiente, conectores e checklist Magnific
 
 Quando o output sair sem o "tom da marca", **edita a página relevante, não o prompt.** Re-roda. Itera. Mesma filosofia do Carrossel.
 
@@ -83,7 +83,7 @@ Quando o output sair sem o "tom da marca", **edita a página relevante, não o p
 - **Claude Code Desktop app** (Mac ou Windows) com plano **Pro+** ativo
 - Conta **Notion** com Integration Token + workspace dedicado para a marca
 - Conta **Google Drive** (conectado via MCP/connector no Claude Desktop)
-- Higgsfield CLI instalado e logado (`higgsfield account status`)
+- Magnific instalado e logado (`magnific_start` e `account_balance`)
 - **Notion + Google Drive** ativados como connectors no Claude Desktop (testados no setup)
 
 Sem necessidade de: Homebrew, scripts atômicos, Python local, `launchd`. Mesma stack do Carrossel — se já rodou Carrossel, ambiente está pronto.
@@ -164,7 +164,7 @@ Notion workspace
     ├── 🚫 Anti-Patterns
     ├── 📚 Reference Library
     ├── 🔍 Discovery Protocol
-    ├── 🔐 Configuração            ← Higgsfield CLI, connectors, integrations
+    ├── 🔐 Configuração            ← Magnific, connectors, integrations
     ├── 🗂️  Touchpoints (database) ← cada canal/aplicação da marca
     ├── 📥 Briefs (database)       ← jobs criativos rodados pela R2
     ├── 🎯 Assets (database)       ← biblioteca canônica de outputs

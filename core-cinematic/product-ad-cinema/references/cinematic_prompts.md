@@ -1,8 +1,8 @@
-# Gramática de prompt — look cinematográfico / IMAX para Nano Banana 2
+# Gramática de prompt — look cinematográfico / IMAX para o modelo de imagem do Magnific
 
 Esta é a fonte da verdade pra escrever os prompts da hero e das variações. O objetivo é um look de cinema **realista** (não CGI plástico), com o **produto como rei**, e os 5 frames parecendo saídos do mesmo filme.
 
-Escreva os prompts **em inglês** — o Nano Banana responde melhor. Máximo ~1500 caracteres por prompt.
+Escreva os prompts **em inglês** — o o modelo de imagem responde melhor. Máximo ~1500 caracteres por prompt.
 
 ---
 
@@ -45,7 +45,7 @@ MOOD & ART DIRECTION: <1 frase>, composition inspired by award-winning commercia
 
 ---
 
-## Esqueleto da VARIAÇÃO (gerada com a HERO como `--image` de referência)
+## Esqueleto da VARIAÇÃO (gerada com a HERO como referência de referência)
 
 A hero aprovada entra como imagem de referência. O prompt manda manter tudo e mudar só o ângulo:
 

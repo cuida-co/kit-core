@@ -704,7 +704,7 @@ Pronomes declarados: ela/dela. Bio funciona — é direta, tem o símbolo, tem a
 |---|---|---|
 | Design | Figma | UX/UI, identidade visual, templates editoriais |
 | Copy e IA | Claude Code + agentes internos | Produção de conteúdo, briefings, análise estratégica |
-| Imagem IA | Higgsfield CLI + Nano Banana 2 | Geração de imagens editoriais e de produto |
+| Imagem IA | Magnific | Geração de imagens editoriais e de produto |
 | Gestão de projetos | ClickUp | Operação diária, OKRs, pipe de editais |
 | Base de conhecimento | Notion | DNA, documentação, processos |
 | E-commerce | Site Nebu Company | Produtos físicos e digitais |
@@ -715,9 +715,9 @@ Pronomes declarados: ela/dela. Bio funciona — é direta, tem o símbolo, tem a
 
 | Tipo de peça | Engine preferida | Por que |
 |---|---|---|
-| Produto físico (moda, kits) | Higgsfield CLI + Nano Banana 2 | Still life de produto com qualidade editorial |
-| Editorial com fundadora | Higgsfield CLI + Nano Banana 2 | Consistência de rosto e estilo entre gerações |
-| Carrossel conceitual/educativo | Higgsfield CLI + Nano Banana 2 | Estética controlada, sem surpresas |
+| Produto físico (moda, kits) | Magnific | Still life de produto com qualidade editorial |
+| Editorial com fundadora | Magnific | Consistência de rosto e estilo entre gerações |
+| Carrossel conceitual/educativo | Magnific | Estética controlada, sem surpresas |
 | Símbolo, logo e ilustração vetorial | Figma + Illustrator | Controle total do traço — não gerar vetores com IA |
 
 ### 5.2 Workflow típico de criação
@@ -725,7 +725,7 @@ Pronomes declarados: ela/dela. Bio funciona — é direta, tem o símbolo, tem a
 1. Ideia surge em conversa, observação ou demanda de produto
 2. Passa pelo filtro da sevirologia: como um preguiçoso inteligente resolveria isso?
 3. Brief estruturado: objetivo, formato, canal, persona alvo
-4. Produção com agentes de IA para copy + Higgsfield para imagem quando aplicável
+4. Produção com agentes de IA para copy + Magnific para imagem quando aplicável
 5. Revisão humana (Mozi ou Vivian) — gate obrigatório antes de publicar
 6. Publicação com acompanhamento de performance
 

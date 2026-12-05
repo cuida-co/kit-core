@@ -10,7 +10,7 @@ Checkpoint OBRIGATÓRIO (Gate 2b do OpenSquad) antes da Social Manager publicar/
 ## Mensagem ao usuário
 
 Edição finalizou o material em `Campanhas/{campaign_slug}/final/` e atualizou o documento de aprovação em `Campanhas/{campaign_slug}/documentos/documento-do-projeto.pdf`:
-- KV gerado via `gpt_image_2` com referência de KV enviada junto;
+- KV gerado via Magnific com referência de KV enviada junto;
 - peças por canal (9:16, 4:5, 1:1, 16:9 conforme aplicável);
 - anúncios com headline, CTA e assinatura;
 - posts, e-mails, aplicações e calendário.

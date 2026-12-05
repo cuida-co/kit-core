@@ -137,7 +137,7 @@ Histórico de auditorias. Toda vez que R2 audita um asset (próprio ou externo) 
 Em ordem (emojis exatos — agente cria por API):
 
 1. `🧬 DNA Master` — conteúdo de `01-DNA-Master.md`, populado com a síntese executiva do wizard. **A logo PNG é anexada aqui pelo usuário depois.**
-2. `🔐 Configuração` — página de ambiente. Criada com checklist Higgsfield CLI; usuário não cola chave de geração.
+2. `🔐 Configuração` — página de ambiente. Criada com checklist Magnific; usuário não cola chave de geração.
 3. `🔍 Discovery Protocol` — conteúdo de `04-Discovery-Protocol.md` (as 52 perguntas pra reuso em revisões futuras)
 4. `🎯 Brand Strategy` — conteúdo de `05-Brand-Strategy.md`, populado com respostas da Fase 2
 5. `👥 Audience DNA` — conteúdo de `06-Audience-DNA.md`, populado com respostas da Fase 3
@@ -155,7 +155,7 @@ Em ordem (emojis exatos — agente cria por API):
 
 ## Página `🔐 Configuração` — detalhada
 
-Página privada que centraliza ambiente e conectores. Mesma filosofia do Carrossel: geração visual usa Higgsfield CLI local, não chave de API no Notion. Se você já instalou o Carrossel, **as duas páginas Configuração podem ser unificadas**.
+Página privada que centraliza ambiente e conectores. Mesma filosofia do Carrossel: geração visual usa Magnific local, não chave de API no Notion. Se você já instalou o Carrossel, **as duas páginas Configuração podem ser unificadas**.
 
 O agente cria com este conteúdo:
 
@@ -165,17 +165,14 @@ O agente cria com este conteúdo:
 ⚠️ PÁGINA PRIVADA — não compartilhe. Mantenha este workspace Notion
 restrito a você. Quem tem acesso a esta página tem suas chaves de API.
 
-## Higgsfield CLI (obrigatório pra R2 quando gerar imagens)
+## Magnific (obrigatório pra R2 quando gerar imagens)
 
 Checklist:
 
 ​```
-HIGGSFIELD_CLI=installed
-HIGGSFIELD_LOGIN=done
-HIGGSFIELD_IMAGE_MODEL=nano_banana_2
 ​```
 
-O login é local: `higgsfield login`.
+O login é local: `magnific login`.
 
 ## Chave ElevenLabs (opcional — pra geração de voz)
 
@@ -196,9 +193,9 @@ SCOUT_BRAND_MENTIONS=true
 Lista de fontes que R1 monitora pra inspiração visual e menções da marca.
 ```
 
-**Como agentes leem:** R2 do DNA e R2 do Carrossel validam o ambiente no shell com `higgsfield account status`. Se falhar, param com erro claro pedindo instalação ou login.
+**Como agentes leem:** R2 do DNA e R2 do Carrossel validam o ambiente no shell com `magnific_start` e `account_balance`. Se falhar, param com erro claro pedindo instalação ou login.
 
-> **Nota de segurança:** nao guardar chave de geração visual no Notion. Higgsfield fica autenticado localmente pelo CLI.
+> **Nota de segurança:** nao guardar chave de geração visual no Notion. Magnific fica autenticado localmente pelo CLI.
 
 ---
 

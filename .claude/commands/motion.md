@@ -1,12 +1,12 @@
 ---
-description: Decupagem visual executável para comercial em motion design (core-motion).
+description: Motion graphics em código (core-motion): decupagem visual + pipeline Remotion com legendas por palavra e beat-matching.
 ---
 
 # /motion — roteador
 
 Pedido: $ARGUMENTS
 
-1. `core-motion/` é a raiz do produto. Hoje só tem o agente de decupagem.
-2. Leia e siga `core-motion/Motion.md`: briefing → estrutura proposta → decupagem completa.
-3. A entrega é o documento de decupagem, salvo em `core-output/motion/{run_slug}/decupagem.md`.
-4. **Sem render:** o pipeline de código (Remotion, legendas, beat-matching) não está no repositório. Transformar a decupagem em vídeo é trabalho de código à parte, em branch nova e com OK da pessoa.
+1. `core-motion/` é a raiz do produto: `Motion.md` (agente de decupagem) e `pipeline/` (código Remotion).
+2. **Decupagem:** leia e siga `core-motion/Motion.md`: briefing → estrutura proposta → decupagem completa. Salve em `core-output/motion/{run_slug}/decupagem.md`.
+3. **Vídeo:** com a decupagem aprovada, carregue a skill `core-motion` (`.claude/skills/core-motion/SKILL.md`). Ela converte a decupagem em plano, encaixa os cortes nas batidas, gera as legendas e renderiza o MP4 com `core-motion/pipeline/`.
+4. Só vá ao passo 3 depois do OK na decupagem.

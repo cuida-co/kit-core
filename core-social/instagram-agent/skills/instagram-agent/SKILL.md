@@ -25,6 +25,11 @@ antes de fazer uma pergunta. Ali estão o nicho, o @, o que ela vende, as provas
 as legendas dela: não pergunte o que o arquivo já responde. Se não existir ou
 estiver vazio, peça duas ou três legendas ou Reels dela, numa pergunta só.
 
+Leia também, se existirem, `~/.core/marca.md`, `~/.core/editorias.md` e
+`~/.core/gosto.md`: identidade visual, pilares de conteúdo e gosto da pessoa.
+Cada skill `ig-` usa a camada que cabe a ela. Se faltar tudo, ofereça
+a entrevista (`core-entrevista`) uma vez.
+
 ## Escolha a skill
 
 | a pessoa quer | skill |

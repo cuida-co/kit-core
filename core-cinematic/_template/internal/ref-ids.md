@@ -1,10 +1,10 @@
 # Reference Image UUIDs
 
-> The authoritative list of every uploaded reference image and its Higgsfield UUID. Keep in sync with `HANDOFF.md`. As you upload new refs (`higgsfield upload create <file>`), paste the returned UUID here under the right section.
+> The authoritative list of every uploaded reference image and its Magnific UUID. Keep in sync with `HANDOFF.md`. As you upload new refs (`anexar a ref (com papel escrito) <file>`), paste the returned UUID here under the right section.
 
 ---
 
-## Account: {{HIGGSFIELD_ACCOUNT_EMAIL}} ({{CREDITS_REMAINING}} credits)
+## Account: {{MAGNIFIC}} ({{CREDITS_REMAINING}} credits)
 
 ### {{MODEL_1_NAME}}
 | File | UUID | Notes |
@@ -41,38 +41,80 @@
 > Styled refs cause Seedance to copy them as literal frames into the generated video.
 
 ### {{MODEL_1_NAME}} — no product (char + outfit = 2 refs)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### {{MODEL_2_NAME}} — no product (2 refs)
-```
---image {{M2_CHAR_UUID}} --image {{M2_OUTFIT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### {{MODEL_1_NAME}} — with product (3 refs)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}} --image {{PRODUCT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### {{MODEL_2_NAME}} — with product (3 refs)
-```
---image {{M2_CHAR_UUID}} --image {{M2_OUTFIT_UUID}} --image {{PRODUCT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### Duo — no product (4 refs)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}} --image {{M2_CHAR_UUID}} --image {{M2_OUTFIT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### Duo — with product (5 refs)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}} --image {{M2_CHAR_UUID}} --image {{M2_OUTFIT_UUID}} --image {{PRODUCT_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 ### Duo — with product + env (6 refs — use sparingly, prefer text env)
-```
---image {{M1_CHAR_UUID}} --image {{M1_OUTFIT_UUID}} --image {{M2_CHAR_UUID}} --image {{M2_OUTFIT_UUID}} --image {{PRODUCT_UUID}} --image {{ENV_UUID}}
+```text
+Magnific (MCP):
+  images_generate
+    prompt:      <prompt do slide/imagem>
+    referências: <até 3, cada uma com papel escrito>
+    formato:     <aspect ratio> · resolução: <1k|2k|4k>
+  creations_wait(<id da geração>) → URL de saída
+  (antes do lote: simulate_cost e OK da pessoa)
 ```
 
 **Hard ceiling: 8 refs.** 10+ causes hard failures on Seedance 2.0.
@@ -88,11 +130,11 @@
 ## Uploading new refs
 
 ```bash
-higgsfield upload create /path/to/image.png
+anexar a ref (com papel escrito) /path/to/image.png
 # Output includes a UUID line — paste it into the table above immediately.
 ```
 
 To list previously uploaded refs:
 ```bash
-higgsfield upload list
+magnific upload list
 ```
