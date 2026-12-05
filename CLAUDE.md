@@ -1,5 +1,7 @@
 # Kit Core
 
+**Versão: core-v1.1**
+
 Este repositório reúne os sistemas Core. Este arquivo é a única fonte de regras da raiz. Cada produto tem um `CLAUDE.md` próprio com as regras dele; depois de rotear, siga o da pasta.
 
 ## Comandos
