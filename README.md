@@ -5,7 +5,7 @@ sistemas Core para usar com o Claude Code (e o Codex): imagem, filme de produto,
 ## Instalar
 
 1. Instale o Claude Code (Mac, Linux ou Windows) pela documentação oficial.
-2. Conecte o Magnific ao Claude Code (conector `claude.ai Mag`, login uma vez). Sem isso, os sistemas entregam só prompt e plano, sem imagem nem vídeo. Alternativa: Higgsfield CLI (`npm install -g @higgsfield/cli`, `higgsfield auth login`).
+2. Conecte o Magnific ao Claude Code (conector `claude.ai Mag`, login uma vez). Sem isso, os sistemas entregam só prompt e plano, sem imagem nem vídeo.
 3. Abra esta pasta no terminal e rode `claude`.
 4. Teste: `/image um retrato numa janela com luz de fim de tarde`.
 

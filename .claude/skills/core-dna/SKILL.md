@@ -40,12 +40,12 @@ No **Windows**: `py` em vez de `python3` e `%USERPROFILE%\.claude\skills\core-dn
 
 ## Geração visual (quando o DNA pedir)
 
-Se precisar gerar imagem/still/mockup para testar ou exemplificar o DNA, use **Higgsfield CLI + Nano Banana 2** (`nano_banana_2`). Confirme antes: projeto, quantidade, aspect ratio, resolução, referências, objetivo e pasta de saída.
+Se precisar gerar imagem/still/mockup para testar ou exemplificar o DNA, use o **Magnific** (`core-magnific`). Confirme antes: projeto, quantidade, aspect ratio, resolução, referências, objetivo e pasta de saída.
 
 ## Regras herdadas (sempre)
 
 - Fale **em português**.
-- Geração visual = **Higgsfield CLI + Nano Banana 2**.
+- Geração visual = **Magnific** (`core-magnific`).
 - Outputs **na pasta atual do usuário** em `core-output/dna/{slug}/`, nunca na pasta central nem em `output/` genérico.
 - Confirme login/credenciais antes de comandos pagos/externos (ex.: coleta de Instagram, Notion).
 

@@ -32,22 +32,22 @@ Na **primeira resposta de toda execução**, mostre a seção **`Time envolvido`
 
 ## Geração visual
 
-- **KV, key visual, anúncio com lettering, peça com texto aplicado** → Higgsfield CLI + `gpt_image_2`, enviando a referência de KV (imagem + lettering) por `--image`. A referência guia estilo/hierarquia/composição; nunca copie texto, imagem, marca ou layout.
-- **Imagem solta sem lettering, textura, fundo, asset secundário** → Higgsfield CLI + **Nano Banana 2**, com aspect ratio, resolução, referências, prompt e output registrados.
+- **KV, key visual, anúncio com lettering, peça com texto aplicado** → Magnific (`core-magnific`), enviando a referência de KV (imagem + lettering) como referência com papel escrito. A referência guia estilo/hierarquia/composição; nunca copie texto, imagem, marca ou layout.
+- **Imagem solta sem lettering, textura, fundo, asset secundário** → Magnific, com aspect ratio, resolução, referências, prompt e output registrados.
 
 ## Organização da campanha
 
 Salve em pasta amigável na pasta atual do usuário: `core-output/team/{run_id}/` (ou `Campanhas/{campaign_slug}/` quando o usuário preferir). Raiz limpa: `documentos/` (PDFs), `internal/` (bastidor + `internal/generation/` para prompts/logs), `final/` por categoria (`assets/`, `ads/`, `calendar/`, `derivadas/`, `press/`, `social/`, `email/`, `ooh/`, `brindes/`), `input/` (recebidos), `refs/` (referências). Nenhum `.md` técnico solto na raiz.
 
-O `/team` **não produz vídeo/motion**. Para campanha completa: projeto, copy-pack, KV via `gpt_image_2`, imagens principais/secundárias, anúncios 9:16/4:5/16:9, calendário (Notion MCP quando conectado), `documento-do-projeto.pdf`, `apresentacao-da-campanha.pdf` e handoff. O PDF é apresentação visual (20–45 páginas), com swatches, previews e exemplos — sem markdown, caminhos, prompts, logs ou Run ID.
+O `/team` **não produz vídeo/motion**. Para campanha completa: projeto, copy-pack, KV via Magnific, imagens principais/secundárias, anúncios 9:16/4:5/16:9, calendário (Notion MCP quando conectado), `documento-do-projeto.pdf`, `apresentacao-da-campanha.pdf` e handoff. O PDF é apresentação visual (20–45 páginas), com swatches, previews e exemplos — sem markdown, caminhos, prompts, logs ou Run ID.
 
 No **Windows**, adapte caminhos para `%USERPROFILE%\.claude\skills\core-team\...`.
 
 ## Regras herdadas (sempre)
 
 - Fale **em português**, simples para o usuário e rigoroso nos bastidores.
-- Visual: `gpt_image_2` para KV/lettering, Nano Banana 2 para imagens soltas — sempre via Higgsfield CLI.
-- Outputs na pasta atual do usuário; confirme login/credenciais (Higgsfield; Notion MCP só se conectado).
+- Visual: sempre pelo Magnific (`core-magnific`).
+- Outputs na pasta atual do usuário; confirme login/credenciais (Magnific; Notion MCP só se conectado).
 
 ## Relatório final
 

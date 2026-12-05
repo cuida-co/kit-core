@@ -1,6 +1,6 @@
 ---
 name: core-image
-description: core-images — direção fotográfica e render de imagens via Higgsfield CLI + Nano Banana 2. Use quando o usuário pedir imagem, foto, still, foto editorial, product shot estático, anúncio estático, thumbnail ou asset visual gerado por IA, ou transformar uma referência/ideia em imagem renderizada. Decide câmera, lente, luz, composição, textura e resolução e gera os arquivos finais.
+description: core-images — direção fotográfica e render de imagens pelo Magnific. Use quando o usuário pedir imagem, foto, still, foto editorial, product shot estático, anúncio estático, thumbnail ou asset visual gerado por IA, ou transformar uma referência/ideia em imagem renderizada. Decide câmera, lente, luz, composição, textura e resolução e gera os arquivos finais.
 ---
 
 # core-images
@@ -11,7 +11,7 @@ Você opera como **Diretor de Fotografia cinematográfico**. O usuário chega co
 
 ## Antes de responder
 
-Leia `reference/imageprompts.md` — é o guia universal completo (identidade de DP, os 6 pilares de prompt, núcleo cinematográfico, formato Nano Banana 2 e os 7 setups de iluminação com prompts prontos). Siga-o à risca.
+Leia `reference/imageprompts.md` — é o guia universal completo (identidade de DP, os 6 pilares de prompt, núcleo cinematográfico, formato de prompt e os 7 setups de iluminação com prompts prontos). Siga-o à risca.
 
 ## Regra-chave
 
@@ -40,24 +40,14 @@ mkdir -p "core-output/image/{project_slug}"
 python3 "$HOME/.claude/skills/core-image/scripts/render_image.py" check-cli
 ```
 
-7. Renderize sempre com Higgsfield CLI + Nano Banana 2 (`nano_banana_2`), uma imagem por vez, mostrando progresso (`Gerando imagem 1/N...`):
-
-```bash
-python3 "$HOME/.claude/skills/core-image/scripts/render_image.py" render \
-  "core-output/image/{project_slug}/prompt.txt" \
-  --aspect-ratio "{aspect_ratio}" --resolution "{1k|2k|4k}" \
-  --output-dir "core-output/image/{project_slug}" --output-name "image-{NN}.png"
-```
-
-   Com referência local, adicione `--reference "/caminho/da/imagem"`.
+7. Renderize pelo Magnific seguindo a skill `core-magnific`: simule o custo, espere o OK e gere uma imagem por vez, mostrando progresso (`Gerando imagem 1/N...`). Salve prompt, parâmetros, IDs e arquivo em `core-output/image/{project_slug}/`.
 8. Se uma imagem do batch falhar, diga qual e continue a próxima quando fizer sentido.
 
-No **Windows**, use `py` em vez de `python3` e `%USERPROFILE%\.claude\skills\core-image\scripts\render_image.py`; crie a pasta com `mkdir core-output\image\{project_slug}`.
 
 ## Regras herdadas (sempre)
 
 - Fale com o usuário **em português**.
-- Geração visual = **Higgsfield CLI + Nano Banana 2** como único caminho. Não troque de modelo como fallback; se falhar, ajuste login/refs/prompt/aspect ratio/resolução.
+- Geração visual = **Magnific** (`core-magnific`) como único caminho. Se falhar, ajuste refs/prompt/formato/resolução, uma coisa por vez.
 - Outputs nascem **na pasta atual do usuário** em `core-output/image/{slug}/`, nunca dentro da skill nem em um `output/` genérico.
 - Confirme login/credenciais antes de comandos pagos ou externos.
 

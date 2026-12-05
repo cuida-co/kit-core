@@ -5,7 +5,7 @@ description: core-magnific — gera imagem e carrossel pelo Magnific gastando o 
 
 # core-magnific
 
-Caminho padrão de geração visual do kit: **Magnific** (MCP `claude.ai Mag`). Higgsfield CLI fica como alternativa só para quem não usa Magnific.
+Caminho padrão de geração visual do kit: **Magnific** (MCP `claude.ai Mag`).
 
 Regra mãe: **crédito é gasto a cada geração pelo MCP.** Nada roda sem OK explícito da pessoa, e o custo é conferido antes.
 
@@ -32,7 +32,7 @@ Regra mãe: **crédito é gasto a cada geração pelo MCP.** Nada roda sem OK ex
 
 **Logo e wordmark: nunca por IA.** Reserve a zona vazia no prompt (ex.: 18% inferior) e aplique o arquivo oficial por código (Pillow) depois.
 
-**Retoque pontual.** Uma palavra errada: `images_retouch` (Nano Banana Pro) só naquela palavra. Não regere o slide.
+**Retoque pontual.** Uma palavra errada: `images_retouch` só naquela palavra. Não regere o slide.
 
 **Regerar só o que falhou.** Rode o checklist abaixo slide a slide e regere apenas os que reprovaram, mudando uma coisa por vez no prompt.
 

@@ -1,6 +1,6 @@
 ---
 name: core-carrossel
-description: core-carrossel — cria carrosséis de Instagram em escala (News-to-Carrossel): coleta notícias, escolhe pauta, escreve headline e copy dos slides e renderiza com GPT Image 2 via Higgsfield CLI. Use quando o usuário pedir carrossel jornalístico, rotina diária de notícias, carrossel sob demanda a partir de um tema simples ou conteúdo próprio, ou setup de Notion/Routines para carrosséis. Usa R1 (News Scout) e R2 (Carousel Creator).
+description: core-carrossel — cria carrosséis de Instagram em escala (News-to-Carrossel): coleta notícias, escolhe pauta, escreve headline e copy dos slides e renderiza pelo Magnific (pipe core-magnific). Use quando o usuário pedir carrossel jornalístico, rotina diária de notícias, carrossel sob demanda a partir de um tema simples ou conteúdo próprio, ou setup de Notion/Routines para carrosséis. Usa R1 (News Scout) e R2 (Carousel Creator).
 ---
 
 # core-carrossel
@@ -27,18 +27,9 @@ Leia `reference/00-README.md`, `reference/02-Setup-Wizard.md` e `reference/15-Co
 5. **Erro** → `reference/16-Troubleshooting.md`.
 6. Preserve a arquitetura **R1 remoto + R2 local**.
 
-## Render visual — GPT Image 2 (exceção desta skill)
+## Render visual — Magnific
 
-Toda renderização usa **Higgsfield CLI + GPT Image 2** (`gpt_image_2`) — **não** Nano Banana 2. Para carrossel de Instagram:
-
-```bash
-higgsfield generate create gpt_image_2 --prompt "$PROMPT" \
-  --aspect_ratio "3:4" --resolution "2k" --quality high
-```
-
-Envie referências como `--image` sempre que existirem. **Entregue o PNG no tamanho original** retornado pelo Higgsfield — não faça downscale, crop, resize nem conversão para 1080×1350.
-
-Confirme login do Higgsfield antes de renderizar.
+Toda renderização segue a skill `core-magnific`: simular custo e pedir OK; etapa 1 só imagem sem texto (2 variações, 2k); etapa 2 cards 4:5 com texto; logo por código; retoque pontual; regerar só o que falhou. Mantenha as referências visuais do carrossel (máx. 3, um papel cada). **Entregue o arquivo no tamanho original** retornado — sem downscale, crop ou resize.
 
 ## Output
 
@@ -49,9 +40,9 @@ No **Windows**, adapte caminhos para `%USERPROFILE%\.claude\skills\core-carrosse
 ## Regras herdadas (sempre)
 
 - Fale **em português**.
-- Render visual = **Higgsfield CLI + GPT Image 2** (exceção desta skill); não troque de engine como fallback.
+- Render visual = **Magnific** pelo pipe `core-magnific`; não troque de provedor como fallback.
 - Outputs na pasta atual do usuário; subpasta própria por run.
-- Confirme login/credenciais antes de comandos pagos/externos (Higgsfield, Notion).
+- Confirme login/credenciais antes de comandos pagos/externos (Magnific, Notion).
 
 ## Relatório final
 

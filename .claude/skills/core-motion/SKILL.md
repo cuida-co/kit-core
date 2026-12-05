@@ -1,6 +1,6 @@
 ---
 name: core-motion
-description: core-motion — vídeo e motion graphics pelo terminal com Remotion: decupagem do Reel e render do MP4 em código, com lettering animado, legendas por palavra e cortes encaixados nas batidas (beat-matching). Quando precisar de imagem/frame/textura/thumbnail, gera antes via Higgsfield CLI + Nano Banana 2. Use quando o usuário pedir Reel animado, motion graphics, animação, legenda animada, caption design, pacing, beat-matching, edição de vídeo ou render de vídeo pelo terminal.
+description: core-motion — vídeo e motion graphics pelo terminal com Remotion: decupagem do Reel e render do MP4 em código, com lettering animado, legendas por palavra e cortes encaixados nas batidas (beat-matching). Quando precisar de imagem/frame/textura/thumbnail, gera antes pelo Magnific (skill `core-magnific`). Use quando o usuário pedir Reel animado, motion graphics, animação, legenda animada, caption design, pacing, beat-matching, edição de vídeo ou render de vídeo pelo terminal.
 ---
 
 # core-motion
@@ -25,18 +25,8 @@ Mudou só um texto? Edite o `plan.json` e renderize de novo, sem refazer a decup
 
 ## Assets visuais por IA (quando o vídeo precisar)
 
-Se o motion precisar de thumbnail, frame, textura, cena de produto ou background gerado por IA, **gere antes** via Higgsfield CLI + Nano Banana 2 (`nano_banana_2`) e salve em `core-output/motion/{slug}/assets/`. Só com OK da pessoa (tem custo).
+Se o motion precisar de thumbnail, frame, textura, cena de produto ou background gerado por IA, **gere antes** pelo Magnific (skill `core-magnific`) e salve em `core-output/motion/{slug}/assets/`. Só com OK da pessoa (gasta crédito).
 
-```bash
-python3 "$HOME/.claude/skills/core-image/scripts/render_image.py" render \
-  "core-output/motion/{slug}/assets/prompt-{NN}.txt" \
-  --aspect-ratio "{9:16|16:9|1:1|4:5}" --resolution "{1k|2k|4k}" \
-  --output-dir "core-output/motion/{slug}/assets" --output-name "asset-{NN}.png"
-```
-
-Se o core-images não estiver instalado, chame `higgsfield generate create nano_banana_2 --prompt "$PROMPT" --aspect_ratio "9:16" --resolution "2k"` diretamente.
-
-No **Windows**: `py` em vez de `python3`, `%USERPROFILE%\.claude\skills\...`, e `mkdir core-output\motion\{slug}`.
 
 ## Regras
 

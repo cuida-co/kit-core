@@ -16,7 +16,7 @@ Leia `reference/CLAUDE.md`, `reference/AGENTS.md` e `reference/desdobrar-SKILL.m
 ## Fluxo
 
 1. O usuário aponta uma pasta de entrada (com legenda `.txt` + imagens). `/social <pasta>` ≡ `/desdobrar <pasta>`.
-2. Valide que o script existe e rode o pré-flight (Higgsfield CLI + login):
+2. Valide que o script existe e rode o pré-flight (pasta, legenda e imagens):
 
 ```bash
 python3 "$HOME/.claude/skills/core-social/scripts/desdobrar.py" prep "<pasta>"
@@ -26,7 +26,7 @@ python3 "$HOME/.claude/skills/core-social/scripts/desdobrar.py" prep "<pasta>"
 4. Escolha uma **arte-mãe** e gere a partir dela:
    - **IG Feed** e **LinkedIn Feed** — bem fiéis à arte-mãe;
    - **3 IG Stories** — variam imagem/background/crop/cena/iluminação entre os 3 frames, sem perder campanha, marca, fonte e paleta.
-   Todo render visual usa `gpt_image_2` com a mesma arte-mãe via `--base` e prompts curtos.
+   Todo render visual vai pelo Magnific (`core-magnific`) com a mesma arte-mãe como referência única e prompts curtos.
 5. Gere `apresentacao-desdobramento.pdf` (presentation-pdf).
 6. Salve tudo em **`<pasta>/desdobramento/`** (exceção de saída desta skill — escreve na pasta de entrada que o usuário apontar, não em `core-output/`).
 
@@ -35,9 +35,9 @@ No **Windows**: `py` em vez de `python3` e `%USERPROFILE%\.claude\skills\core-so
 ## Regras herdadas (sempre)
 
 - Fale **em português**, comunicação simples para usuário não técnico.
-- Render visual = **Higgsfield CLI** com `gpt_image_2` e a arte-mãe como `--base`; não troque de engine como fallback.
+- Render visual = **Magnific** (`core-magnific`) com a arte-mãe como referência; não troque de provedor como fallback.
 - **Saída em `<pasta>/desdobramento/`** com `output/` limpo — esta é a exceção ao padrão `core-output/`.
-- Confirme login/credenciais do Higgsfield antes de renderizar.
+- Simule o custo e peça OK antes de renderizar.
 
 ## Relatório final
 

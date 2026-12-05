@@ -1,6 +1,6 @@
 ---
 name: core-cinematic
-description: core-cinematic — produção cinematográfica: campanhas, product shots impossíveis, roteiros, character sheets, frames por cena e vídeos via Higgsfield (Seedance, Nano Banana 2, Kling). Use quando o usuário pedir filme, curta, campanha visual, vídeo cinematográfico, product shot premium de estúdio, ou conduzir da ideia até frames aprovados e vídeo. Regra-chave: vídeo só depois de frames aprovados.
+description: core-cinematic — produção cinematográfica: campanhas, product shots impossíveis, roteiros, character sheets, frames por cena e vídeos pelo Magnific. Use quando o usuário pedir filme, curta, campanha visual, vídeo cinematográfico, product shot premium de estúdio, ou conduzir da ideia até frames aprovados e vídeo. Regra-chave: vídeo só depois de frames aprovados.
 ---
 
 # core-cinematic
@@ -36,26 +36,14 @@ Quando o pedido envolver render visual, **não termine só com prompts** — ger
 mkdir -p "core-output/product/{project_slug}"
 ```
 
-3. Pré-flight + render com Higgsfield CLI + Nano Banana 2 (`nano_banana_2`), uma por vez com progresso:
+3. Render pelo Magnific seguindo a skill `core-magnific` (simular custo, OK, uma imagem por vez com progresso). Para séries de campanha, use subpastas (`hero/`, `details/`, `ads-9x16/`, `ads-4x5/`, `ads-16x9/`).
 
-```bash
-python3 "$HOME/.claude/skills/core-cinematic/scripts/render_image.py" check-cli
-python3 "$HOME/.claude/skills/core-cinematic/scripts/render_image.py" render \
-  "core-output/product/{project_slug}/prompt.txt" \
-  --aspect-ratio "{aspect_ratio}" --resolution "{1k|2k|4k}" \
-  --output-dir "core-output/product/{project_slug}" --output-name "product-{NN}.png"
-```
-
-   Com referência local, adicione `--reference "/caminho/da/imagem"`. Para séries de campanha, use subpastas (`hero/`, `details/`, `ads-9x16/`, `ads-4x5/`, `ads-16x9/`).
-
-No **Windows**: `py` em vez de `python3` e `%USERPROFILE%\.claude\skills\core-cinematic\scripts\render_image.py`.
-
-Para **vídeo**, siga `reference/seedance-prompt-framework.md` (Seedance/Kling via Higgsfield) — só após frames aprovados.
+Para **vídeo**, use `video_generate` do Magnific (modelo via `video_models_list`) e siga `reference/seedance-prompt-framework.md` como guia de prompt — só após frames aprovados.
 
 ## Regras herdadas (sempre)
 
 - Fale **em português**.
-- Imagens/stills = **Higgsfield CLI + Nano Banana 2**. Vídeo via Higgsfield (Seedance/Kling). Não troque de engine como fallback.
+- Imagens e vídeo = **Magnific** (`core-magnific`). Não troque de provedor como fallback.
 - Outputs **na pasta atual do usuário** em `core-output/product/{slug}/`, nunca na pasta central nem em `output/` genérico.
 - Critério de ambição: "R$15 mil em estúdio" traduzido em direção de arte, luz, material, set e acabamento.
 - Confirme login/credenciais antes de comandos pagos/externos.

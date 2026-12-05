@@ -39,7 +39,7 @@ As skills do kit já ficam em `.claude/skills/` neste repositório (padrão: car
       - `core-motion`: `npm install` dentro de `references/pipeline/` (Node 18+ e ffmpeg no computador).
    - `core-team`: `npm install` dentro de `references/` só se a pessoa for gerar o PDF.
    5. Conferir: o `SKILL.md` abre, todo arquivo citado existe em `references/`, e os scripts respondem `--help`.
-5. **Relatório final.** Lista do que foi instalado ou atualizado, o que falhou e por quê, e o lembrete: abrir uma sessão nova do Claude Code para as skills aparecerem; geração de imagem e vídeo precisa do Higgsfield CLI logado (`higgsfield auth login`).
+5. **Relatório final.** Lista do que foi instalado ou atualizado, o que falhou e por quê, e o lembrete: abrir uma sessão nova do Claude Code para as skills aparecerem; geração de imagem e vídeo precisa do conector Magnific logado.
 
 ## Regras
 
