@@ -23,6 +23,7 @@ As skills já vêm em `.claude/skills/` e carregam sozinhas quando você abre es
 | `/desdobrar` | Pasta com texto + imagens vira peças para Feed, Stories e LinkedIn. |
 | `/team` | Time de agentes criativos para campanha completa. |
 | `/motion` | Decupagem de Reel animado e vídeo em código (Remotion): lettering, legendas por palavra e cortes nas batidas. Precisa de Node 18+ e ffmpeg. |
+| `/entrevista` | Entrevista de 10 a 15 min que escreve a sua voz, marca, editorias e gosto. Todas as skills passam a produzir com a sua cara. |
 | `/instalar` | Instala os produtos como skills globais. |
 
 ## Estrutura

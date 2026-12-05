@@ -14,6 +14,7 @@ Este repositório reúne os sistemas Core. Este arquivo é a única fonte de reg
 | `/desdobrar` | core-social (atalho do desdobramento) | `.claude/commands/desdobrar.md` | `core-social/.claude/skills/desdobrar/SKILL.md` |
 | `/team` | core-team | `.claude/commands/team.md` | `core-team/.claude/commands/team.md` |
 | `/motion` | core-motion | `.claude/commands/motion.md` | `core-motion/Motion.md` |
+| `/entrevista` | core-entrevista | `.claude/commands/entrevista.md` | `.claude/skills/core-entrevista/` |
 | `/instalar` | Skill-Factory | `.claude/skill-factory.md` | — |
 
 Quando um comando for acionado, carregue o roteador correspondente e siga. Sem comando explícito, escolha pela intenção:
@@ -26,6 +27,7 @@ Quando um comando for acionado, carregue o roteador correspondente e siga. Sem c
 - adaptar uma pasta com texto e imagens para Feed, Stories e LinkedIn → `/desdobrar`
 - time de agentes, campanha completa multiagente → `/team`
 - motion graphics, Reel animado, legenda animada, beat-matching, render de vídeo em código → `/motion`
+- personalizar o kit, preencher voz, marca, editorias ou gosto → `/entrevista`
 - transformar os produtos em skills e usar em qualquer projeto → `/instalar`
 
 ## Uma dona por tarefa
@@ -46,6 +48,7 @@ No core-team, os agentes Roteiro e Planejamento usam essas mesmas donas para Ins
 - Português do Brasil. Mac e Windows: todo comando Unix precisa de alternativa Windows antes de virar treinamento.
 - Toda geração visual usa **Magnific** (MCP) pelo pipe da skill `core-magnific`: etapa 1 só imagem sem texto, etapa 2 cards, no máximo 3 referências com um papel escrito cada, logo e wordmark por código (nunca por IA), retoque pontual de palavra errada, regerar só o que falhou. Modelo: o que o Space da pessoa define; sem Space, `images_models_list`.
 - Antes de gerar: confirme formato, resolução, referências e pasta de saída, **simule o custo** (`simulate_cost`) e mostre o total. Toda geração gasta crédito e só roda com OK explícito da pessoa.
+- **Personalização:** antes de produzir copy, imagem, roteiro ou vídeo, leia `~/.core/marca.md`, `~/.core/editorias.md`, `~/.core/gosto.md` e `~/.instagram-agent/voz.md` quando existirem. Autoridade: o pedido na conversa, depois gosto, marca, editorias, voz, depois os padrões do kit. Dado que falta vira `[PREENCHER: ...]`, nunca invenção. Se nenhum existir, ofereça `/entrevista` uma vez.
 - Saídas: cada execução em `core-output/{skill}/{run_slug}/`, na pasta de onde a pessoa chamou, com prompts, parâmetros, logs e finais. Exceções: core-social escreve em `{pasta-de-entrada}/desdobramento/`; core-cinematic escreve em `core-cinematic/campaigns/{campanha}/`.
 - Ao terminar, informe a pasta final e os arquivos gerados (não `.md`) em links clicáveis.
 - Nada é publicado, postado, comentado ou enviado pela conta de ninguém. Os sistemas escrevem e geram; quem publica é a pessoa.

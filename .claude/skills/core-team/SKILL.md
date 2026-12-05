@@ -52,3 +52,7 @@ No **Windows**, adapte caminhos para `%USERPROFILE%\.claude\skills\core-team\...
 ## Relatório final
 
 Entregue a **pasta da campanha em link clicável** e os **entregáveis finais** não-`.md` (PDFs, imagens, anúncios) em links clicáveis.
+
+## Personalização
+
+Antes de produzir, leia `~/.core/marca.md`, `~/.core/editorias.md`, `~/.core/gosto.md` e `~/.instagram-agent/voz.md` quando existirem (Windows: `%USERPROFILE%\.core\`). Autoridade: o pedido na conversa, gosto, marca, editorias, voz, depois os padrões desta skill. Dado que falta vira `[PREENCHER: ...]`. Se nenhum existir, ofereça `/entrevista` uma vez.

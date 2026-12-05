@@ -39,3 +39,7 @@ Se o motion precisar de thumbnail, frame, textura, cena de produto ou background
 ## Relatório final
 
 Entregue a **pasta em link clicável** e os **arquivos gerados** não-`.md` (MP4, PNG) em links clicáveis, com nota de pacing/beat-matching e sugestão de refino.
+
+## Personalização
+
+Antes de produzir, leia `~/.core/marca.md`, `~/.core/editorias.md`, `~/.core/gosto.md` e `~/.instagram-agent/voz.md` quando existirem (Windows: `%USERPROFILE%\.core\`). Autoridade: o pedido na conversa, gosto, marca, editorias, voz, depois os padrões desta skill. Dado que falta vira `[PREENCHER: ...]`. Se nenhum existir, ofereça `/entrevista` uma vez.
