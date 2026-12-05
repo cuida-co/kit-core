@@ -1,6 +1,6 @@
 ---
 name: core-entrevista
-description: core-entrevista — entrevista de personalização do Kit Core. Entrevista a pessoa e escreve as camadas que todas as skills core leem: voz.md (como fala), marca.md (identidade e regras visuais), editorias.md (pilares de conteúdo) e gosto.md (referências, locais, transições, o que já reprovou). Use depois do /instalar, quando pedirem "personalizar o kit", "preencher minha marca/voz/editorias", "entrevista", "/entrevista", ou quando uma skill core avisar que falta uma camada.
+description: core-entrevista — entrevista de personalização do Kit Core. Entrevista a pessoa e escreve as camadas que todas as skills core leem: voz.md (como fala), marca.md (identidade e regras visuais), editorias.md (pilares de conteúdo) e gosto.md (referências, locais, transições, o que já reprovou). Roda como último passo do /instalar. Use também quando pedirem "personalizar o kit", "refazer a entrevista", "preencher/atualizar minha marca, voz, editorias ou gosto", ou quando uma skill core avisar que falta uma camada.
 ---
 
 # core-entrevista
@@ -46,3 +46,4 @@ Toda skill core, antes de produzir copy, imagem, roteiro ou vídeo, lê os 4 arq
 - Não grave nada sem OK da pessoa.
 - Nada é enviado a serviço externo: só leitura e escrita local, e leitura de material que a pessoa indicar.
 - Atualizar é normal: "refaz só a camada de gosto" roda só o bloco 4.
+- Não é comando: entra pelo `/instalar` ou por pedido em linguagem natural.

@@ -39,7 +39,7 @@ As skills do kit já ficam em `.claude/skills/` neste repositório (padrão: car
       - `core-motion`: `npm install` dentro de `references/pipeline/` (Node 18+ e ffmpeg no computador).
    - `core-team`: `npm install` dentro de `references/` só se a pessoa for gerar o PDF.
    5. Conferir: o `SKILL.md` abre, todo arquivo citado existe em `references/`, e os scripts respondem `--help`.
-5. **Entrevista.** Depois de instalar, pergunte uma vez: "Quer personalizar o kit agora? Leva de 10 a 15 minutos." Se sim, carregue `core-entrevista` e siga o roteiro; se não, avise que `/entrevista` faz isso quando quiser.
+5. **Entrevista (faz parte do `/instalar`).** Depois de instalar, carregue `core-entrevista` e siga o roteiro: de 10 a 15 minutos, escreve `voz.md`, `marca.md`, `editorias.md` e `gosto.md`. A pessoa pode pular uma camada ou todas; nesse caso avise que é só pedir "refaz a entrevista" ou "refaz só a camada de gosto" quando quiser. Se as camadas já existem, pergunte qual atualizar e não sobrescreva sem OK.
 6. **Relatório final.** Lista do que foi instalado ou atualizado, o que falhou e por quê, e o lembrete: abrir uma sessão nova do Claude Code para as skills aparecerem; geração de imagem e vídeo precisa do conector Magnific logado.
 
 ## Regras
