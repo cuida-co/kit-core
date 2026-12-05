@@ -342,7 +342,7 @@ Exemplos de informacoes invariaveis:
 - "O publico sao donos de pequenas empresas"
 - "Usar tom direto, sem humor"
 - "Higgsfield CLI deve ser usado para geracao visual final"
-- "A Human usa tom senior, claro, sofisticado e sem exagero promocional"
+- "A Core usa tom senior, claro, sofisticado e sem exagero promocional"
 - "Usuarios finais podem ser iniciantes em Claude Code, entao o fluxo precisa conduzir sem jargao"
 
 Antes de salvar memoria, confirme quando a informacao puder afetar execucoes futuras. Para fatos claramente declarados como permanentes, salve diretamente e mencione de forma breve.

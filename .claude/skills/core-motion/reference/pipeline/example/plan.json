@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bpm": 100,
+  "audio": null,
+  "scenes": [
+    { "id": "s1", "dur": 2.4, "headline": "VOCÊ NÃO PRECISA DE UMA AGÊNCIA INTEIRA", "accent": ["AGÊNCIA"] },
+    { "id": "s2", "dur": 2.0, "headline": "SÓ DE SETE COMANDOS", "accent": ["SETE"] },
+    { "id": "s3", "dur": 2.2, "headline": "TUDO PENSADO PRA UMA PESSOA SÓ", "accent": ["PESSOA"] }
+  ],
+  "captions": [
+    { "text": "Você", "startMs": 0, "endMs": 400 },
+    { "text": "não", "startMs": 400, "endMs": 800 },
+    { "text": "precisa", "startMs": 800, "endMs": 1400 },
+    { "text": "de", "startMs": 1400, "endMs": 1600 },
+    { "text": "uma", "startMs": 1600, "endMs": 1900 },
+    { "text": "agência", "startMs": 1900, "endMs": 2600 }
+  ]
+}

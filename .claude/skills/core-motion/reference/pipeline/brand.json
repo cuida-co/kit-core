@@ -1,0 +1,8 @@
+{
+  "_nota": "Defaults da marca Mozi (brandbook v3). Troque pelos valores do marca.md de quem usa o kit.",
+  "bg": "#0E0E0E",
+  "text": "#FFFFFF",
+  "accent": "#C91C1C",
+  "font": "Inter, Helvetica, Arial, sans-serif",
+  "uppercase": true
+}

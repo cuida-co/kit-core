@@ -12,9 +12,11 @@ Transforma cada produto do Kit Core numa skill autocontida do Claude Code, insta
 | `core-carrossel` | `core-carrossel/` | `00-README.md` |
 | `core-social` | `core-social/` | `CLAUDE.md` (Instagram Agent + desdobramento) |
 | `core-team` | `core-team/` | `.claude/commands/team.md` + `_opensquad/core/runner.pipeline.md` |
-| `core-motion` | `core-motion/` | `Motion.md` |
+| `core-motion` | `core-motion/` | `Motion.md` + `pipeline/` (Remotion) |
 
 O Instagram Agent tem instalador próprio: além da `core-social`, rode `python3 "core-social/instagram-agent/instalar.py"`, que instala as 13 skills `ig-` e a `instagram-agent` e cria `~/.instagram-agent/voz.md`.
+
+As skills do kit já ficam em `.claude/skills/` neste repositório (padrão: carregam sozinhas ao abrir a pasta no Claude Code; uma pasta `Skills/` solta não carrega). O `/instalar` leva as skills para `~/.claude/skills/` só para uso fora do repositório.
 
 ## Fluxo obrigatório
 
@@ -32,7 +34,8 @@ O Instagram Agent tem instalador próprio: além da `core-social`, rode `python3
       - as regras gerais do `CLAUDE.md` da raiz que valem para o produto (Higgsfield CLI, custo com OK, nada é publicado).
    4. Dependências de script, uma vez por skill, dentro da própria skill:
       - `core-dna`: `python3 -m venv references/scripts/.venv` e `references/scripts/.venv/bin/pip install reportlab pillow` (Windows: `references\scripts\.venv\Scripts\pip`).
-      - `core-team`: `npm install` dentro de `references/` só se a pessoa for gerar o PDF.
+      - `core-motion`: `npm install` dentro de `references/pipeline/` (Node 18+ e ffmpeg no computador).
+   - `core-team`: `npm install` dentro de `references/` só se a pessoa for gerar o PDF.
    5. Conferir: o `SKILL.md` abre, todo arquivo citado existe em `references/`, e os scripts respondem `--help`.
 5. **Relatório final.** Lista do que foi instalado ou atualizado, o que falhou e por quê, e o lembrete: abrir uma sessão nova do Claude Code para as skills aparecerem; geração de imagem e vídeo precisa do Higgsfield CLI logado (`higgsfield auth login`).
 

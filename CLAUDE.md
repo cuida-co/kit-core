@@ -25,7 +25,7 @@ Quando um comando for acionado, carregue o roteador correspondente e siga. Sem c
 - qualquer coisa de Instagram: Reels, roteiro, gancho, legenda, carrossel de Instagram, stories, plano da semana, perfil, métricas, comentários, direct → `/social`
 - adaptar uma pasta com texto e imagens para Feed, Stories e LinkedIn → `/desdobrar`
 - time de agentes, campanha completa multiagente → `/team`
-- motion graphics, decupagem de Reel animado → `/motion`
+- motion graphics, Reel animado, legenda animada, beat-matching, render de vídeo em código → `/motion`
 - transformar os produtos em skills e usar em qualquer projeto → `/instalar`
 
 ## Uma dona por tarefa
