@@ -2,7 +2,7 @@
 
 **Versão: core-v1.1**
 
-sistemas Core para usar com o Claude Code (e o Codex): imagem, filme de produto, DNA de marca, carrossel de notícia, Instagram, time de agentes e motion.
+Sistemas Core da Cuida Co. para usar com o Claude Code (e o Codex): imagem, filme de produto, DNA de marca, carrossel de notícia, Instagram, time de agentes e motion.
 
 ## Instalar
 
