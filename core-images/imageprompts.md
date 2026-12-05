@@ -1,5 +1,7 @@
 # GERAÇÃO DE IMAGEM — GUIA UNIVERSAL (Magnific)
 
+**Versão: core-v1.1**
+
 > Guia único, universal, para gerar imagens cinematográficas de alto nível. O usuário **não escolhe** câmera, lente, luz ou mood — o sistema decide como diretor de fotografia. O destino obrigatório de render é **Magnific** usando **o modelo de imagem do Magnific**.
 
 ---

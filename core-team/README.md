@@ -1,5 +1,7 @@
 # Opensquad
 
+**Versão: core-v1.1**
+
 Crie squads de agentes de IA que trabalham juntos — direto do seu IDE.
 
 ## Como Usar

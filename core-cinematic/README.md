@@ -1,5 +1,7 @@
 # Universal AI Cinematic Automation — Setup Guide
 
+**Versão: core-v1.1**
+
 A productised, brand-agnostic version of the cinematic automation workflow. Drop in your brand, characters, product, and environment references — Claude + Magnific handle the rest. Image stills use o modelo de imagem do Magnific.
 
 This folder is a **template**. Every `.md` file has clearly marked `{{PLACEHOLDER}}` blocks. Replace them with your own details and you're ready to generate.
